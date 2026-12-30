@@ -4,8 +4,8 @@ from pathlib import Path
 P=Path(__file__).resolve().parent
 raw=lambda n:re.sub('[\u200b\u00ad]','',(P/'raw'/n).read_text(encoding='utf8')).replace('how-ever','however')
 squash=lambda s:re.sub(r"\s+|'''",'',s)
-QT,DT,W2,W3,SE=map(raw,['qiongtong.txt','ditiansui.txt','waite-part2.txt','waite-part3.txt','sepharial.txt'])
-LINK={'QT':'https://zh.wikisource.org/wiki/窮通寶鑑','DT':'https://zh.wikisource.org/wiki/滴天髓闡微','W':'https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot','SE':'https://www.gutenberg.org/ebooks/46963'}
+QT,DT,W2,W3,SE,YH=map(raw,['qiongtong.txt','ditiansui.txt','waite-part2.txt','waite-part3.txt','sepharial.txt','yuanhai.txt'])
+LINK={'QT':'https://zh.wikisource.org/wiki/窮通寶鑑','DT':'https://zh.wikisource.org/wiki/滴天髓闡微','W':'https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot','SE':'https://www.gutenberg.org/ebooks/46963','YH':'https://zh.wikisource.org/wiki/淵海子平'}
 rows=[]
 def add(id,domain,category,title,title_en,text,text_en,brief,brief_en,quote,src,book,**k):
  assert squash(quote) in squash(book),('quote not in source',id,quote)
@@ -39,7 +39,6 @@ for i,(c,l) in enumerate(zip(cards,zh)):
 # 2. BaZi: seasonal use, 10 stems x 12 months
 S='甲乙丙丁戊己庚辛壬癸';PY='Jia Yi Bing Ding Wu Ji Geng Xin Ren Gui'.split();EL='木木火火土土金金水水';EE='Wood Wood Fire Fire Earth Earth Metal Metal Water Water'.split()
 B='寅卯辰巳午未申酉戌亥子丑';BP='Yin Mao Chen Si Wu Wei Shen You Xu Hai Zi Chou'.split();N='正 二 三 四 五 六 七 八 九 十 十一 十二'.split();SEASON='春春春夏夏夏秋秋秋冬冬冬'
-ROLE=dict(zip(S,['疏土引火','柔和生发','温暖解寒','炼金照暖','制水固堤','培土润金','劈甲生水','清润生水','流通解炎','滋润降燥']))
 RE=dict(zip(S,['loosening Earth and feeding Fire','gentle growth','warmth','tempering Metal','containing Water','moist support','splitting Wood or feeding Water','feeding Water','flow and cooling','moisture']))
 FATE=re.compile('科甲|科|贵|富|贫|贱|夭|凶|死|僧|功名|秀才|翰|榜|玉堂|第|妻|子肖|庸|名|命|人也|衣|显|廊')
 flat=re.sub(r'\{\|.*?\|\}','',QT.replace("'''",''),flags=re.S)
@@ -64,6 +63,8 @@ def excerpt(s):
  if end>=12:out=out[:end+1]
  return out.rstrip('，；、')
 table={l.split(' ')[0]:l.split(' ',1)[1].split('|') for l in (P/'climate.txt').read_text(encoding='utf8').splitlines()}
+lines=(P/'plain-climate.txt').read_text(encoding='utf8').splitlines();assert len(lines)==130
+plain={lines[i]:lines[i+1:i+13] for i in range(0,130,13)};assert list(plain)==list(S)
 short=[]
 for i,st in enumerate(S):
  assert len(table[st])==12
@@ -72,13 +73,14 @@ for i,st in enumerate(S):
   assert all(x in p for x in use),('stem missing from passage',st,N[j],use,p[:200])
   q=excerpt(p)
   if len(q)<8:short.append((st+N[j],q))
-  order='、'.join(x+EL[S.index(x)] for x in use);oe=', then '.join(PY[S.index(x)]+' '+EE[S.index(x)] for x in use)
-  role='，'.join(x+'多取'+ROLE[x] for x in use);re_=', '.join(PY[S.index(x)]+' for '+RE[x] for x in use)
+  oe=', then '.join(PY[S.index(x)]+' '+EE[S.index(x)] for x in use)
+  re_=', '.join(PY[S.index(x)]+' for '+RE[x] for x in use);say=plain[st][j]
+  assert all(x+EL[S.index(x)] in say for x in use),('plain text misses a stem',st,N[j],use,say)
   t=f'{st}{EL[i]}生{B[j]}月·穷通宝鉴'
   add(f'classic.climate.{PY[i]}.{BP[j]}','bazi','穷通宝鉴调候',t,f'{PY[i]} {EE[i]} in {BP[j]} month, Qiong Tong Bao Jian',
-   f'{t}｜这个月份依次参考{order}。一般来说，{role}。原文：「{q}」这是该书的季节取法，要合看整盘和流派，不能单独断吉凶。',
+   f'{t}｜{say}这是古人按季节总结的经验，要结合整张命盘看。原文：「{q}」',
    f'{PY[i]} {EE[i]} in {BP[j]} month | This seasonal text looks at {oe}. In general terms: {re_}. One school\'s approach. Read it with the whole chart and never as a verdict.',
-   f'{st}{EL[i]}生{B[j]}月，传统上依次参考{order}',f'{PY[i]} {EE[i]} born in {BP[j]} month, tradition looks at {oe}',
+   say,f'{PY[i]} {EE[i]} born in {BP[j]} month, tradition looks at {oe}',
    q,'QT',QT.replace("'''",''),stem=st,branch=B[j],use=list(use),aliases=[f'{st}{EL[i]}{B[j]}月',f'{N[j]}月{st}{EL[i]}'])
 # 3. Di Tian Sui and Sepharial
 for l in (P/'concepts.txt').read_text(encoding='utf8').splitlines():
@@ -87,7 +89,13 @@ for l in (P/'concepts.txt').read_text(encoding='utf8').splitlines():
   i=S.find(name) if k=='stem' else -1
   t=(name+EL[i] if i>=0 else name)+'·滴天髓'
   te=(PY[i]+' '+EE[i] if i>=0 else dict(寒暖='Cold and warmth',中和='Balance',通关='Bridging a clash',岁运='Luck cycles and years',十干='The ten stems')[name])+', Di Tian Sui'
-  add('classic.dts.'+(PY[i] if i>=0 else dict(寒暖='climate',中和='balance',通关='bridge',岁运='timing',十干='stems')[name]),'bazi','滴天髓导读',t,te,f'{t}｜原文：「{q}」{a}',f'{te} | {b}',a.split('。')[0],b.split('. ')[0].rstrip('.'),q,'DT',DT,**({'stem':name} if i>=0 else {}),aliases=[name+'滴天髓'])
+  add('classic.dts.'+(PY[i] if i>=0 else dict(寒暖='climate',中和='balance',通关='bridge',岁运='timing',十干='stems')[name]),'bazi','滴天髓导读',t,te,f'{t}｜{a}原文：「{q}」',f'{te} | {b}',a.split('。')[0],b.split('. ')[0].rstrip('.'),q,'DT',DT,**({'stem':name} if i>=0 else {}),aliases=[name+'滴天髓'])
+ elif k=='god':
+  ge=dict(比肩='Friend',劫财='Rob Wealth',食神='Eating God',伤官='Hurting Officer',偏财='Indirect Wealth',正财='Direct Wealth',七杀='Seven Killings',正官='Direct Officer',正印='Direct Resource',偏印='Indirect Resource',阳刃='Yang Blade')[name]
+  add('classic.god.'+ge.replace(' ',''),'bazi','渊海子平十神',name+'·渊海子平',ge+', Yuan Hai Zi Ping',f'{name}·渊海子平｜{a}单看这一颗不能下结论。原文：「{q}」',f'{ge}, Yuan Hai Zi Ping | {b}',a.split('。')[0],b.split('. ')[0].rstrip('.'),q,'YH',YH,god=name,aliases=[name+'是什么意思',name+'渊海子平'])
+ elif k=='house':
+  n='一 二 三 四 五 六 七 八 九 十 十一 十二'.split()[int(name)-1]
+  add('classic.house.%02d'%int(name),'astro','塞法里尔占星',n+'宫·塞法里尔','House '+name+', Sepharial',f'{n}宫·塞法里尔｜{a}原文：“{q}”',f'House {name}, Sepharial | {b} He writes: “{q}”',a.split('。')[0],b.split('. ')[0].rstrip('.'),q,'SE',SE,house=int(name),aliases=[n+'宫是什么意思'])
  else:
   zhp=dict(zip('Sun Moon Mercury Venus Mars Jupiter Saturn Uranus Neptune'.split(),'太阳 月亮 水星 金星 火星 木星 土星 天王星 海王星'.split()))
   t=zhp.get(name,name)+'·塞法里尔';ke={'行星落宫':'houses','二宫财务':'money','十宫与四宫':'position','职业与元素':'work','相位好坏':'aspects'}

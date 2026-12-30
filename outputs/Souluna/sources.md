@@ -50,14 +50,15 @@ P denotes editorial material. References support background concepts, not predic
 
 ## 公版典籍 / Public-domain classics
 
-classics.json 共 227 条，由 knowledge/build.py 生成。原文引用逐条与 knowledge/raw 中的文本比对。中文释义与英文摘要为本项目撰写，未经命理、塔罗或占星从业者审校。
+classics.json 共 250 条。中文先用大白话解释，再附原文。文件由 knowledge/build.py 生成。原文引用逐条与 knowledge/raw 中的文本比对。中文释义与英文摘要为本项目撰写，未经命理、塔罗或占星从业者审校。
 
 |编号|材料|条数与范围|
 |---|---|---|
 |W|[A. E. Waite, The Pictorial Key to the Tarot, 1910](https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot)|78 张单牌的历史牌义。圣杯二在该节没有逆位。|
 |QT|[《穷通宝鉴》](https://zh.wikisource.org/wiki/窮通寶鑑)|十干配十二月共 120 条。原书合论的月份沿用同一段。只摘季节取用，略去富贵贫夭等断语。|
 |DT|[任铁樵《滴天髓阐微》](https://zh.wikisource.org/wiki/滴天髓闡微)|十干 10 条，寒暖、中和、通关、岁运等 5 条。|
-|SE|[Sepharial, Astrology](https://www.gutenberg.org/ebooks/46963)|九颗星体与 5 条方法。未含冥王星。|
+|SE|[Sepharial, Astrology](https://www.gutenberg.org/ebooks/46963)|九颗星体、十二宫与 5 条方法。未含冥王星。身体部位和疾病说法未收录。|
+|YH|[《渊海子平》](https://zh.wikisource.org/wiki/淵海子平)|十神与阳刃共 11 条。略去富贵、寿夭、克妻克夫等断语。维基文库版本注明未列底本来源。|
 
 These entries record historical traditions. They do not show that a reading is accurate.
 

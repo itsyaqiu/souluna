@@ -4,7 +4,7 @@ Souluna is a bilingual local web app for exploring Tarot, BaZi (Four Pillars) an
 
 **Start here** · [English evaluation report](reports/round-7.html) · [All reports](reports/index.html) · [Project files](outputs/Souluna/) · [File inventory](FILES.tsv)
 
-The local app uses **Gemma 4 E4B with the v4 LoRA adapter**. Round 7 is an experiment. It cites all three sources in 6 of 8 multi-system questions, the same as v4 under the web prompt. The local app still runs v4.
+The local app uses **Gemma 4 E4B with the v4 LoRA adapter**. Round 7 is an experiment. It cites all three sources in 6 of 8 multi-system questions, the same as v4 under the web prompt. Round 8 trained on 144 plain-language and follow-up examples. It passed 46 of 54 held-out questions against 50 for v4, so the local app still runs v4. See [round 8 notes](outputs/Souluna/model/synthesis/README8.md).
 
 ## Run on the original Mac
 
@@ -52,7 +52,7 @@ All paths are relative to this workspace. The [inventory](FILES.tsv) lists indiv
 |---|---|
 | [outputs/Souluna/src](outputs/Souluna/src/) | App source, visual assets, local account UI, question routing, reading logic, tests and build script. |
 | [db.json](outputs/Souluna/src/db.json) · [topics.json](outputs/Souluna/src/topics.json) · [Sources](outputs/Souluna/sources.md) | Knowledge and topic files used by the web application. |
-| [classics.json](outputs/Souluna/src/classics.json) · [builder and source texts](outputs/Souluna/knowledge/) | 227 entries from public-domain books. The builder checks each quotation against the stored source text. Shown as sources under answers and not sent to the model. |
+| [classics.json](outputs/Souluna/src/classics.json) · [builder and source texts](outputs/Souluna/knowledge/) | 250 entries from public-domain books, explained in plain Chinese with the original quote after it. The builder checks each quotation against the stored source text. Shown as sources under answers and not sent to the model. |
 | [outputs/rag-v3](outputs/rag-v3/) · [Sources](outputs/rag-v3/sources.md) | Standalone bilingual library with 1,412 core entries and 4,123 optional combinations. Import coverage differs from the web app. |
 | [outputs/Souluna/training](outputs/Souluna/training/) | Earlier datasets, routing examples, validation splits and metrics. |
 | [outputs/Souluna/model/serve.py](outputs/Souluna/model/serve.py) | Local MLX server and deployed adapter selection. |

@@ -87,6 +87,11 @@ export function cite(clues,charts,by){
    attach(c,Object.values(by).find(x=>x.id.startsWith('classic.dts.')&&x.stem===b.pillars[2][0]))
   }
   if(c.source==='astro'&&c.star!=null&&w)attach(c,by['classic.astro.'+bodies[c.star]])
+  for(const id of [...c.refs]){
+   const [,kind,n]=id.match(/^(bazi|astro)\.(\d{3})$/)||[]
+   if(kind==='bazi'&&+n>22&&+n<33)attach(c,Object.values(by).find(x=>x.god&&x.god===by[id]?.title))
+   if(kind==='astro'&&+n>24&&+n<37)attach(c,by['classic.house.'+String(n-24).padStart(2,'0')])
+  }
  }
  return clues
 }

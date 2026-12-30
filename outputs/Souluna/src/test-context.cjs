@@ -13,4 +13,8 @@ assert.equal(rows.filter(x=>x.id.startsWith('classic.tarot.')).length,78)
 for(const s of '甲乙丙丁戊己庚辛壬癸')for(const b of '寅卯辰巳午未申酉戌亥子丑')assert.equal(rows.filter(x=>x.stem===s&&x.branch===b).length,1,s+b)
 const clues=cite([{source:'tarot',text:'牌面 · 建议 · 星币三正位 · 分工协作',refs:[]},{source:'bazi',text:'八字',refs:[]},{source:'astro',text:'星盘',star:3,refs:[]}],[{draw:[{id:'tarot.067',label:'建议 · 星币三正位'}]},{pillars:['甲子','丙寅','甲午','甲子'],near:null},{}],by)
 assert.deepEqual(clues.map(c=>c.refs),[['classic.tarot.067'],['classic.climate.Jia.Yin','classic.dts.Jia'],['classic.astro.Venus']])
+for(const x of require('./db.json'))by[x.id]??=x
+const linked=cite([{source:'bazi',text:'正官',refs:['bazi.030']},{source:'astro',text:'十二宫',star:null,refs:['astro.036']}],[null,null,null],by)
+assert.deepEqual(linked.map(c=>c.refs),[['bazi.030','classic.god.DirectOfficer'],['astro.036','classic.house.12']])
+for(const x of rows)if(/^classic\.(climate|dts|god)/.test(x.id))assert.ok(x.text.indexOf('原文')>x.text.indexOf('｜')+15,x.id+' must explain before quoting')
 console.log('PASS context and sources')

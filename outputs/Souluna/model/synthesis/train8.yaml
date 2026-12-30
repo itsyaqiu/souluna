@@ -1,0 +1,5 @@
+# The app runs adapters at 0.4 x 20 = 8, so round 8 trains at the strength it is used at.
+lora_parameters:
+  rank: 8
+  dropout: 0.0
+  scale: 8.0

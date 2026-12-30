@@ -1,0 +1,35 @@
+Loading configuration file outputs/Souluna/model/synthesis/train8.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from outputs/Souluna/model/synthesis/fourth/adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mwork/gemma[0m                                                                                        [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 6 layers · rank 8[0m                                                                          [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1moutputs/Souluna/model/synthesis/eight[0m                                                             [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 3.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m2 · 216[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m896[0m                                                                                               [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.035% (2.589M/7463.013M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m3.345[0m    [38;5;244m24.63s[0m
+  [38;5;244m  12[0m    [1;32m2.943 ▼[0m    [1m   43[0m    [38;5;244m  1.6k[0m
+  [38;5;244m  24[0m    [1;32m2.619 ▼[0m    [1m   42[0m    [38;5;244m  3.2k[0m
+  [38;5;244m  36[0m    [1;35mval[0m [1m2.753[0m    [38;5;244m24.56s[0m
+  [38;5;244m  36[0m    [1;33m2.712 ▲[0m    [1m   36[0m    [38;5;244m  4.7k[0m
+  [1;32msave[0m  [38;5;244m0000036_adapters.safetensors[0m
+  [38;5;244m  48[0m    [1;32m2.607 ▼[0m    [1m   41[0m    [38;5;244m  6.3k[0m
+  [38;5;244m  60[0m    [1;33m2.693 ▲[0m    [1m   43[0m    [38;5;244m  8.0k[0m
+  [38;5;244m  72[0m    [1;35mval[0m [1m2.671[0m    [38;5;244m24.50s[0m
+  [38;5;244m  72[0m    [1;33m2.699 ▲[0m    [1m   40[0m    [38;5;244m  9.6k[0m
+  [1;32msave[0m  [38;5;244m0000072_adapters.safetensors[0m
+  [38;5;244m  84[0m    [1;32m2.207 ▼[0m    [1m   41[0m    [38;5;244m 11.2k[0m
+  [38;5;244m  96[0m    [1;32m2.123 ▼[0m    [1m   38[0m    [38;5;244m 12.7k[0m
+  [38;5;244m 108[0m    [1;35mval[0m [1m2.780[0m    [38;5;244m24.64s[0m
+  [38;5;244m 108[0m    [1;32m2.080 ▼[0m    [1m   46[0m    [38;5;244m 14.4k[0m
+  [1;32msave[0m  [38;5;244m0000108_adapters.safetensors[0m
+  [38;5;244m 120[0m    [1;32m1.933 ▼[0m    [1m   40[0m    [38;5;244m 16.0k[0m
+  [38;5;244m 132[0m    [1;33m2.068 ▲[0m    [1m   41[0m    [38;5;244m 17.7k[0m
+outputs/Souluna/model/synthesis/train8.sh: line 4: 69587 Terminated: 15          work/ml/bin/mlx_lm.lora -c "$D/train8.yaml" --model work/gemma --train --mask-prompt --resume-adapter-file "$D/fourth/adapters.safetensors" --data "$D/eight" --num-layers 6 --batch-size 2 --iters 216 --learning-rate 0.00003 --steps-per-report 12 --steps-per-eval 36 --val-batches -1 --save-every 36 --adapter-path "$D/run8" --max-seq-length 896 --seed 88
+Stopped by hand after step 120: validation loss had turned up while training loss kept falling.
