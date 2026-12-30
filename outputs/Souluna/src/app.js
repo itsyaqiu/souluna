@@ -1,11 +1,16 @@
-import {greeting,account,label} from './account.js'
+import {findings,showFindings,starQuestion} from './findings.js'
+import {forecast,showForecast,timing,serious} from './forecast.js'
+import {greeting,account,label,userName,pickHeadline,headline} from './account.js'
 import {compose,generated} from './synthesis.js'
-let creative=false
-import {combine,plan,topicsFor,requested} from './mix.js'
+let creative=false,outdated=false
+import {combine,plan,topicsFor,requested,wantsDraw,bareDraw,wantsChart,drawCount} from './mix.js'
 import {isReply} from './context.js'
 import {feedback} from './feedback.js'
 import baseDB from './db.json'
 import classics from './classics.json'
+import plain from './plain.json'
+import {SPREADS,size,layout} from './spread.js'
+import {cap} from './names.js'
 import {topicRows,detect,readTopic,topicIndex} from './reading.js'
 import {wellbeing,wellbeingMode,localReflection} from './wellbeing.js'
 const db=[...baseDB,...topicRows,wellbeing,...classics]
@@ -54,7 +59,7 @@ function head(){
  document.title=en?'Souluna · 灵犀':'灵犀 · Souluna';document.body.className=en?'en':'';document.documentElement.lang=en?'en':'zh'
  $('header').innerHTML=`<div class="brand">${logo}<b>灵犀</b><small>Souluna</small></div><div class="right"><button id="hist">${icon('clock')}${t('历史记录','History')}</button><i></i><button id="lang">${icon('globe')}${t('EN','中文')}</button><button id="account">${label(t)}</button></div>`
  $('footer').innerHTML=`<button id="library">${t('✧ 知识库','✧ Library')}</button><span>${t('仅供娱乐与自我探索','For reflection and entertainment')}</span><span>●　${creative?t('本机 AI · Gemma 4','Local AI · Gemma 4'):localModel?t('本机 AI','Local AI'):model?'AI + RAG':t('本地解读','Local reading')}</span>`
- $('#account').onclick=()=>account(t,logo)
+ $('#account').onclick=()=>account(t,logo,()=>{saveForm();render()})
  $('#lang').onclick=()=>{saveForm();en=!en;render()};$('#hist').onclick=hist;$('#library').onclick=library
 }
 const names=()=>t(['塔罗占卜','八字命盘','西洋星盘','问灵犀'],['Tarot','BaZi','Astrology','Ask Souluna'])
@@ -62,15 +67,15 @@ let context=[]
 const use=x=>{if(x&&!context.includes(x))context.push(x);return x}
 function info(x,heading,open=false){if(!x)return '';use(x);return `<details ${open?'open':''}><summary>${esc(heading||title(x)||x.id)}</summary><p>${esc(body(x))}</p><small>${x.id}</small></details>`}
 function face(idx,slot){
- const x=cards[idx],suit=Math.floor((idx-22)/14),r=(idx-22)%14,mark=idx<22?['✧','∞','☽','♀','♔','⚿','♡','✵','♌','☼','☸','⚖','▽','✝','⚗','♑','ϟ','✯','☾','☀','♎','◎'][idx]:['⚚','♧','⚔','⛤'][suit]
+ const x=cards[idx],suit=Math.floor((idx-22)/14),r=(idx-22)%14,mark=idx<22?['✧','∞','☽','♀','♔','⚿','♡','✵','♌','☼','☸','⚖','▽','✝','⚗','♑','ϟ','✯','☾','☀','♎','◎'][idx]:['⚚','','⚔','⛤'][suit]
  let label=idx<22?String(idx):['A','2','3','4','5','6','7','8','9','10','P','N','Q','K'][r]
- return art((idx+1)%3,'z'+slot).replace('</svg>',`<circle cx="90" cy="150" r="53" fill="#14286e"/><circle cx="90" cy="150" r="49" stroke-dasharray="1 3"/><g fill="#ffdc98" stroke="none" text-anchor="middle" font-family="Georgia,serif"><text x="90" y="166" font-size="50">${mark}︎</text><text x="90" y="91" font-size="18">${label}</text><rect x="16" y="207" width="148" height="35" rx="5" fill="#201733"/><text x="90" y="229" font-size="14">${x.title_en}</text></g></svg>`)
+ return art((idx+1)%3,'z'+slot).replace('</svg>',`<circle cx="90" cy="150" r="53" fill="#14286e"/><circle cx="90" cy="150" r="49" stroke-dasharray="1 3"/><g fill="#ffdc98" stroke="none" text-anchor="middle" font-family="Georgia,serif">${mark?'<text x="90" y="166" font-size="50">'+mark+'︎</text>':'<path d="M72 126h36c0 21-7 31-18 31s-18-10-18-31zM88.500 157h3v14h-3zM78 171h24v4H78z"/>'}<circle cx="90" cy="85" r="13" fill="#14286e"/><text x="90" y="91" font-size="17">${label}</text><rect x="16" y="207" width="148" height="35" rx="5" fill="#201733"/><text x="90" y="229" font-size="${en?14:17}">${title(x)}</text></g></svg>`)
 }
 function tarot(){
- let labels=({1:t(['启示'],['Focus']),2:t(['阻碍','资源'],['Obstacle','Resource']),3:t(['现状','阻碍','建议'],['Situation','Obstacle','Advice']),5:t(['核心','A 机会','A 成本','B 机会','B 成本'],['Need','A gain','A cost','B gain','B cost'])})[stage.pick.length]
- let people=stage.pick.map(({i,rev},j)=>{let x=use(cards[i]),f=use(by['tarot.'+stage.tag+'.'+String(i+1).padStart(2,'0')]);return {x,rev,name:title(x),word:x[(rev?'reversed':'upright')+(en?'_en':'')],focus:f?.[en?'focus_en':'focus'],pos:labels[j]}})
- let text=people.map(({name,word,focus,pos,x,rev},j)=>`<div class="item"><h3>${pos} · ${name}</h3><p>${t(['启示','现状','核心'].includes(pos)?'可以从「'+word+'」理解当下。':pos==='阻碍'?'留意「'+word+'」在什么情况下会成为阻力。':pos==='建议'?'围绕「'+word+'」试着做一个小调整。':'这张牌提示你关注「'+word+'」。',pos==='Obstacle'?'Consider when '+word+' could get in the way.':pos==='Advice'?'Try a small adjustment around '+word+'.':'Explore '+word+'.')} ${focus?t('结合你的问题，重点看看'+focus+'。','Pay attention to '+focus+'.'):''}${t(x.text.split('追问')[1],x.text_en.split('Ask: ')[1])}</p></div>`).join('')
- stage.draw=people.map(({pos,name,rev,word,x})=>({label:pos+' · '+name+' '+(rev?t('逆位','reversed'):t('正位','upright')),word,id:x.id}))
+ const where=layout(stage)
+ const people=stage.pick.map(({i,rev},j)=>{const x=use(cards[i]),say=plain[i];return {x,rev,name:title(x),word:x[(rev?'reversed':'upright')+(en?'_en':'')],tone:say.tone[+rev],say:cap(say[(rev?'rev':'up')+(en?'_en':'')]),pic:cap(say['pic'+(en?'_en':'')]),pos:t(...where[j].name),about:t(...where[j].about),key:where[j].key}})
+ const text=people.map(({name,say,pic,pos,about,rev})=>`<div class="item"><h3>${pos} · ${name} ${rev?t('逆位','reversed'):t('正位','upright')}</h3><p>${about?t('这个位置看的是：'+about+'。','This position shows '+about+'. '):''}<b>${say}${t('。','.')}</b> ${t('牌上画的是：'+pic+'。','On the card: '+pic+'.')}</p></div>`).join('')
+ stage.draw=people.map(({pos,name,rev,word,x,say,pic,about,key,tone})=>({label:pos+' · '+name+' '+(rev?t('逆位','reversed'):t('正位','upright')),word,say,pic,about,key,tone,id:x.id}))
  let pair=people.length===2?by['tarot.pair.'+stage.pick.map(p=>String(p.i+1).padStart(2,'0')).sort().join('.')]:null
  return `<p>${esc(stage.q)}</p><div class="results" style="flex-wrap:wrap">${people.map(({name,rev,pos},i)=>`<div class="block" style="min-width:73px"><small>${pos}</small><div style="transform:rotate(${rev?180:0}deg)">${face(stage.pick[i].i,i)}</div><b>${name}</b>${rev?t('逆位','Reversed'):t('正位','Upright')}</div>`).join('')}</div>`+text+info(pair,t('查看双牌联读','Pair reading'))
 }
@@ -82,43 +87,70 @@ function localTimes(day,time,zone){
  let z=Date.parse(day+'T'+time+'Z')
  return [...new Set([-86400000,0,86400000].map(i=>2*z+i-wall(z+i)))].filter(ts=>wall(ts)===z).sort((a,b)=>a-b)
 }
+// The user's own birth details, kept in this browser only and only if they tick the box.
+const birthKey='souluna.birth'
+function savedBirth(){
+ try{
+  const p=JSON.parse(localStorage.getItem(birthKey))
+  const times=p&&cities[p.city]?localTimes(p.day,p.time,p.zone):[]
+  return times.length?{...p,ts:times[+p.which||0]}:null
+ }catch{return null}
+}
 function saveForm(){if($('#birth'))profile=Object.fromEntries(new FormData($('#birth')))}
-function birth(){
- const bz=mode===1
- $('#birthHost').innerHTML=`<form id="birth" class="form"><div class="fields">
- <label>${t('出生日期 · 公历','Birth date')}<input required type="date" min="1901-01-02" max="2099-12-31" name="day"></label>
- <label>${t('出生时间 · 当地钟表','Local clock time')}<input required type="time" name="time"></label>
- <label class="wide">${t('出生城市','Birthplace')}<select name="city">${cities.map(([a,b],i)=>'<option value="'+i+'">'+t(a,b)+'</option>').join('')}</select></label>
- <label class="wide">${t('历史时区','IANA time zone')}<input required name="zone" value="Asia/Shanghai" list="zones"><datalist id="zones">${(Intl.supportedValuesOf?.('timeZone')||[]).map(z=>'<option>'+z+'</option>').join('')}</datalist></label>
+function birth(host='#birthHost'){
+ const bz=mode===1,brief=host!=='#birthHost',own=mode===3&&savedBirth()
+ $(host).innerHTML=`<form id="birth" class="form"><div class="fields">
+ ${mode===3?'<label class="wide">'+t('怎么称呼你（选填）','What should we call you? (optional)')+'<input name="nick" maxlength="12" autocomplete="nickname"></label>':''}
+ <label>${t('出生日期 · 公历','Date of birth')}<input required type="date" min="1901-01-02" max="2099-12-31" name="day"></label>
+ <label>${t('出生时间 · 当地钟表','Time of birth (local time)')}<input required type="time" name="time"></label>
+ <label class="wide">${t('出生城市','City of birth')}<select name="city">${cities.map(([a,b],i)=>'<option value="'+i+'">'+t(a,b)+'</option>').join('')}</select></label>
+ ${brief?'<details class="wide extra"><summary>'+t('更多设置（一般不用改）','More settings (the defaults usually work)')+'</summary><div class="fields">':''}<label class="wide">${t('历史时区','Time zone at birth')}<input required name="zone" value="Asia/Shanghai" list="zones"><datalist id="zones">${(Intl.supportedValuesOf?.('timeZone')||[]).map(z=>'<option>'+z+'</option>').join('')}</datalist></label>
  ${bz?`<label>${t('换日规则','Day rollover')}<select name="sect"><option value="2">00:00</option><option value="1">23:00</option></select></label><label>${t('大运参数','Luck pillars')}<select name="sex"><option value="">${t('暂不计算','Skip')}</option><option value="1">${t('男命','Male')}</option><option value="0">${t('女命','Female')}</option></select></label>`:`<label>${t('纬度 · 北正南负','Latitude')}<input required type="number" min="-89.99" max="89.99" step="any" name="lat"></label><label>${t('经度 · 东正西负','Longitude')}<input required type="number" min="-180" max="180" step="any" name="lon"></label><label class="wide">${t('宫主星体系','Rulership')}<select name="rule"><option value="traditional">${t('传统守护星','Traditional')}</option><option value="modern">${t('现代守护星','Modern')}</option></select></label>`}
- ${mode===3?'<label>'+t('大运参数','Luck pillars')+'<select name="sex"><option value="">'+t('暂不计算','Skip')+'</option><option value="1">'+t('男命','Male')+'</option><option value="0">'+t('女命','Female')+'</option></select></label><label>'+t('八字换日','BaZi day rollover')+'<select name="sect"><option value="2">00:00</option><option value="1">23:00</option></select></label>':''}<div id="fold" class="wide"></div></div>
- <p class="hint">${bz?t('出生瞬间统一换算为北京时间 UTC+8，按立春换年、交节换月。未校正真太阳时。','Uses fixed UTC+8 for all four pillars, Lichun and Jie boundaries. No solar-time correction.'):t('星盘采用热带黄道整宫制，八字按 UTC+8 排盘。','Tropical whole signs for astrology. BaZi uses UTC+8.')}</p>
- <div class="error" role="alert"></div><button class="primary">${icon('spark')}${mode===3?t('生成双盘','Calculate both charts'):bz?t('生成八字命盘','Calculate pillars'):t('生成星盘','Calculate chart')}</button></form>`
+ ${mode===3?'<label>'+t('性别（用来算十年大运）','Sex (for ten-year luck cycles)')+'<select name="sex"><option value="">'+t('暂不计算','Skip')+'</option><option value="1">'+t('男命','Male')+'</option><option value="0">'+t('女命','Female')+'</option></select></label><label>'+t('八字换日','BaZi day starts at')+'<select name="sect"><option value="2">00:00</option><option value="1">23:00</option></select></label>':''}${brief?'</div></details>':''}<div id="fold" class="wide"></div></div>
+ <p class="hint">${bz?t('出生瞬间统一换算为北京时间 UTC+8，按立春换年、交节换月。未校正真太阳时。','Uses fixed UTC+8 for all four pillars, Lichun and Jie boundaries. No solar-time correction.'):t('星盘采用热带黄道整宫制，八字按 UTC+8 排盘。','The birth chart uses the tropical zodiac with whole sign houses. BaZi uses UTC+8.')}</p>
+ ${mode===3?'<label class="keep"><input type="checkbox" id="keepBirth" '+(own?'':'checked')+'><span>'+(own?t('用这份替换已保存的生日（看朋友的就别勾）','Replace my saved birthday (leave unchecked if this is for a friend)'):t('记住我的生日，下次不用再填','Remember my birthday for next time'))+'</span></label>'+(own?'<button type="button" id="forgetBirth" class="pill">'+t('删除已保存的生日','Delete saved birthday')+'</button>':''):''}
+ <div class="error" role="alert"></div><button class="primary">${icon('spark')}${brief?t('开始解读','Read my chart'):mode===3?t('生成双盘','Calculate both charts'):bz?t('生成八字命盘','Calculate pillars'):t('生成星盘','Calculate chart')}</button></form>`
  let form=$('#birth'),f=form.elements
- function changeCity(){const [,,zone,lat,lon]=cities[f.city.value];f.zone.value=zone;if(!bz){f.lat.value=lat;f.lon.value=lon}if(+f.city.value===cities.length-1){f.zone.value='';if(!bz)f.lat.value=f.lon.value=''}}
+ function changeCity(){const [,,zone,lat,lon]=cities[f.city.value];f.zone.value=zone;if(!bz){f.lat.value=lat;f.lon.value=lon}if(+f.city.value===cities.length-1){f.zone.value='';if(!bz)f.lat.value=f.lon.value='';if(brief)form.querySelector('.extra').open=true}}
  if(profile.city)f.city.value=profile.city;changeCity()
  for(let k in profile)if(f[k])f[k].value=profile[k]
  f.city.onchange=changeCity
+ if(own)$('#forgetBirth').onclick=()=>{try{localStorage.removeItem(birthKey)}catch{}saveForm();birth(host)}
+ if(brief)form.addEventListener('invalid',e=>{const box=e.target.closest('.extra');if(box)box.open=true},true)
  form.oninput=e=>{if(e.target.name==='which')return;$('#birth .error').textContent='';$('#fold').innerHTML=''}
  form.onsubmit=e=>{e.preventDefault();let p=Object.fromEntries(new FormData(form))
  try{const times=localTimes(p.day,p.time,p.zone)
- if(!times.length)throw Error(t('此时间因时钟跳转不存在，请核对时间。','Skipped local time. Check the recorded time.'))
- if(times.length===2&&!p.which){$('#fold').innerHTML='<label>'+t('这个时间出现两次，请选择对应的 UTC 时刻','Two possible instants. Select UTC time')+'<select name="which" required><option value="">—</option>'+times.map((ts,i)=>'<option value="'+i+'">'+new Date(ts).toISOString()+'</option>').join('')+'</select></label>';return}
+ if(!times.length)throw Error(t('此时间因时钟跳转不存在，请核对时间。','The clocks changed that day, so this time never happened. Please check it.'))
+ if(times.length===2&&!p.which){$('#fold').innerHTML='<label>'+t('这个时间出现两次，请选择对应的 UTC 时刻','The clocks changed that day, so this time happened twice. Which one? (UTC)')+'<select name="which" required><option value="">—</option>'+times.map((ts,i)=>'<option value="'+i+'">'+new Date(ts).toISOString()+'</option>').join('')+'</select></label>';return}
  profile={...p};delete profile.which
  const values={...p,ts:times[+p.which||0]}
  if(mode===3){
+  if($('#keepBirth').checked)try{localStorage.setItem(birthKey,JSON.stringify({...values,ts:undefined}))}catch{}
   const prior=mix.birth
   if(prior&&(prior.ts!==values.ts||prior.city!==values.city||prior.lat!=values.lat||prior.lon!=values.lon)){
-   mix={mode:3,chat:[],date:new Date().toLocaleString(),active:[true,true,true],draft:mix.draft}
+   mix={mode:3,chat:[],date:new Date().toLocaleString(),active:[true,true,true],draft:mix.draft,hello:mix.hello}
   }
   mix.birth=values
   const pending=mix.chat.at(-1)
-  if(pending?.pending){pending.birth=values;pending.pending=false;pending.generated=null;pending.redo=true}
+  if(pending?.pending){pending.birth=values;pending.pending=pending.waiting=false;pending.generated=null;pending.redo=!pending.factOnly}
+  if(modal.open)modal.close()
   if(!history.includes(mix))history.unshift(mix)
-  editing=false;render();$('#chat').lastElementChild?.scrollIntoView({block:'nearest'});return
+  editing=false;render();toLatest();return
  }
  finish(values)
- }catch(e){$('#birth .error').textContent=e instanceof RangeError?t('请检查时区名称','Check the time zone identifier.'):e.message}}
+ }catch(e){$('#birth .error').textContent=e instanceof RangeError?t('请检查时区名称','Please check the time zone name.'):e.message}}
+}
+// The question needs a chart: ask for birth details first, then answer. Closing the box answers without a chart.
+function askBirth(msg){
+ const state=mix
+ pop(t('先填一下出生资料','First, your birth details'),'<p>'+t('要看「'+esc(msg.q)+'」，需要用你的出生信息排星盘和八字。填好后会自动开始解读。','To answer “'+esc(msg.q)+'”, I need your birth details to draw up your chart. Your reading starts as soon as you submit them.')+'</p><div id="birthAsk"></div><button type="button" id="skipBirth" class="pill">'+t('先不填，直接回答','Skip and answer without my chart')+'</button><p class="hint">'+t('不知道出生时间也可以先跳过。资料只留在这个浏览器里，不会上传。','Don’t know your birth time? You can skip this. Your details stay in this browser and are never uploaded.')+'</p>')
+ birth('#birthAsk')
+ $('#skipBirth').onclick=()=>modal.close()
+ modal.addEventListener('close',()=>{
+  if(!msg.waiting)return
+  saveForm();msg.waiting=false;state.skipped=true;msg.redo=creative
+  if(mix===state){mixPage();toLatest()}
+ },{once:true})
 }
 const pad=i=>String(i).padStart(3,'0'),gans='甲乙丙丁戊己庚辛壬癸',branches='子丑寅卯辰巳午未申酉戌亥',gods='比肩 劫财 食神 伤官 偏财 正财 七杀 正官 偏印 正印'.split(' ')
 const pinyin=s=>[...s].map(v=>gans.includes(v)?'Jia Yi Bing Ding Wu Ji Geng Xin Ren Gui'.split(' ')[gans.indexOf(v)]:'Zi Chou Yin Mao Chen Si Wu Wei Shen You Xu Hai'.split(' ')[branches.indexOf(v)]).join(' ')
@@ -140,6 +172,7 @@ function bazi(){
  stems.forEach((stem,j)=>{if(!j&&p===2)return;const u=gans.indexOf(stem)
  stage.gods.push({p,hidden:j>0,stem,index:((Math.floor(u/2)-Math.floor(r/2)+5)%5)*2+(u+r)%2})})
  }
+ stage.luck=stage.sex==='1'||stage.sex==='0'?c.getYun(+stage.sex,2).getDaYun(10).slice(1).map(x=>({gz:x.getGanZhi(),from:x.getStartYear(),to:x.getEndYear()})):null
  let yun=stage.sex!==''?'<h3>'+t('大运 · 起始年','Decade pillars · start year')+'</h3><div class="four">'+c.getYun(+stage.sex,2).getDaYun(9).slice(1).map(x=>'<div class="block">'+x.getGanZhi()+'<br><small>'+x.getStartYear()+'</small></div>').join('')+'</div>':''
  return `<p class="meta">UTC+8 · ${fmt8(stage.ts)} · ${t('换日','Rollover')} ${stage.sect==2?'00:00':'23:00'}</p>${warn?'<p class="error">'+t('靠近交节，请核对出生秒数，年柱或月柱可能不同。','Near a boundary. Check birth seconds and alternate pillars.')+'</p>':''}<div class="four">${blocks}</div>${yun}`+info(by[id+pad(r+1)],t('日主 · ','Day Master · ')+title(by[id+pad(r+1)]),true)+info(m,null,true)+info(db.find(x=>x.day_pillar===day))+info(by[id+pad(33+r)])+info(near,t('最近交节 · 算法对照','Nearest Jie · cross-check'),warn)
 }
@@ -185,7 +218,7 @@ function find(q,domain,source=db,k=8){
 }
 function pop(title,content){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button id="close" aria-label="Close">✕</button></div>'+content;$('#close').onclick=()=>modal.close();if(!modal.open)modal.showModal()}
 function hist(){
- pop(t('历史记录','History'),'<p class="hint">'+t('仅本次页面会话保留，刷新即清除。','Kept for this session only. Reload to clear.')+'</p>'+history.map((x,i)=>`<button data-history="${i}" class="history">${names()[x.mode]} · ${esc(x.chat?.at(-1)?.q||x.birth?.day||t('抽牌','Card draw'))}<br><small>${x.date}</small></button>`).join('')+(history.length?'<button class="pill" id="clear">'+t('清空记录','Clear history')+'</button>':''))
+ pop(t('历史记录','History'),'<p class="hint">'+t('仅本次页面会话保留，刷新即清除。','Kept until you reload the page.')+'</p>'+history.map((x,i)=>`<button data-history="${i}" class="history">${names()[x.mode]} · ${esc(x.chat?.at(-1)?.q||x.birth?.day||t('抽牌','Card draw'))}<br><small>${x.date}</small></button>`).join('')+(history.length?'<button class="pill" id="clear">'+t('清空记录','Clear history')+'</button>':''))
  document.querySelectorAll('[data-history]').forEach(x=>x.onclick=()=>{stage=history[+x.dataset.history];mode=stage.mode;if(mode===3){mix=stage;stage=null;editing=false}section=0;modal.close();render()})
  if($('#clear'))$('#clear').onclick=()=>{history=[];stage=null;mix=null;editing=false;profile={};modal.close();openMix()}
 }
@@ -218,14 +251,14 @@ function library(){
 function proof(o,opened=false){
  const ids=[...new Set(o.refs||[])].filter(id=>by[id])
  return '<details class="proof" '+(opened?'open':'')+'><summary>'+t('为什么这么判断？','Why this reading?')+'</summary>'+
- [[t('实际依据','What was used'),o.facts],[t('为什么看这些','How this relates'),o.why],[t('判断边界','Limits'),[o.caution]]].map(([key,values])=>values?.length?'<h4>'+key+'</h4><ul>'+values.filter(Boolean).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>':'').join('')+
- (ids.length?'<h4>'+t('核对知识条目','Check the sources')+'</h4>'+ids.map(id=>{let x=by[id];return '<details><summary>'+esc(title(x)||id)+' <small>'+id+'</small></summary><p>'+esc(body(x))+'</p><small>'+esc((x.refs||[]).join(' · '))+'</small></details>'}).join(''):'')+'</details>'
+ [[t('实际依据','What this is based on'),o.facts],[t('为什么看这些','Why these matter'),o.why],[t('判断边界','Limits'),[o.caution]]].map(([key,values])=>values?.length?'<h4>'+key+'</h4><ul>'+values.filter(Boolean).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>':'').join('')+
+ (ids.length?'<h4>'+t('核对知识条目','Sources')+'</h4>'+ids.map(id=>{let x=by[id];return '<details><summary>'+esc(title(x)||id)+' <small>'+id+'</small></summary><p>'+esc(body(x))+'</p><small>'+esc((x.refs||[]).join(' · '))+'</small></details>'}).join(''):'')+'</details>'
 }
 function overview(){
  const facts=mode===0?stage.draw.map(x=>x.label+' · '+x.word):mode===1?[stage.pillars.join(' · '),'UTC+8 · '+(stage.sect==2?'00:00':'23:00')]:[stage.axes,t('热带黄道 · 整宫制','Tropical · Whole sign')+' · '+stage.rule]
  const why=t(['按抽取顺序、牌位与朝向读取对应牌义。','按立春换年、交节换月，再以日干对照藏干和十神。','从上升星座起排十二宫。用宫头星座找守护星，再按星体黄经查落宫。主要相位容许度为 6°。'],['Read each card in its original position and orientation.','Use Lichun, Jie boundaries and relationships to the day stem.','Whole signs start at the rising sign. Use signs for rulership and longitude for placement. Major aspects use a 6° orb.'])[mode]
  const refs=mode===0?stage.draw.map(x=>x.id):mode===1?[stage.dayId,stage.monthId,'bazi.044','bazi.045']:['astro.043','astro.044','astro.058','astro.042']
- return {facts,why:[why],refs,caution:t('解读用于自我探索，不能证明未来事件或他人的想法。','Symbolism cannot establish future events or another person’s thoughts.')}
+ return {facts,why:[why],refs,caution:t('解读用于自我探索，不能证明未来事件或他人的想法。','Symbols cannot prove what will happen or what someone else is thinking.')}
 }
 const topicLabels=()=>t(['出国','留学','移民','感情','婚姻','事业','财运','身心健康','学业','家庭','人际关系','个人成长'],['Going abroad','Study abroad','Immigration','Love','Marriage','Career','Money','Wellbeing','Academics','Family','Social life','Personal growth'])
 const topicOrder=[3,4,5,6,0,1,2,7,8,9,10,11]
@@ -243,9 +276,17 @@ function isKnown(q,key){return by['topic.'+key+'.astro'].questions.some(l=>l.inc
 let mix=null,editing=false
 function openMix(){
  mode=3;stage=null;editing=false
- mix={mode:3,chat:[],active:[true,true,true],draft:'',date:new Date().toLocaleString()}
+ mix={mode:3,chat:[],active:[true,true,true],draft:'',date:new Date().toLocaleString(),birth:savedBirth()||undefined,hello:pickHeadline()}
  render()
 }
+// Run fn with the interface language of one message. An answer stays in the language of its question.
+function inLang(l,fn){const keep=en;en=l??en;try{return fn()}finally{en=keep}}
+// The drawn cards as pictures, with position and meaning.
+function spreadHTML(d,slot){
+ return '<section class="spread"><h3>'+t('你抽到的牌','Your cards')+'</h3><div>'+d.pick.map(({i,rev},j)=>'<figure><div class="face'+(rev?' rev':'')+'">'+face(i,slot+'-'+j)+'</div><figcaption><small>'+esc(d.draw[j].label.split(' · ')[0])+'</small><b>'+esc(d.draw[j].label.split(' · ')[1])+'</b><span>'+esc(d.draw[j].say)+'</span></figcaption></figure>').join('')+'</div>'+(d.draw.some(x=>x.about)?'<p class="positions">'+d.draw.filter(x=>x.about).map(x=>'<b>'+esc(x.label.split(' · ')[0])+'</b> '+esc(x.about)).join(t('；','; '))+t('。','.')+'</p>':'')+'</section>'
+}
+// The answer opens each reply, so show the question and the lines right below it.
+function toLatest(){[...document.querySelectorAll('#chat .usr')].at(-1)?.scrollIntoView({block:'start'})}
 function materialize(b,d){
  const prev={stage,context,section}
  try{
@@ -265,8 +306,9 @@ function mixPage(){
  const b=state.birth,d=state.deck
  const cache=new Map()
  function charts(b,d){
-  if(!cache.has(b))cache.set(b,new Map())
-  const map=cache.get(b)
+  const id=en?'en':'zh';if(!cache.has(id))cache.set(id,new Map())
+  const own=cache.get(id);if(!own.has(b))own.set(b,new Map())
+  const map=own.get(b)
   if(!map.has(d))map.set(d,materialize(b,d))
   return map.get(d)
  }
@@ -274,33 +316,55 @@ function mixPage(){
  const labels=names()
  const currentKey=()=>state.chat.slice().reverse().find(x=>x.keys.length)?.keys||state.previous||detect(d?.q||'')
  
- const env={t,en,by,esc,proof,names:labels,labels:topicLabels(),keys:topicList}
+ const envNow=()=>({t,en,by,esc,proof,names:names(),labels:topicLabels(),keys:topicList})
  function transcript(){
-  $('#chat').innerHTML=state.chat.map(m=>{
+  const shown=[]
+  $('#chat').innerHTML=state.chat.map(m=>inLang(m.en,()=>{
+   const env=envNow()
    const selected=charts(m.birth,m.deck).map((c,i)=>m.ids.includes(i)?c:null)
-   const text=generated(m,env)||(m.wellness?localReflection(m,env):'<small>'+t('本地参考 · 未使用自由生成','Local guidance · No model generation')+'</small>'+combine(m,selected,env))
-   return '<div class="bubble usr">'+esc(m.q)+'</div><div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+text+'</div>'
-  }).join('')
+   // Chart facts come first. A follow-up on the same topic does not repeat them.
+   const mark=JSON.stringify([m.keys,m.specific&&m.ids,m.birth?.ts]),stars=starQuestion(m.q)
+   let facts=''
+   if(!m.waiting&&!m.wellness&&m.birth&&(m.keys.length||stars.length)&&(stars.length||!shown.includes(mark))){
+    const f=findings(m,m.specific?selected:charts(m.birth,m.deck),env);facts=showFindings(f,m,env);m.factRefs=f.refs;if(facts)shown.push(mark)
+   }
+   const ahead=!m.waiting&&!m.wellness&&!m.factOnly&&selected.some((c,i)=>i&&c)&&(facts||timing(m.q))?showForecast(forecast(m,selected,env),m,env):''
+   const dealt=selected[0]&&!m.waiting&&!m.wellness&&(m.drawn||!shown.includes(m.deck))?spreadHTML(selected[0],shown.length+'-'+state.chat.indexOf(m)):''
+   if(selected[0])shown.push(m.deck)
+   const text=m.factOnly&&facts?proof({facts:[],refs:m.factRefs}):m.waiting?'<p role="status">'+t('等你填好出生资料，就开始解读…','Waiting for your birth details…')+'</p>':generated(m,env)||(m.wellness?localReflection(m,env):'<small>'+t('本地参考 · 未使用自由生成','General guidance · Not written by AI')+'</small>'+combine(m,selected,env))
+   return '<div class="bubble usr">'+esc(m.q)+'</div><div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+dealt+(m.factOnly?facts+text:((facts||dealt||ahead)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+'</div>'
+  })).join('')
+  // Remember what the reader opened, because the chat is drawn again after every message.
+  const groups=[...document.querySelectorAll('#chat .mixed-answer')]
+  groups.forEach((g,i)=>{
+   const m=state.chat[i];if(!m)return
+   g.querySelectorAll('[data-fold]').forEach(d=>d.ontoggle=()=>{(m.open??={})[d.dataset.fold]=d.open})
+   g.querySelectorAll('[data-cite]').forEach(b=>b.onclick=()=>{
+    const box=g.querySelector('.refs'),row=box.querySelectorAll('li')[b.dataset.cite]
+    box.open=true;row.scrollIntoView({block:'center'});box.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));row.classList.add('on')
+   })
+  })
   feedback(state,en)
  }
  const home=!state.chat.length
  main.innerHTML=`<article class="report combined ${home?'landing':'conversation'}">
+ ${outdated?'<p class="outdated" role="status">'+t('灵犀更新了，但还在用旧程序回答。请双击“打开灵犀.command”换上新版，再刷新网页。','Souluna has been updated, but the old version is still answering. Double-click “打开灵犀.command” to switch, then refresh this page.')+'</p>':''}
  ${home?'':'<div class="chat-heading"><h1>'+t('与你的对话','Your conversation')+'</h1><button id="fresh" type="button">＋ '+t('新对话','New chat')+'</button></div>'}
  ${home?`<div class="welcome"><i>Ask Souluna</i>
- <h1>${t('你的下一步，<br>想往<span>哪里</span>走<em>？</em>','Where will you<br>go <span>next</span><em>?</em>')}</h1>
+ <h1>${headline(state.hello,userName()||savedBirth()?.nick||'',en,esc)}</h1>
  <p>${t(...greeting)}</p></div>
  <aside class="moon-path" aria-hidden="true">${moonPath}</aside>`:''}
  <div class="follow">
  <div id="chat" aria-live="polite"></div><details id="review"></details>
  <div class="composer"><form id="follow" class="row"><input aria-label="${t('提问','Question')}" name="q" required maxlength="500" value="${esc(state.draft)}" placeholder="${t('写下你想问的事…','Ask your question here…')}"><button class="primary" aria-label="Send">${icon('arrow')}</button></form>
  <div class="attachments"><button id="editMix" type="button" class="pill" aria-expanded="${editing}"><span aria-hidden="true">${editing?'−':'＋'}</span>${editing?t('收起资料','Close form'):b?t('修改出生资料','Edit birth details'):t('添加出生资料','Add birth details')}</button>
- <div class="draw-tool"><select id="spread" aria-label="${t('牌阵','Spread')}">${[1,2,3,5].map(n=>'<option value="'+n+'" '+(+spread===n?'selected':'')+'>'+t(n+' 张',n===1?'1 card':n+' cards')+'</option>').join('')}</select><button id="mixDraw" class="pill">${icon('cards')}${d?t('重新抽牌','Redraw'):t('抽牌','Draw')}</button></div></div>
+ <div class="draw-tool"><select id="spread" aria-label="${t('牌阵','Spread')}">${SPREADS.map(([k,,z,e])=>'<option value="'+k+'" '+(spread===k?'selected':'')+'>'+t(z,e)+'</option>').join('')}</select><button id="mixDraw" class="pill">${icon('cards')}${d?t('重新抽牌','Redraw'):t('抽牌','Draw')}</button></div></div>
  </div>
  <div class="topics shortcuts">${topicOrder.map(i=>'<button data-mix-topic="'+i+'">'+topicLabels()[i]+'</button>').join('')}</div>
  </div><div class="more"><div id="birthHost"></div>
  ${b||d?`<details class="sessionData"><summary><b>${t('命盘与牌面','Charts and cards')}</b><span>${esc([b&&b.day+' · '+b.time+' · '+cities[b.city][+en],d&&d.pick.length+t(' 张牌',' cards')].filter(Boolean).join('　'))}</span></summary>
  ${[0,1,2].filter(i=>src[i]).map(i=>'<details><summary>'+labels[i]+'</summary><div id="full'+i+'">'+src[i].reportHTML+'</div></details>').join('')}</details>`:''}
- ${home&&!b&&!d?'':`<small>${t('同一问题沿用原牌，刷新页面会清空记录。','Follow-ups keep the same cards. Reloading clears the session.')}</small>`}</div></article>`
+ ${home&&!b&&!d?'':`<small>${t('同一问题沿用原牌，刷新页面会清空对话。','Follow-ups keep the same cards. Reloading clears the chat.')}</small>`}</div></article>`
  const form=$('#follow')
  if(!home)$('#fresh').onclick=()=>{openMix();window.scrollTo(0,0)}
  form.q.oninput=()=>state.draft=form.q.value
@@ -317,13 +381,14 @@ function mixPage(){
   finally{stage=old.stage;context=old.context;section=old.section}
  }
  $('#mixDraw').onclick=()=>{
-  const pool=Array.from({length:78},(_,i)=>i)
+  if(state.busy)return
   if(editing)saveForm()
-  const pick=Array.from({length:+spread},()=>({i:pool.splice(Math.floor(Math.random()*pool.length),1)[0],rev:Math.random()<.5}))
-  state.deck={pick,q:state.draft,tag:''}
-  if(!history.includes(state))history.unshift(state)
-  mixPage()
-  const panel=$('.sessionData');panel.open=true;panel.querySelector('details').open=true;panel.scrollIntoView({block:'nearest'})
+  // Cards answer a question: the one being typed, the last one asked, or one we ask for now.
+  const typed=form.q.value.trim(),q=(bareDraw(typed)?'':typed)||(state.chat.at(-1)?.waiting?'':state.chat.at(-1)?.q)
+  if(q){submit(q,true);return}
+  pop(t('你想问什么？','What would you like to ask?'),'<p>'+t('牌要对着一个问题看。写下你想问的事，抽完会直接为你解读。','Cards work best with a question in mind. Type yours, then draw for a reading.')+'</p><form id="drawAsk"><input name="q" required maxlength="500" aria-label="'+t('你的问题','Your question')+'" placeholder="'+t('比如：我该不该换工作？','For example: should I change jobs?')+'"><button class="primary">'+t('抽牌并解读','Draw my cards')+'</button></form><button type="button" id="drawToday" class="pill">'+t('没有具体问题，看看今天的提示','No question? Draw a card for today')+'</button>')
+  $('#drawAsk').onsubmit=e=>{e.preventDefault();const v=e.target.q.value.trim();if(!v)return;modal.close();submit(v,true)}
+  $('#drawToday').onclick=()=>{modal.close();submit(t('今天有什么要提醒我的？','What should I keep in mind today?'),true)}
  }
  document.querySelectorAll('[data-mix-topic]').forEach(btn=>btn.onclick=()=>{
   if(state.busy)return
@@ -332,13 +397,12 @@ function mixPage(){
   form.requestSubmit()
  })
  async function run(msg){
-  const selected=charts(msg.birth,msg.deck).map((v,i)=>msg.ids.includes(i)?v:null)
   if(!creative)return
   msg.loading=true;state.busy=true
   form.querySelector('button').disabled=true
   $('#editMix').disabled=$('#mixDraw').disabled=true
   transcript()
-  try{await compose(state,msg,selected,env)}
+  try{await inLang(msg.en,()=>compose(state,msg,charts(msg.birth,msg.deck).map((v,i)=>msg.ids.includes(i)?v:null),envNow()))}
   catch{msg.generated=null}
   finally{
    msg.loading=false;state.busy=false
@@ -348,7 +412,7 @@ function mixPage(){
      $('#editMix').disabled=$('#mixDraw').disabled=false
      transcript()
     }else mixPage()
-    $('#chat').lastElementChild?.scrollIntoView({block:'nearest'})
+    toLatest()
    }
   }
  }
@@ -356,47 +420,65 @@ function mixPage(){
  transcript()
  const retry=state.chat.at(-1)
  if(retry?.redo&&!state.busy){retry.redo=false;run(retry)}
- form.onsubmit=async e=>{
-  e.preventDefault()
-  const q=form.q.value.trim()
+ form.onsubmit=e=>{e.preventDefault();submit(form.q.value.trim())}
+ // The spread on screen is kept when it already has the number of cards asked for.
+ function kindFor(n){return size(spread)===n||n===4?spread:String(n)}
+ function submit(q,drawn=false){
   if(!q||state.busy)return
-  const last=state.chat.at(-1)
-  if(last&&/^(为什么|依据呢|怎么判断|why|how did you decide)[？?。!！ ]*$/i.test(q)){
+  const last=state.chat.at(-1),deal=drawCount(q),asked=!drawn&&wantsDraw(q)
+  if(asked&&bareDraw(q)){if(deal)spread=kindFor(deal);$('#mixDraw').click();return}
+  const kind=asked&&deal?kindFor(deal):spread
+  if(asked)drawn=true
+  if(!drawn&&last&&/^(为什么|依据呢|怎么判断|why|how did you decide)[？?。!！ ]*$/i.test(q)){
    const group=$('#chat').lastElementChild
    group.querySelectorAll('.proof').forEach(x=>x.open=true);group.scrollIntoView();state.draft=form.q.value='';return
   }
-  const wellness=wellbeingMode(q)
+  let wellness=wellbeingMode(q)
+  if(['limit','danger','crisis'].includes(wellness))drawn=false// Not a matter for cards.
+  if(drawn)wellness=''
   const own=topicsFor(q,[])
-  const reply=isReply(q,last,own)&&!!wellness===!!last.wellness
+  const reply=!drawn&&isReply(q,last,own)&&!!wellness===!!last.wellness
   // A reply without its own topic keeps the chart evidence of the turn it answers.
   const inherit=reply&&!wellness&&!own.length&&!requested(q).length&&last.keys.length>0
-  const keys=wellness?[]:inherit?last.keys:topicsFor(q,currentKey())
+  const keys=wellness||starQuestion(q).length&&!own.length?[]:inherit?last.keys:topicsFor(q,currentKey())
   const method=wellness?{ids:[],kind:'wellbeing',specific:true,draw:false}:inherit?{ids:last.ids,kind:last.kind,specific:last.specific,draw:false}:plan(q,keys,last,d)
   if(creative&&!method.ids.length&&!method.specific){
-   if(last&&/^(那|再|如果|what if|then|so |and )/i.test(q))method.ids=last.ids
-   else method.ids=[...(b?[2,1]:[]),...(state.deck&&!state.deck.auto?[0]:[])]
+   if(last&&(reply||/^(那|再|如果|what if|then|so |and )/i.test(q)))method.ids=last.ids
+   else method.ids=b?[2,1]:[]
   }
+  if(drawn){
+   const pool=Array.from({length:78},(_,i)=>i)
+   state.deck={q,tag:'',kind,pick:Array.from({length:size(kind)},()=>({i:pool.splice(Math.floor(Math.random()*pool.length),1)[0],rev:Math.random()<.5}))}
+   Object.assign(method,{ids:[0,...(/命盘/.test(q)?[2,1]:requested(q).filter(i=>i))],specific:true,draw:false})
+  }else if(wantsChart(q)&&!wellness&&!requested(q).length){
+   Object.assign(method,{ids:[2,1],specific:false,draw:false})
+  }else if(b&&keys.length&&!wellness&&!requested(q).length&&(!method.specific||timing(q)))method.ids=[...new Set([...method.ids,2,1])]// Use both charts whenever they are known.
   const {ids}=method
-  const auto=method.draw&&keys.length>0&&!/第[一二三四五1-5]张|(?:first|second|third|fourth|fifth) card/i.test(q)
+  const auto=method.draw&&(keys.length>0||/用.{0,3}塔罗|塔罗.{0,4}[看算占测]|(?:use|with|by) (?:the )?tarot|tarot reading/i.test(q))&&!/第[一二三四五1-5]张|(?:first|second|third|fourth|fifth) card/i.test(q)
   if(auto){
    const pool=Array.from({length:78},(_,i)=>i)
-   state.deck={auto:true,q,tag:'',pick:Array.from({length:+spread},()=>({i:pool.splice(Math.floor(Math.random()*pool.length),1)[0],rev:Math.random()<.5}))}
+   state.deck={auto:true,q,tag:'',kind:spread,pick:Array.from({length:size(spread)},()=>({i:pool.splice(Math.floor(Math.random()*pool.length),1)[0],rev:Math.random()<.5}))}
   }
   const pending=!b&&ids.some(i=>i!==0)
   const actual=charts(b,state.deck)
   const primary=ids.map(i=>actual[i]).find(Boolean)
   const context=last&&/^(那|再|and |what about|how about|when|next year)/i.test(q)&&keys.some(k=>last.keys.includes(k))?last.q+' '+q:q
   const defaults=keys.map(k=>topicIndex(k,q)||(!detect(q).length&&last?.keys.includes(k)?last.defaults[last.keys.indexOf(k)]:0))
-  const msg={q,context,keys,wellness,reply,...method,draw:auto,birth:b,deck:state.deck,pending,defaults,picks:[],a:'answer'}
+  const msg={q,context,keys,wellness,reply,...method,draw:auto,birth:b,deck:state.deck,pending,defaults,picks:[],a:'answer',drawn,en:/[一-鿿]/.test(q)?false:/[a-z]{2}/i.test(q)?true:en}
   state.chat.push(msg);state.draft=form.q.value=''
   if(!history.includes(state))history.unshift(state)
   if(editing)saveForm()
-  msg.redo=creative&&wellness!=='limit'
+  // Ask once per chat, and again only when the question names the chart itself.
+  msg.waiting=pending&&(!state.skipped||requested(q).some(i=>i!==0)||starQuestion(q).length>0)
+  msg.factOnly=!keys.length&&starQuestion(q).length>0
+  if(msg.waiting)editing=false
+  msg.redo=!msg.waiting&&!(msg.factOnly&&b)&&creative&&!['limit','danger','crisis'].includes(wellness)
   mixPage()
-  $('#chat').lastElementChild.scrollIntoView({block:'nearest'})
+  if(msg.waiting){askBirth(msg);return}
+  toLatest()
  }
 }
 
 function render(){head();mixPage()}
 openMix()
-if(location.protocol==='http:'&&location.hostname==='127.0.0.1')fetch('/status').then(r=>r.json()).then(r=>{model=r.model===true;localModel=r.local===true;creative=localModel&&r.synthesis===true;if(model){saveForm();render()}}).catch(()=>{})
+if(location.protocol==='http:'&&location.hostname==='127.0.0.1')fetch('/status').then(r=>r.json()).then(r=>{model=r.model===true;localModel=r.local===true;creative=localModel&&r.synthesis===true;outdated=creative&&(r.reading!==true||r.stale===true);if(model){saveForm();render()}}).catch(()=>{})

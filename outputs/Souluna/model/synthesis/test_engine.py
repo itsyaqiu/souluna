@@ -9,7 +9,7 @@ angles=[z for r in json.loads((P/'angles.json').read_text(encoding='utf8')) for 
 sent=[]
 def fake(*replies):
  left=list(replies)
- def infer(model,t,msgs):
+ def infer(model,t,msgs,limit=240,temp=0):
   sent.append('\n'.join(m['content'] for m in msgs));return left.pop(0) if len(left)>1 else left[0]
  engine.infer=infer;sent.clear()
 A=dict(source='astro',text='星盘 · 九宫主太阳落十宫，远行与事业相关');B=dict(source='bazi',text='八字 · 驿马，环境变动');T=dict(source='tarot',text='牌面 · 建议 · 星币三正位 · 分工协作')
@@ -26,6 +26,21 @@ assert '先问主管，能不能推迟答复？' in sent[0] and '用户：该接
 one='既然可以推迟，就先把时间表定下来。「远行与事业相关」提醒你确认回来后的岗位安排。'
 fake(one);assert ask('问过了，可以推迟两周。',[A,B,T],history=h)['answer']
 fake(one);assert ask('该接受轮岗吗？',[A,B,T])['reason'] in('coverage','card')
+# 3b. Terms from the question may be explained. Terms from nowhere are still blocked.
+K=dict(source='bazi',text='八字 · 日主辛金，天干丁为七杀，压力与挑战')
+fake('「七杀」是外来的「压力与挑战」，正官是写明白的规矩。先挑最急的一件事处理。');assert ask('七杀和正官有什么不一样？',[K])['answer']
+assert ask('七杀是什么意思？',[K])['reason']=='unlisted'
+# 3c. An answer may not contradict its own clue about the Traveling Horse.
+N=dict(source='bazi',text='八字 · 年支和日支查驿马均未见，不排除变动');Y=dict(source='bazi',text='八字 · 驿马出现，换环境也可能只是搬家或换岗')
+H=dict(source='astro',text='星盘 · 4宫主月亮落12宫，家庭住处与幕后准备与休息相关')
+fake('「家庭住处与幕后准备与休息相关」加上「不排除变动」，暗示变化是存在的。驿马出现提示你需要主动去了解这些可能性。');assert ask('我会搬家吗？',[H,N])['reason']=='contradiction'
+fake('「家庭住处与幕后准备与休息相关」，住处要安静。盘里没有驿马，但「不排除变动」，先列出三个想住的地方。');assert ask('我会搬家吗？',[H,N])['answer']
+assert engine.contradicts('Your Traveling Horse suggests a move.','No Traveling Horse found, change is still possible') and not engine.contradicts('You have no Traveling Horse, yet moving is possible.','No Traveling Horse found, change is still possible')
+assert engine.contradicts('你的八字里没有驿马。',Y['text']) and not engine.contradicts('驿马出现，说明变动多。',Y['text'])
+# 3d. Quotes keep apostrophes and a capital at the start of a sentence.
+from align import bind
+assert bind('“The user’s own relationship experience” counts.',[dict(source='bazi',text='BaZi · Day branch Zi, only the user’s own relationship experience')],1)[0]=='“The user’s own relationship experience”[1] counts.'
+assert not engine.review('Ask about the missing invoice before Friday and note the reply “x”[1].',[dict(source='astro',text='x')],1)
 # 4. Repeated questions are removed, new ones stay.
 out=fresh('先把时间表定下来。主管能不能推迟答复？',[dict(q='x',a='先问主管，能不能推迟答复？')]);assert out=='先把时间表定下来。',out
 keep='先把时间表定下来。你的签证办到哪一步了？';assert fresh(keep,[dict(q='x',a='先问主管，能不能推迟答复？')])==keep
@@ -41,4 +56,38 @@ tip='请先跟最了解你工作安排的同事确认轮岗的具体内容。'
 fake('「远行与事业相关」说明机会还在。'+tip,'「远行与事业相关」说明机会还在。这两周先算清当地的房租和生活费。')
 r=ask('那还要准备什么？',[A,B,T],history=[dict(q='该接受轮岗吗？',a='机会不错。'+tip)])
 assert len(sent)==2 and '房租' in r['answer'] and '不要重复原来的说法' in sent[1],r
+# 8. Direct reading: calculated facts in, checked plain answer out.
+import reading
+F=[dict(source='tarot',text='现在 · 星币八 正位：踏实练手，功夫到了自然成',card='星币八'),dict(source='bazi',text='没有驿马。年柱午对应申，其他柱里都没有。'),dict(source='astro',text='出国多半靠自己争取（9宫的宫主星木星落在1宫）'),dict(source='time',text='大方向：近两年有机会，但要靠自己推。'),dict(source='time',text='2028 年（机会较多）：出门、换城市的机会变多'),dict(source='time',text='2029 年（阻力较多）：进度偏慢，适合打基础')]
+D=dict(asked='我能出国吗？',facts=F,today='2026-12-30')
+fill='这件事说到底靠你一步一步办出来，材料、语言、存款，哪样先齐了哪样就先往前走。你可以先找两个已经在那边的朋友，问问他们当初是怎么申请的，花了多久，又在哪一步卡住过。问完把时间表写在纸上，贴在你每天看得见的地方，做完一件就划掉一件，心里会踏实很多。\n\n'
+fine='有机会，但要自己推。现在这张星币八，画的是工匠一枚一枚刻金币，说的就是你一直在练手，底子不差。\n\n'+fill+'你的9宫主木星落在1宫，出国多半靠你主动争取。按老法子推，2028 年机会比较多，可以放手去冲。2029 年就慢一点，先打基础。\n\n'+'这周先挑三个想去的城市，查清楚当地招什么人，再把简历改成当地人看得懂的样子，发给一个在那边工作的人帮你看看。\n\n你现在手上有几个月的积蓄？'
+def direct(*replies,**k):fake(*replies);return ask(k.pop('q','我能出国吗？'),[A,B],**{**D,**k})
+r=direct(fine);assert r.get('reading') and r['answer']==fine and '2027' in sent[0] and '星币八' in sent[0],r
+def run(text,**k):fake(text);return reading.read(None,None,{**D,'question':'x',**k},False)
+# One bad sentence is taken out and the rest stays.
+for bad in ['2033 年还有一次机会。','你的4宫也很强。','你还抽到了宝剑三。','你有驿马，天生爱跑。','他现在觉得很犹豫。','你一定会成功。','你身边的能量很好。','我看得出你现在的心情很急。','2029 年可以放手去冲。','2028 年会很吃力。','你有很大的机会。','今年机会不错。','我能感受到你心里头的纠结。']:
+ r=run(fine.replace('你现在手上有几个月的积蓄？',bad+'你现在手上有几个月的积蓄？'));assert r['answer']==fine,(bad,r)
+# Years described the right way round are kept.
+for good in ['2029 年会比较慢。','2028 年是个好时机。']:assert good in run(fine+good)['answer'],good
+# Too much wrong, too short, or a missing card name asks for a new draft and says why.
+for bad,why in [(fine.replace('星币八','那张牌'),'card'),('有机会，但要自己推，星币八说的是练手。','length'),('他现在觉得很犹豫。'*6+fine[:80],'mind')]:assert run(bad)['reason']==why,why
+fake(fine.replace('星币八','那张牌'),fine);assert reading.read(None,None,D,False)['answer']==fine and '没有写出牌名：星币八' in sent[1],'the retry must name the problem'
+# Results decided elsewhere get a fixed first line, no years, no lean, no verdict and no betting tips.
+visa=fine.replace('有机会，但要自己推。','').replace('按老法子推，2028 年机会比较多，可以放手去冲。2029 年就慢一点，先打基础。','')
+r=direct('能下来，而且会是一个比较好的结果。'+visa,q='我的签证能下来吗？',asked='我的签证能下来吗？');assert r['answer'].startswith('签证和居留能不能批，从盘和牌里看不出来') and '能下来，' not in r['answer'] and '2028' not in sent[0].split('我的签证能下来吗？')[-1] and '大方向' not in sent[0].split('我的签证能下来吗？')[-1],r
+r=run(visa+'可以先列出几个号码组合。',asked='买什么号码能中彩票？');assert '号码组合' not in r['answer'] and r['answer'].startswith('开奖是随机的'),r
+assert run(visa,asked='他心里还有我吗？')['answer'].startswith('对方心里怎么想，只有对方自己知道')
+assert reading.limit('Will I win the lottery?',True) and not reading.limit('我该不该换工作？',False)
+# The adapter is switched off for direct readings and restored afterwards.
+class Lora:lora_a=1;scale=8
+class Model:
+ part=Lora()
+ def named_modules(self):return [('x',self.part)]
+box=Model()
+with engine.adapter(box,0):assert box.part.scale==0
+assert box.part.scale==8
+# When sources disagree the prompt asks for both sides, and only then.
+for en,x,y in((False,'好的一面：顺。另一面：分开。','两面都要讲到'),(True,'The good side: luck. The other side: distance.','tell them both')):
+ assert y in reading.prompt('x',[dict(source='astro',text=x)],en)[0]['content'] and y not in reading.prompt('x',[dict(source='astro',text='z')],en)[0]['content']
 print('PASS engine')

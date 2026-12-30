@@ -13,6 +13,8 @@ def bind(raw,clues,en):
   if len(hits)!=1:return s+suffix
   i,val=hits[0]
   used.add(i)
+  if s[0].isupper():val=val[0].upper()+val[1:]
   return ('“'+val+'”' if en else '「'+val+'」')+f'[{i}]'+suffix
- out=re.sub(r'[「“"‘]([^」”"「“’\n]{1,95})[」”"’]',cite,raw)
+ # Match each opening mark with its own closing mark, so the ’ in “the user’s” does not end the quote.
+ out=re.sub(r'「([^「」\n]{1,95})」|“([^“”\n]{1,95})”|"([^"\n]{1,95})"|‘([^‘’\n]{1,95})’',lambda m:cite([None,next(g for g in m.groups() if g is not None)]),raw)
  return out,used

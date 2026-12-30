@@ -31,6 +31,8 @@ The 144 placement prompts are authored examples, not translations from Astrowiki
 |B8|[6tail · Yun.py](https://github.com/6tail/lunar-python/blob/master/lunar_python/eightchar/Yun.py)|起运顺逆与区间折算参考。 Direction and timing conventions.|
 |B9|[《三命通会》卷七](https://zh.wikisource.org/wiki/三命通會/卷七)|六亲的历史角色。 Historical kinship conventions.|
 |B10|[《三命通会》卷三](https://zh.wikisource.org/wiki/三命通會/卷三)|驿马等神煞背景，另见 B5 卷二。 Auxiliary stars.|
+|CA|[Cafe Astrology: Planets in Houses](https://cafeastrology.com/natal/planetsinhouses.html)|十颗星落十二宫 120 条的主要对照来源，每颗星一页。文字为本项目改写。 Reworded, not quoted.|
+|KE|[Kerykeion Learn Astrology](https://kerykeion.net/content/learn-astrology)|同上，每个落宫一页，只核对主题方向，未署作者。 Checked for overall theme only.|
 |A8|[Exaltation](https://www.astro.com/astrowiki/en/Exaltation) · [Fall](https://www.astro.com/astrowiki/en/Fall)|传统七曜擢升与落陷。|
 |A9|[Domicile](https://www.astro.com/astrowiki/en/Domicile)|守护与失势。 Domicile and detriment.|
 |A10|[Dispositor](https://www.astro.com/astrowiki/en/Dispositor)|定位关系。 Dispositor links.|

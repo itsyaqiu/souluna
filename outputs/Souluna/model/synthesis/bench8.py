@@ -11,6 +11,7 @@ angles=json.loads((P/'angles.json').read_text())
 norm=lambda s:re.sub(r'[\s？?。，,、.「」“”"]','',s).lower()
 def cases():
  for *_,d,_ in parse('cases8-test.txt'):yield 'new',d,None
+ for *_,d,_ in parse('cases9-test.txt'):yield 'test9',d,None
  for l in (P/'bench7.jsonl').read_text().splitlines():yield 'round7',json.loads(l)['data'],None
  for c in json.loads((P/'dialogue-bench.json').read_text()):yield 'followup',payload(c,'new'),c['again']
 def score(d,r,raws,again):
@@ -30,9 +31,9 @@ if __name__=='__main__':
    engine.infer=lambda *a:raws.append(real(*a)) or raws[-1]
    try:r=engine.synthesize(model,t,d)
    finally:engine.infer=real
-   rows.append(dict(model=n,n=i,kind=kind,q=d['question'].split('\n')[0],answer=r['answer'],reason=r.get('reason',''),raw=raws[-1],**score(d,r,raws,again)))
+   rows.append(dict(model=n,n=i,kind=kind,context=' / '.join([h['q']+' -> '+h['a'] for h in d.get('history') or []]+[c['text'] for c in d['clues']]),q=d['question'].split('\n')[0],answer=r['answer'],reason=r.get('reason',''),raw=raws[-1],**score(d,r,raws,again)))
    print(json.dumps(rows[-1],ensure_ascii=False),file=out,flush=True)
-  for kind in ('new','round7','followup'):
+  for kind in ('new','test9','round7','followup'):
    x=[r for r in rows if r['model']==n and r['kind']==kind]
    print(n,kind,len(x),{k:sum(r[k] for r in x) for k in('ok','first','ask','again','repeat','copied')},flush=True)
   print(n,'seconds',round(time.time()-start),flush=True)

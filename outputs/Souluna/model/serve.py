@@ -18,6 +18,9 @@ model,tok=worker.submit(load,base,adapter_path=str(adapter)).result()
 if creative:
     for _,module in model.named_modules():
         if hasattr(module,"lora_a"):module.scale *= 0.4
+CODE=[root/f for f in ('serve.py','prompts.py','selection.py')]+[root/'synthesis'/f'{n}.py' for n in ('engine','reading','align','focus','ground','history','retrieve')]
+stamp=lambda:max(f.stat().st_mtime for f in CODE if f.exists())
+STARTED=stamp()
 port=int(os.environ.get('PORT',4187))
 host='127.0.0.1:'+str(port)
 def answer(payload):
@@ -61,7 +64,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get('Host')!=host:return self.reply({},403)
         if self.path in ('/','/index.html'):return self.reply((root.parent/'index.html').read_bytes())
-        if self.path=='/status':return self.reply(dict(model=True,local=True,synthesis=creative,version=4 if creative else 1))
+        if self.path=='/status':return self.reply(dict(model=True,local=True,synthesis=creative,version=4 if creative else 1,reading=creative,stale=stamp()>STARTED))
         self.reply({},404)
     def do_POST(self):
         if self.path!='/ask' or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('Content-Type')!='application/json':return self.reply({},403)

@@ -1,0 +1,42 @@
+{
+    "adapter_path": "outputs/Souluna/model/synthesis/run9",
+    "batch_size": 2,
+    "clear_cache_threshold": 0,
+    "config": "outputs/Souluna/model/synthesis/train8.yaml",
+    "data": "outputs/Souluna/model/synthesis/nine",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 1,
+    "grad_checkpoint": false,
+    "iters": 630,
+    "learning_rate": 2e-05,
+    "lora_parameters": {
+        "rank": 8,
+        "dropout": 0.0,
+        "scale": 8.0
+    },
+    "lr_schedule": null,
+    "mask_prompt": true,
+    "max_seq_length": 896,
+    "model": "work/gemma",
+    "num_layers": 6,
+    "optimizer": "adam",
+    "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": "outputs/Souluna/model/synthesis/fourth/adapters.safetensors",
+    "save_every": 126,
+    "seed": 99,
+    "steps_per_eval": 126,
+    "steps_per_report": 20,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "trust_remote_code": false,
+    "val_batches": -1
+}

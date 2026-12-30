@@ -1,5 +1,9 @@
 import {readTopic} from './reading.js'
 import {historyFor} from './context.js'
+import {findings} from './findings.js'
+import {forecast,serious,levels} from './forecast.js'
+import {cap} from './names.js'
+import {mark,cite as sourceLine,fromBooks} from './cites.js'
 const pad=x=>String(x).padStart(3,'0')
 // Send chart facts and definitions only. The model never receives suggested answers.
 export function collect(m,charts,{en,by,t}){
@@ -39,7 +43,7 @@ export function collect(m,charts,{en,by,t}){
     const present=f.facts.some(x=>/见于|Traveling Horse .* · (Year|Month|Day|Hour)/.test(x))
     add('bazi',present?t('驿马出现，换环境也可能只是搬家或换岗','Traveling Horse present, change may be local'):t('年支和日支查驿马均未见，不排除变动','No Traveling Horse found, change is still possible'),f.refs)
    }else if(['marriage','love'].includes(key)){
-    add('bazi',t('日支'+b.pillars[2][1]+'，只能参考本人的相处体验','Day branch '+b.pillars[2][1]+', only the user’s own relationship experience'),[b.dayId,r.id])
+    add('bazi',t('日支'+b.pillars[2][1]+'，只能参考本人的相处体验','Day branch '+b.pillars[2][1]+', your own side of the relationship'),[b.dayId,r.id])
    }else{
     const x=b.gods.find(a=>r.gods.includes(a.index))
     if(!x)continue
@@ -96,14 +100,14 @@ export function cite(clues,charts,by){
  return clues
 }
 export function generated(m,{esc,t,proof,by,en}){
- if(m.loading)return '<p role="status">'+t('正在核对资料，整理回答…','Checking your details and composing a reply…')+'</p>'
+ if(m.loading)return '<p role="status">'+t('正在细看你的资料，大约需要十几秒…','Taking a close look. This takes about 15 seconds…')+'</p>'
  if(!m.generated)return ''
  const v=m.generated
- const facts=v.clues.map((x,i)=>'['+(i+1)+'] '+x.text)
+ const facts=v.facts?v.facts.map(x=>x.text):v.clues.map((x,i)=>'['+(i+1)+'] '+x.text)
  if(!facts.length)facts.push(t('仅根据你的问题和相关上文，尚未使用个人盘面。','Only your question and relevant prior context were used. No chart or cards were used.'))
- const used=v.clues.filter((x,i)=>v.citations.includes(i+1))
- const caution=m.wellness?t('只讨论作息和感受，不作医学诊断。','This reflection on routines and feelings is not a medical assessment.'):t('编号只标记引号内的资料原文。如何理解这些线索是模型的解读，不能预测结果。','Numbers identify quoted words only. The interpretation is uncertain and cannot predict outcomes.')
- const refs=used.flatMap(x=>x.refs)
+ const used=v.facts?v.clues:v.clues.filter((x,i)=>v.citations.includes(i+1))
+ const caution=m.wellness?t('只讨论作息和感受，不作医学诊断。','This reflection on routines and feelings is not a medical assessment.'):v.facts?t('盘面、牌面和年份由程序算出，AI 只负责讲解。这是传统说法，不保证会发生。','The app works out the charts, cards and years. The AI only explains them. This is a traditional reading, not a guarantee.'):t('引号里是资料原文，其余是模型的解读，不能预测结果。','Words in quotation marks come from your chart or cards. The rest is the AI’s interpretation and cannot predict outcomes.')
+ const refs=[...used.flatMap(x=>x.refs),...(m.factRefs||[])]
  const why=[]
  for(const [j,k] of m.keys.entries()){
   if(!['academics','family','friends','growth'].includes(k))continue
@@ -111,14 +115,48 @@ export function generated(m,{esc,t,proof,by,en}){
   refs.push(guide)
   why.push(by['topic.'+k+'.astro'].missing[+en])
  }
- const answer=esc(v.answer).replace(/\[(\d+)\]/g,'<sup>[$1]</sup>')
- return '<article class="free"><small>'+esc(v.engine)+t(' · 本机生成',' · On device')+'</small><p class="answer">'+answer+'</p>'+
- (m.pending?'<p class="hint">'+t('尚未使用出生资料，补充后会重新解读。','No birth chart used yet. Add birth details for a new reading.')+'</p>':'')+
- (m.birth&&v.near?'<p class="hint">'+t('出生接近交节，未使用八字。','Near a solar term boundary. BaZi omitted.')+'</p>':'')+
+ // Bare numbers mean nothing to a reader. Say in words what the answer drew on.
+ const answer=esc(v.answer).replace(/\s*\[\d+\]/g,'')
+ const notes=!v.facts&&used.length?'<div class="notes"><b>'+t('这段话参考了','What this draws on')+'</b><ul>'+used.map(x=>'<li>'+esc(x.text)+'</li>').join('')+'</ul></div>':''
+ // Numbers show which chart facts a paragraph draws on. They are matched by the program, not written by the model.
+ const paragraphs=answer.split(/\n+/),marks=v.facts?mark(v.answer.replace(/\s*\[\d+\]/g,'').split(/\n+/),v.facts,en):[],order=[...new Set(marks.flat())]
+ const listed=order.length?'<details class="refs" data-fold="refs"'+(m.open?.refs?' open':'')+'><summary><b>'+t('参考来源','References')+'</b><span>'+t(order.length+' 条',String(order.length))+'</span></summary><ol>'+order.map(i=>'<li><b>'+esc(v.facts[i].label)+'</b>'+(v.facts[i].note?'<span>'+esc(v.facts[i].note)+'</span>':'')+(sourceLine(v.facts[i].src,{t,en})||(v.facts[i].note?'':'<span>'+t('由本项目按常见传统说法撰写。','Written for this app from common tradition.')+'</span>'))+'</li>').join('')+'</ol><small>'+t('编号由程序对照得出，说明这段话用到了哪条资料。有来源不代表说得准。','The app matches these numbers to show what each paragraph draws on. A source does not make a reading accurate.')+'</small></details>':''
+ return '<article class="free"><small>'+esc(v.engine)+t(' · 本机生成',' · On device')+'</small>'+paragraphs.map((s,i)=>'<p class="answer">'+s+(marks[i]||[]).slice().sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(x=>'<button type="button" class="cite" data-cite="'+order.indexOf(x)+'" aria-label="'+t('参考来源 ','Reference ')+(order.indexOf(x)+1)+'">'+(order.indexOf(x)+1)+'</button>').join('')+'</p>').join('')+notes+listed+
+ (m.pending?'<p class="hint">'+t('尚未使用出生资料，补充后会重新解读。','No birth chart was used. Add your birth details for a fuller reading.')+'</p>':'')+
+ (m.birth&&v.near?'<p class="hint">'+t('出生接近交节，未使用八字。','You were born close to a solar-term change, so BaZi was left out.')+'</p>':'')+
  proof({facts,refs,caution,why})+'</article>'
 }
+// The future card counts most, then the present one. Advice and choice spreads have no overall lean.
+export function tilt(draw){
+ const get=k=>draw?.find(x=>x.key===k)?.tone,next=get('next'),now=get('now')??get('one')
+ if(next==null&&(now==null||draw.length>1))return null
+ const n=next==null?now*2:next*2+now
+ return n<0?0:n<2?1:n<4?2:3
+}
+// Plain facts for a direct reading: the cards, what the charts show, and the calculated outlook.
+export function evidence(m,charts,env){
+ const {t,en}=env,facts=[],add=(source,text,card,ref)=>facts.push({source,text:text.slice(0,420),...(card?{card}:{}),...ref})
+ if(serious(m.q+' '+(m.context||''))||!m.keys.length&&!charts[0])return []
+ for(const c of charts[0]?.draw||[]){const [,name]=c.label.split(' · ');add('tarot',c.label+(en?': ':'：')+c.say+t('。牌上画的是：','. On the card: ')+c.pic+(c.about?t('。这个位置看的是：','. This position shows ')+c.about:''),name.replace(/ (正位|逆位|upright|reversed)$/,''),{label:c.label,src:fromBooks('WT'),note:t('白话牌意由本项目撰写，画面和背景参考韦特。','Plain-language meanings were written for this app, with Waite as background.')})}
+ // How the cards lean overall, so the first sentence does not promise more than the cards do.
+ const lean=tilt(charts[0]?.draw)
+ if(lean!=null)add('tarot',t('大方向：'+['阻力偏多，不容易，要换个做法','有好有坏，看接下来怎么做','有机会，但要自己推一把','偏顺，值得去争取'][lean]+'。','Overall: '+['an uphill climb, so a different approach is needed','mixed, and what you do next matters','possible, but you will have to push for it','leaning your way, worth going for'][lean]+'.'))
+ if(m.keys.length&&(charts[1]||charts[2])){
+  const rows=findings(m,charts,env).rows
+  for(const [s,n] of m.reply?[['bazi',2],['astro',2]]:[['bazi',6],['astro',6]])for(const r of rows.filter(r=>r.source===s).slice(0,n))
+   // What it means comes first and the chart term second, so the model talks about life instead of reciting terms.
+   add(s,(r.base?t('说的是你自己：','About you: '):'')+(r.ok===false?r.head+t('。','. ')+r.text:r.text.replace(/[。.]$/,'')+t('（',' (')+r.head+t('）',')')),undefined,{label:r.head,tag:r.tag,src:r.src})
+  const f=forecast(m,charts,env)
+  if(f){
+   add('time',f.sum.replace('倾向：','大方向：'))
+   for(const r of m.reply?f.rows.slice(0,3):f.rows)add('time',r.y+t(' 年（'+levels[r.level][0]+'）：',' ('+levels[r.level][1]+'): ')+(r.plain.map(x=>cap(x)).join(t('；','. '))||t('平平稳稳，没什么特别的','nothing stands out')),undefined,{label:r.y+t(' 年：',': ')+t(...levels[r.level]),note:t('由程序按流年、木星和土星的位置推算，规则由本项目拟定。','Calculated from year pillars and the positions of Jupiter and Saturn, using rules written for this app.')})
+   if(f.theme)add('time',f.theme)
+  }
+ }
+ return facts
+}
 export async function compose(state,msg,charts,env){
- const clues=cite(collect(msg,charts,env),charts,env.by)
+ const clues=cite(collect(msg,charts,env),charts,env.by),facts=evidence(msg,charts,env)
 
  const history=historyFor(state.chat,msg)
  const topics=msg.keys.filter(k=>['academics','family','friends','growth'].includes(k))
@@ -128,10 +166,10 @@ export async function compose(state,msg,charts,env){
  })
  const question=angles.length?msg.q+'\n'+env.t('参考角度（非个人事实）：','Reflection prompts (not personal facts): ')+angles.join(' '):msg.q
  const response=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-  question,history,language:env.en?'English':'中文',clues:clues.map(({text,source})=>({text,source}))
+  question,asked:msg.q,facts:facts.map(({source,text,card})=>({source,text,...(card?{card}:{})})),today:new Date().toLocaleDateString('en-CA'),history,language:env.en?'English':'中文',clues:clues.map(({text,source})=>({text,source}))
  }),signal:AbortSignal.timeout(70000)})
  if(!response.ok)throw Error('unavailable')
  const result=await response.json()
- if(!result.answer||(clues.length&&!result.citations?.length))throw Error('validation')
- msg.generated={...result,clues,near:!!charts[1]?.near}
+ if(!result.answer||(!result.reading&&clues.length&&!result.citations?.length))throw Error('validation')
+ msg.generated={...result,clues,facts:result.reading?facts:null,near:!!charts[1]?.near}
 }

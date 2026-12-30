@@ -18,6 +18,8 @@ echo '== app logic'
 cd $A/src
 node test-new-topics.cjs
 node test-context.cjs
+node test-findings.cjs
+node test-forecast.cjs
 echo '== page build'
 cp ../index.html "$T/index.html"
 node build.cjs

@@ -7,12 +7,12 @@ const topicRules={
  friends:/人际|人際|朋友(?!圈广告)|友谊|友情|同事|同学|社交|闺蜜|室友|圈子|融入|同伴|团队关系|\b(?:friends?|friendships?|social life|social circle|coworkers?|colleagues?|roommates?|interpersonal|classmates?|new group|fit in|peers?)\b/i,
  growth:/个人成长|自我成长|自我提升|自我探索|改变自己|自信|自律|拖延|习惯|長處|长处|人生方向|自我价值|personal growth|self[- ](?:improvement|confidence|development|discovery|worth)|improve myself|procrastinat|\b(?:habits?|confidence|strengths?)\b/i,
  study:/学位|游学|交换生|留学|海外(?:读|念|求学|学业|申请)|出国(?:去)?(?:读|上学|学习|念|深造|进修)|国外.{0,6}(读|念|大学|学校|硕士|博士|研究生|上学|求学|进修)|奖学金|大学录取|申研|读研|讀書|留學|study(?:ing)? (?:abroad|overseas|in )|international student|overseas (?:stud|degree|school|education|university)|admission|scholarship|student visa|university|grad school|degree abroad|education abroad|study permit|exchange program|\bphd\b/i,
- move:/移民|定居|绿卡|永居|签证|居留|入籍|搬到国外|长期住|長居|移居|移民|簽證|移民|海外生活|润出去|immigra|migrat|relocat|residen(?:t|cy|ce)|settle|move abroad|moving abroad|live abroad|living abroad|green card|\bvisa\b|\bPR\b/i,
+ move:/移民|身份(?:问题|转换|变动|调整|申请|办)|\bh-?1b\b|\bopt\b|\bstem opt\b|\bperm\b|定居|绿卡|永居|签证|居留|入籍|搬到国外|长期住|長居|移居|移民|簽證|移民|海外生活|润出去|immigra|migrat|relocat|residen(?:t|cy|ce)|settle|move abroad|moving abroad|live abroad|living abroad|green card|\bvisa\b|\bPR\b/i,
  marriage:/结婚|婚姻|离婚|嫁|娶|合婚|婚配|夫妻|订婚|求婚|婚期|领证|正缘|配偶|老公|老婆|婚后|結婚|婚礼|成家|领证|婚運|婚运|marri|marry|wedding|divorc|spouse|husband|wife|engagement|propos(?:e|al)/i,
- love:/感情|恋爱|爱情|暧昧|谈恋|心动|相亲|复合|前任|回头|桃花|脱单|对象|喜欢我|好感|是否爱|他爱|她爱|重新开始|爱我|想我|另一半|男友|女友|男女朋友|伴侣|男朋友|女朋友|分手|出轨|吵架|挽回|单身|戀愛|愛情|关系|romance|romantic|dating|\bpartners?\b(?!\s+(?:firm|company))|\blove\b|crush|relationship|reconcil|break ?up|\bex\b|feelings|soulmate|likes? me|loves? me|dating|reconnect|boyfriend|girlfriend|come back|text me/i,
- career:/应聘|当经理|跳槽|升迁|职业|事业|工作|升职|跳槽|加薪|面试|辞职|加班|裁员|晋升|转行|转岗|创业|求职|裸辞|找工|失业|职场|外派|升迁|事業|换岗|career|\bjobs?\b|interview|employ|work(?:ing)? (?:abroad|overseas)|manager|hired|promotion|promoted|raise\b|quit|resign|layoff|start a business|job offer/i,
+ love:/感情|恋爱|爱情|暧昧|谈恋|心动|相亲|复合|前任|回头|桃花|脱单|对象|喜欢我|好感|是否爱|他爱|她爱|重新开始|爱我|想我|另一半|男友|女友|男女朋友|伴侣|男朋友|女朋友|分手|出轨|吵架|挽回|单身|戀愛|愛情|关系|romance|romantic|dating|\bpartners?\b(?!\s+(?:firm|company))|\blove\b|like me back|crush|relationship|reconcil|break ?up|\bex\b|feelings|soulmate|likes? me|loves? me|dating|reconnect|boyfriend|girlfriend|come back|text me/i,
+ career:/实习|秋招|春招|内推|应聘|当经理|跳槽|升迁|职业|事业|工作|升职|跳槽|加薪|面试|辞职|加班|裁员|晋升|转行|转岗|创业|求职|裸辞|找工|失业|职场|外派|升迁|事業|换岗|career|\bjobs?\b|\bintern(?:ship)?s?\b|interview|employ|work(?:ing)? (?:abroad|overseas)|manager|hired|promotion|promoted|raise\b|quit|resign|layoff|start (?:a|my own) business|own business|entrepreneur|job offer/i,
  money:/财运|发财|赚钱|钱|财富|收入|财务|偏财|正财|投资|破财|股票|理财|工资|彩票|存款|开销|借贷|买卖|收益|中奖|財運|财富|生意|money|financ|profit|wealth|income|salary|saving|invest|stock|lottery|rich\b|cash|debt|expenses?|spending|trade\b|budget/i,
- abroad:/去外国|去國外|出国|出國|出不了国|出得了国|出不出国|国外发展|远行|国外|海外|远行|远游|出境|出差|旅行|旅游|异国|外国|远方|出洋|外派|abroad|overseas|travel|go out of the country|international trip|foreign (country|countries)|another country|outside my country|cross.border|expat/i}
+ abroad:/(?:去|到|在|飞|搬到)\s?(?:日本|美国|英国|加拿大|澳洲|澳大利亚|新西兰|新加坡|德国|法国|荷兰|韩国|泰国|欧洲|北美|东南亚|迪拜)|\b(?:to|in) (?:Japan|America|the US|the UK|Britain|Canada|Australia|New Zealand|Singapore|Germany|France|Korea|Europe|Dubai)\b|驿马|驛馬|travell?ing horse|去外国|去國外|出国|出國|出不了国|出得了国|出不出国|国外发展|远行|国外|海外|远行|远游|出境|出差|旅行|旅游|异国|外国|远方|出洋|外派|abroad|overseas|travel|go out of the country|international trip|foreign (country|countries)|another country|outside my country|cross.border|expat/i}
 const second=[/外派|派我|employer|assignment/i,/录取|申请|申请材料|admi|application/i,/签证|审批|绿卡|永居|visa|approval|residency/i,/复合|分手|前任|回头|\bex\b|break.?up|come back/i,/适合|准备|ready|compatible/i,/跳槽|换工|离职|辞职|裸辞|quit|change job/i,/投资|股票|中奖|理财|彩票|invest|stock|lottery|trade/i]
 const third=[/旅行|旅游|时间|travel|trip/i,/钱|费用|学费|预算|cost|tuition/i,/适应|安顿|adjust/i,/冲突|吵|argue|argument/i,/离婚|破裂|divorce/i,/面试|interview/i,/共同|shared/i]
 const keys=['abroad','study','move','love','marriage','career','money']
@@ -169,14 +169,15 @@ export function readTopic(key,q,chart,en,by){
   if(!chart.draw?.length)return null
   for(const card of chart.draw){facts.push(card.label+' · '+card.word);refs.push(card.id)}
   const a=chart.draw[0],b=chart.draw.at(-1)
-  intro=a.label+t('，可以从“'+a.word+'”想起。',' suggests '+a.word+'.')
-  meaning=a!==b?t('再看'+b.label+'，提醒你留意“'+b.word+'”。','For '+b.label+', consider '+b.word+'.'):r.reason[lang]
-  if(chart.draw.length===3){
+  intro=a.label+t('：'+a.say+'。',': '+a.say+'.')
+  meaning=a!==b?t('再看'+b.label+'：'+b.say+'。','Then '+b.label+': '+b.say+'.'):r.reason[lang]
+  const barrier=chart.draw.find(x=>x.key==='block')
+  if(chart.draw.length===3&&barrier){
  refs.push('tarot.079')
- const barrier=chart.draw[1]
- why.push(t('第二张在阻碍位，“'+barrier.word+'”是值得核实的顾虑，不能直接当成事情会失败。','The obstacle position suggests checking '+barrier.word+' rather than assuming failure.'))
+ why.push(t('阻碍位的“'+barrier.say+'”是值得核实的顾虑，不能直接当成事情会失败。','In the obstacle position, “'+barrier.say+'” is worth checking. It does not mean things will fail.'))
  }
- if(chart.draw.length===5)refs.push('tarot.080')
+ if(chart.draw.some(x=>x.key==='next'))refs.push('tarot.082')
+ if(chart.draw.some(x=>x.key==='need'))refs.push('tarot.080')
  if(chart.draw.length===1)refs.push('tarot.081')
   why.push(t('按照原牌位和正逆位解读，追问没有重新抽牌。','The original positions and orientations were kept. No redraw.'))
  }

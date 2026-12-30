@@ -19,7 +19,7 @@ cd outputs/Souluna
 
 Opening [index.html](outputs/Souluna/index.html) directly gives access to the bundled interface and local reference material. Model generation requires the local server. If generation fails or the app rejects an answer, it can display fallback guidance. The launcher can also select an older Qwen setup if the Gemma files are missing.
 
-Use the language switch in the header. Guest access is available. Local account records stay in the current browser. Reloading ends the session and clears chats and charts. Save any answers you want to keep before refreshing. The app does not automatically train on conversations.
+Use the language switch in the header. Guest access is available. Local account records stay in the current browser. Reloading ends the session and clears chats. Birth details stay in the browser only if you tick the box to remember them, and the birth form can delete them. Save any answers you want to keep before refreshing. The app does not automatically train on conversations.
 
 ## Checks
 

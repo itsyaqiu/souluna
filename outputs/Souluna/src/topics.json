@@ -69,7 +69,7 @@
    ],
    [
     "我什么时候能去国外旅行",
-    "When could I travel overseas?"
+    "When will I get to travel abroad?"
    ]
   ]
  },
@@ -142,7 +142,7 @@
    ],
    [
     "我什么时候能去国外旅行",
-    "When could I travel overseas?"
+    "When will I get to travel abroad?"
    ]
   ]
  },
@@ -213,7 +213,7 @@
    ],
    [
     "我什么时候能去国外旅行",
-    "When could I travel overseas?"
+    "When will I get to travel abroad?"
    ]
   ]
  },
@@ -261,9 +261,9 @@
   "domain": "dialogue",
   "category": "专题追问",
   "title": "我什么时候能去国外旅行",
-  "title_en": "When could I travel overseas?",
+  "title_en": "When will I get to travel abroad?",
   "text": "我什么时候能去国外旅行｜单凭这份解读，判断不了你有没有“出国运”。先选一个能请到假的时间段，再核对目的地和行程安排。",
-  "text_en": "When could I travel overseas? | This reading cannot tell you whether you will go abroad. Start with dates you can take off, then check the destination and itinerary.",
+  "text_en": "When will I get to travel abroad? | This reading cannot tell you whether you will go abroad. Start with dates you can take off, then check the destination and itinerary.",
   "refs": [
    "P"
   ],
@@ -338,11 +338,11 @@
   "questions": [
    [
     "我适合去国外读研吗",
-    "Would studying for a degree abroad suit me?"
+    "Is studying abroad right for me?"
    ],
    [
     "申请能过吗",
-    "Will my university application succeed?"
+    "Will my university application be accepted?"
    ],
    [
     "我担心留学费用",
@@ -413,11 +413,11 @@
   "questions": [
    [
     "我适合去国外读研吗",
-    "Would studying for a degree abroad suit me?"
+    "Is studying abroad right for me?"
    ],
    [
     "申请能过吗",
-    "Will my university application succeed?"
+    "Will my university application be accepted?"
    ],
    [
     "我担心留学费用",
@@ -486,11 +486,11 @@
   "questions": [
    [
     "我适合去国外读研吗",
-    "Would studying for a degree abroad suit me?"
+    "Is studying abroad right for me?"
    ],
    [
     "申请能过吗",
-    "Will my university application succeed?"
+    "Will my university application be accepted?"
    ],
    [
     "我担心留学费用",
@@ -504,9 +504,9 @@
   "domain": "dialogue",
   "category": "专题追问",
   "title": "我适合去国外读研吗",
-  "title_en": "Would studying for a degree abroad suit me?",
+  "title_en": "Is studying abroad right for me?",
   "text": "我适合去国外读研吗｜解读不能预测录取结果，也不能替你决定是否适合留学。选一门目标课程，看看它能不能教会你最想学的技能。",
-  "text_en": "Would studying for a degree abroad suit me? | A reading cannot predict admission or decide whether studying abroad suits you. Pick one course and compare its syllabus with the skill you most want to learn.",
+  "text_en": "Is studying abroad right for me? | A reading cannot predict admission or decide whether studying abroad suits you. Pick one course and compare its syllabus with the skill you most want to learn.",
   "refs": [
    "P"
   ],
@@ -523,9 +523,9 @@
   "domain": "dialogue",
   "category": "专题追问",
   "title": "申请能过吗",
-  "title_en": "Will my university application succeed?",
+  "title_en": "Will my university application be accepted?",
   "text": "申请能过吗｜解读不能预测录取结果，也不能替你决定是否适合留学。把已经符合的要求和还缺的材料分开，先处理最早截止的一项。",
-  "text_en": "Will my university application succeed? | A reading cannot predict admission or decide whether studying abroad suits you. Separate requirements you meet from missing documents. Start with the earliest deadline.",
+  "text_en": "Will my university application be accepted? | A reading cannot predict admission or decide whether studying abroad suits you. Separate requirements you meet from missing documents. Start with the earliest deadline.",
   "refs": [
    "P"
   ],
@@ -618,7 +618,7 @@
   "questions": [
    [
     "我适合移民定居吗",
-    "Could I settle overseas long term?"
+    "Is moving abroad for good right for me?"
    ],
    [
     "我的签证能下来吗",
@@ -692,7 +692,7 @@
   "questions": [
    [
     "我适合移民定居吗",
-    "Could I settle overseas long term?"
+    "Is moving abroad for good right for me?"
    ],
    [
     "我的签证能下来吗",
@@ -764,7 +764,7 @@
   "questions": [
    [
     "我适合移民定居吗",
-    "Could I settle overseas long term?"
+    "Is moving abroad for good right for me?"
    ],
    [
     "我的签证能下来吗",
@@ -782,9 +782,9 @@
   "domain": "dialogue",
   "category": "专题追问",
   "title": "我适合移民定居吗",
-  "title_en": "Could I settle overseas long term?",
+  "title_en": "Is moving abroad for good right for me?",
   "text": "我适合移民定居吗｜这份解读无法判断移民、签证或永居申请能否获批。想象搬家半年后的普通一天。工作、通勤和照顾家人，哪一项最难安排？",
-  "text_en": "Could I settle overseas long term? | This reading cannot tell you whether a visa or residence application will be approved. Picture an ordinary day six months after moving. Which is hardest to arrange, work, travel or family care?",
+  "text_en": "Is moving abroad for good right for me? | This reading cannot tell you whether a visa or residence application will be approved. Picture an ordinary day six months after moving. Which is hardest to arrange, work, travel or family care?",
   "refs": [
    "P"
   ],
@@ -896,7 +896,7 @@
   "questions": [
    [
     "对方喜欢我吗",
-    "Do they like me?"
+    "Do they like me back?"
    ],
    [
     "前任会回来吗",
@@ -970,7 +970,7 @@
   "questions": [
    [
     "对方喜欢我吗",
-    "Do they like me?"
+    "Do they like me back?"
    ],
    [
     "前任会回来吗",
@@ -1042,7 +1042,7 @@
   "questions": [
    [
     "对方喜欢我吗",
-    "Do they like me?"
+    "Do they like me back?"
    ],
    [
     "前任会回来吗",
@@ -1060,9 +1060,9 @@
   "domain": "dialogue",
   "category": "专题追问",
   "title": "对方喜欢我吗",
-  "title_en": "Do they like me?",
+  "title_en": "Do they like me back?",
   "text": "对方喜欢我吗｜这份解读看不出对方的心思，也不能断定你们会不会在一起。回想一次你主动约对方之后的回应。对方是否愿意一起定下时间？",
-  "text_en": "Do they like me? | A reading cannot reveal another person's feelings or tell you how the relationship will turn out. Think of the last invitation you made. Did they help set a time?",
+  "text_en": "Do they like me back? | A reading cannot reveal another person's feelings or tell you how the relationship will turn out. Think of the last invitation you made. Did they help set a time?",
   "refs": [
    "P"
   ],
@@ -1177,7 +1177,7 @@
   "questions": [
    [
     "我哪年能结婚",
-    "What year will I marry?"
+    "When will I get married?"
    ],
    [
     "我们适合结婚吗",
@@ -1254,7 +1254,7 @@
   "questions": [
    [
     "我哪年能结婚",
-    "What year will I marry?"
+    "When will I get married?"
    ],
    [
     "我们适合结婚吗",
@@ -1329,7 +1329,7 @@
   "questions": [
    [
     "我哪年能结婚",
-    "What year will I marry?"
+    "When will I get married?"
    ],
    [
     "我们适合结婚吗",
@@ -1347,9 +1347,9 @@
   "domain": "dialogue",
   "category": "专题追问",
   "title": "我哪年能结婚",
-  "title_en": "What year will I marry?",
+  "title_en": "When will I get married?",
   "text": "我哪年能结婚｜不能据此判断你会不会结婚、哪天结婚或是否会离婚。如果双方都愿意，可以先聊聊各自希望的时间和要准备的事情。",
-  "text_en": "What year will I marry? | This cannot establish a wedding date or predict marriage or divorce. If you both want to marry, compare your preferred timelines and what needs to be ready.",
+  "text_en": "When will I get married? | This cannot establish a wedding date or predict marriage or divorce. If you both want to marry, compare your preferred timelines and what needs to be ready.",
   "refs": [
    "P"
   ],
@@ -1464,7 +1464,7 @@
   "questions": [
    [
     "我能升职吗",
-    "Am I getting promoted?"
+    "Will I get promoted?"
    ],
    [
     "该不该换工作",
@@ -1541,7 +1541,7 @@
   "questions": [
    [
     "我能升职吗",
-    "Am I getting promoted?"
+    "Will I get promoted?"
    ],
    [
     "该不该换工作",
@@ -1616,7 +1616,7 @@
   "questions": [
    [
     "我能升职吗",
-    "Am I getting promoted?"
+    "Will I get promoted?"
    ],
    [
     "该不该换工作",
@@ -1634,9 +1634,9 @@
   "domain": "dialogue",
   "category": "专题追问",
   "title": "我能升职吗",
-  "title_en": "Am I getting promoted?",
+  "title_en": "Will I get promoted?",
   "text": "我能升职吗｜这份解读不能确定你会升职、拿到工作或应该辞职。可以问主管，下一职级最看重哪项成果、什么时候评估。",
-  "text_en": "Am I getting promoted? | This reading cannot predict a job offer or promotion or decide whether you should resign. Ask which achievement matters most for the next role and when it will be reviewed.",
+  "text_en": "Will I get promoted? | This reading cannot predict a job offer or promotion or decide whether you should resign. Ask which achievement matters most for the next role and when it will be reviewed.",
   "refs": [
    "P"
   ],
@@ -1749,7 +1749,7 @@
   "questions": [
    [
     "我最近财运好吗",
-    "How is my money luck?"
+    "What does my chart say about money?"
    ],
    [
     "偏财能看出该买什么吗",
@@ -1824,7 +1824,7 @@
   "questions": [
    [
     "我最近财运好吗",
-    "How is my money luck?"
+    "What does my chart say about money?"
    ],
    [
     "偏财能看出该买什么吗",
@@ -1897,7 +1897,7 @@
   "questions": [
    [
     "我最近财运好吗",
-    "How is my money luck?"
+    "What does my chart say about money?"
    ],
    [
     "偏财能看出该买什么吗",
@@ -1915,9 +1915,9 @@
   "domain": "dialogue",
   "category": "专题追问",
   "title": "我最近财运好吗",
-  "title_en": "How is my money luck?",
+  "title_en": "What does my chart say about money?",
   "text": "我最近财运好吗｜不能靠这份解读预测收益、中奖或保证发财。拿上个月的收入和固定开销对照一下，看看真正能留下多少。",
-  "text_en": "How is my money luck? | This reading cannot predict returns, lottery results or future wealth. Compare last month’s income and recurring expenses to see what remained.",
+  "text_en": "What does my chart say about money? | This reading cannot predict returns, lottery results or future wealth. Compare last month’s income and recurring expenses to see what remained.",
   "refs": [
    "P"
   ],
@@ -2015,7 +2015,7 @@
    ],
    [
     "从最近一次练习中挑三道错题，分清没读懂题、忘了步骤和来不及做，先练最常出错的那一类。",
-    "Take three recent mistakes. Separate misreading, missing a step and running out of time. Practise the most frequent issue first."
+    "Take three recent mistakes. Separate misreading, missing a step and running out of time. Practice the most frequent issue first."
    ],
    [
     "找两个专业各一份入门作业，分别试做半小时，记下遇到困难后还想继续的是哪一份。",
@@ -2025,7 +2025,7 @@
   "questions": [
    [
     "我的学习方法哪里可以改一改？",
-    "How can I improve the way I study?"
+    "How can I study better?"
    ],
    [
     "考试快到了，复习怎么安排？",
@@ -2089,7 +2089,7 @@
    ],
    [
     "从最近一次练习中挑三道错题，分清没读懂题、忘了步骤和来不及做，先练最常出错的那一类。",
-    "Take three recent mistakes. Separate misreading, missing a step and running out of time. Practise the most frequent issue first."
+    "Take three recent mistakes. Separate misreading, missing a step and running out of time. Practice the most frequent issue first."
    ],
    [
     "找两个专业各一份入门作业，分别试做半小时，记下遇到困难后还想继续的是哪一份。",
@@ -2099,7 +2099,7 @@
   "questions": [
    [
     "我的学习方法哪里可以改一改？",
-    "How can I improve the way I study?"
+    "How can I study better?"
    ],
    [
     "考试快到了，复习怎么安排？",
@@ -2163,7 +2163,7 @@
    ],
    [
     "从最近一次练习中挑三道错题，分清没读懂题、忘了步骤和来不及做，先练最常出错的那一类。",
-    "Take three recent mistakes. Separate misreading, missing a step and running out of time. Practise the most frequent issue first."
+    "Take three recent mistakes. Separate misreading, missing a step and running out of time. Practice the most frequent issue first."
    ],
    [
     "找两个专业各一份入门作业，分别试做半小时，记下遇到困难后还想继续的是哪一份。",
@@ -2173,7 +2173,7 @@
   "questions": [
    [
     "我的学习方法哪里可以改一改？",
-    "How can I improve the way I study?"
+    "How can I study better?"
    ],
    [
     "考试快到了，复习怎么安排？",
@@ -2194,7 +2194,7 @@
   "topic": "academics",
   "category": "情境问答",
   "title": "我的学习方法哪里可以改一改？",
-  "title_en": "How can I improve the way I study?",
+  "title_en": "How can I study better?",
   "aliases": [
    "学业"
   ],
@@ -2202,7 +2202,7 @@
    "Academics"
   ],
   "text": "我的学习方法哪里可以改一改？｜合上笔记，试着把今天学的一点讲给同学听。卡住的那一步就是下次复习的起点。不能凭这些线索断定分数、录取或学习能力。",
-  "text_en": "How can I improve the way I study? | Close your notes and explain one idea to a classmate. Start your next review where the explanation broke down. These symbols cannot establish grades, admission or ability.",
+  "text_en": "How can I study better? | Close your notes and explain one idea to a classmate. Start your next review where the explanation broke down. These symbols cannot establish grades, admission or ability.",
   "refs": [
    "P"
   ]
@@ -2221,7 +2221,7 @@
    "Academics"
   ],
   "text": "考试快到了，复习怎么安排？｜从最近一次练习中挑三道错题，分清没读懂题、忘了步骤和来不及做，先练最常出错的那一类。不能凭这些线索断定分数、录取或学习能力。",
-  "text_en": "How should I prepare for my exam? | Take three recent mistakes. Separate misreading, missing a step and running out of time. Practise the most frequent issue first. These symbols cannot establish grades, admission or ability.",
+  "text_en": "How should I prepare for my exam? | Take three recent mistakes. Separate misreading, missing a step and running out of time. Practice the most frequent issue first. These symbols cannot establish grades, admission or ability.",
   "refs": [
    "P"
   ]
@@ -2870,7 +2870,7 @@
    ],
    [
     "我缺少自信，怎么找到自己的长处？",
-    "How do I recognise my strengths when I lack confidence?"
+    "How do I recognize my strengths when I lack confidence?"
    ]
   ],
   "refs": [
@@ -2944,7 +2944,7 @@
    ],
    [
     "我缺少自信，怎么找到自己的长处？",
-    "How do I recognise my strengths when I lack confidence?"
+    "How do I recognize my strengths when I lack confidence?"
    ]
   ],
   "refs": [
@@ -3018,7 +3018,7 @@
    ],
    [
     "我缺少自信，怎么找到自己的长处？",
-    "How do I recognise my strengths when I lack confidence?"
+    "How do I recognize my strengths when I lack confidence?"
    ]
   ],
   "refs": [
@@ -3069,7 +3069,7 @@
   "topic": "growth",
   "category": "情境问答",
   "title": "我缺少自信，怎么找到自己的长处？",
-  "title_en": "How do I recognise my strengths when I lack confidence?",
+  "title_en": "How do I recognize my strengths when I lack confidence?",
   "aliases": [
    "个人成长"
   ],
@@ -3077,7 +3077,7 @@
    "Personal growth"
   ],
   "text": "我缺少自信，怎么找到自己的长处？｜挑一件你确实做完的小事，写下最难的一步和你用了什么方法。再找一次用过同样方法的经历。这些线索不能定义你的性格或限制潜力。",
-  "text_en": "How do I recognise my strengths when I lack confidence? | Pick a small task you finished. Write down the hardest step and how you handled it, then look for another time that skill helped. These themes do not define personality or potential.",
+  "text_en": "How do I recognize my strengths when I lack confidence? | Pick a small task you finished. Write down the hardest step and how you handled it, then look for another time that skill helped. These themes do not define personality or potential.",
   "refs": [
    "P"
   ]

@@ -384,865 +384,865 @@ Refs A6, A7, P
 
 ## 1st house ruler in the 1st house [astro.065]
 
-1st house ruler in the 1st house | The ruler returns to its own house. Start with choices and feedback within self-expression and initiative. Check sign and aspects before interpreting ease or difficulty.
+1st house ruler in the 1st house | You act from your own feelings and self-image, and what people see is what they get. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 1st house ruler in the 2nd house [astro.066]
 
-1st house ruler in the 2nd house | Explore self-expression and initiative through budgeting and priorities. Ask how recent experiences with budgeting and priorities have shaped your approach to self-expression and initiative.
+1st house ruler in the 2nd house | You focus on money and security, and you move up through your own effort. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 1st house ruler in the 3rd house [astro.067]
 
-1st house ruler in the 3rd house | Explore self-expression and initiative through everyday conversations and study. Ask how recent experiences with everyday conversations and study have shaped your approach to self-expression and initiative.
+1st house ruler in the 3rd house | You love to talk and learn, rarely sit still, and get to know people by chatting, writing and getting around. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 1st house ruler in the 4th house [astro.068]
 
-1st house ruler in the 4th house | Explore self-expression and initiative through home life and family roles. Ask how recent experiences with home life and family roles have shaped your approach to self-expression and initiative.
+1st house ruler in the 4th house | Home and security matter to you, and you are at your best when you feel safe. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 1st house ruler in the 5th house [astro.069]
 
-1st house ruler in the 5th house | Explore self-expression and initiative through creative play and dating. Ask how recent experiences with creative play and dating have shaped your approach to self-expression and initiative.
+1st house ruler in the 5th house | You like to perform and create, and fun, romance and hobbies matter a lot. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 1st house ruler in the 6th house [astro.070]
 
-1st house ruler in the 6th house | Explore self-expression and initiative through daily schedules and tasks. Ask how recent experiences with daily schedules and tasks have shaped your approach to self-expression and initiative.
+1st house ruler in the 6th house | You find yourself through daily work and discipline, and being useful matters to you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 1st house ruler in the 7th house [astro.071]
 
-1st house ruler in the 7th house | Explore self-expression and initiative through one-to-one agreements. Ask how recent experiences with one-to-one agreements have shaped your approach to self-expression and initiative.
+1st house ruler in the 7th house | You see yourself most clearly through other people and tend to adjust to a partner. The older view warns that trouble can also come through a partner. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 1st house ruler in the 8th house [astro.072]
 
-1st house ruler in the 8th house | Explore self-expression and initiative through shared budgets and privacy boundaries. Ask how recent experiences with shared budgets and privacy boundaries have shaped your approach to self-expression and initiative.
+1st house ruler in the 8th house | You feel things deeply, big changes keep reshaping you, and you notice what others leave unsaid. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 1st house ruler in the 9th house [astro.073]
 
-1st house ruler in the 9th house | Explore self-expression and initiative through travel and higher education. Ask how recent experiences with travel and higher education have shaped your approach to self-expression and initiative.
+1st house ruler in the 9th house | You look far beyond home, drawn to other cultures, beliefs and learning, and you need freedom. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 1st house ruler in the 10th house [astro.074]
 
-1st house ruler in the 10th house | Explore self-expression and initiative through career plans and public roles. Ask how recent experiences with career plans and public roles have shaped your approach to self-expression and initiative.
+1st house ruler in the 10th house | You are ambitious, your work and identity are closely tied, and recognition matters. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 1st house ruler in the 11th house [astro.075]
 
-1st house ruler in the 11th house | Explore self-expression and initiative through friendships and group projects. Ask how recent experiences with friendships and group projects have shaped your approach to self-expression and initiative.
+1st house ruler in the 11th house | You come alive around friends and people who share your interests. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 1st house ruler in the 12th house [astro.076]
 
-1st house ruler in the 12th house | Explore self-expression and initiative through private reflection and behind-the-scenes work. Ask how recent experiences with private reflection and behind-the-scenes work have shaped your approach to self-expression and initiative.
+1st house ruler in the 12th house | You need time alone and are most at ease behind the scenes, with a rich inner life that is hard to explain. The older view is a hard start and a better later life. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 1st house [astro.077]
 
-2nd house ruler in the 1st house | Explore personal resources and values through personal decisions and self-presentation. Ask how recent experiences with personal decisions and self-presentation have shaped your approach to personal resources and values.
+2nd house ruler in the 1st house | You make your money through your own skill, and it shows up when you go after it. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 2nd house [astro.078]
 
-2nd house ruler in the 2nd house | The ruler returns to its own house. Start with choices and feedback within personal resources and values. Check sign and aspects before interpreting ease or difficulty.
+2nd house ruler in the 2nd house | You pay close attention to money and feel safe when there is some saved. You track spending more than most people, and working with money directly can suit you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 3rd house [astro.079]
 
-2nd house ruler in the 3rd house | Explore personal resources and values through everyday conversations and study. Ask how recent experiences with everyday conversations and study have shaped your approach to personal resources and values.
+2nd house ruler in the 3rd house | You can earn by writing, making content or teaching, and local connections bring in work. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 4th house [astro.080]
 
-2nd house ruler in the 4th house | Explore personal resources and values through home life and family roles. Ask how recent experiences with home life and family roles have shaped your approach to personal resources and values.
+2nd house ruler in the 4th house | Money is tied to family and property. Your family may help out, or you may earn from home. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 5th house [astro.081]
 
-2nd house ruler in the 5th house | Explore personal resources and values through creative play and dating. Ask how recent experiences with creative play and dating have shaped your approach to personal resources and values.
+2nd house ruler in the 5th house | A hobby can pay, through creative work, entertainment or sports. Money also goes to fun, children and people you love, and you like a gamble, so keep the bets small. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 6th house [astro.082]
 
-2nd house ruler in the 6th house | Explore personal resources and values through daily schedules and tasks. Ask how recent experiences with daily schedules and tasks have shaped your approach to personal resources and values.
+2nd house ruler in the 6th house | Your money comes from daily work, a craft and being organized. Health or animal-related work can suit you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 7th house [astro.083]
 
-2nd house ruler in the 7th house | Explore personal resources and values through one-to-one agreements. Ask how recent experiences with one-to-one agreements have shaped your approach to personal resources and values.
+2nd house ruler in the 7th house | Money comes through other people: clients, partners, a spouse. Put the split in writing first. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 8th house [astro.084]
 
-2nd house ruler in the 8th house | Explore personal resources and values through shared budgets and privacy boundaries. Ask how recent experiences with shared budgets and privacy boundaries have shaped your approach to personal resources and values.
+2nd house ruler in the 8th house | You often deal with other people's money. Insurance, financial advice, investing or psychology can suit you, and an inheritance may play a part. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 9th house [astro.085]
 
-2nd house ruler in the 9th house | Explore personal resources and values through travel and higher education. Ask how recent experiences with travel and higher education have shaped your approach to personal resources and values.
+2nd house ruler in the 9th house | Your money is farther from home: other cities, overseas, education, publishing or cross-border work. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 10th house [astro.086]
 
-2nd house ruler in the 10th house | Explore personal resources and values through career plans and public roles. Ask how recent experiences with career plans and public roles have shaped your approach to personal resources and values.
+2nd house ruler in the 10th house | Your income follows your title, so build the career first and the money comes with it. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 11th house [astro.087]
 
-2nd house ruler in the 11th house | Explore personal resources and values through friendships and group projects. Ask how recent experiences with friendships and group projects have shaped your approach to personal resources and values.
+2nd house ruler in the 11th house | Friends and contacts bring you ways to earn, by referral or by inviting you in. Keep the accounts clear, even with friends. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 2nd house ruler in the 12th house [astro.088]
 
-2nd house ruler in the 12th house | Explore personal resources and values through private reflection and behind-the-scenes work. Ask how recent experiences with private reflection and behind-the-scenes work have shaped your approach to personal resources and values.
+2nd house ruler in the 12th house | Money slips away without you noticing, and getting established takes longer. Work in hospitals, nonprofits or other places that help people can suit you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 1st house [astro.089]
 
-3rd house ruler in the 1st house | Explore learning and communication through personal decisions and self-presentation. Ask how recent experiences with personal decisions and self-presentation have shaped your approach to learning and communication.
+3rd house ruler in the 1st house | You are talkative and curious, and people notice it first. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 2nd house [astro.090]
 
-3rd house ruler in the 2nd house | Explore learning and communication through budgeting and priorities. Ask how recent experiences with budgeting and priorities have shaped your approach to learning and communication.
+3rd house ruler in the 2nd house | Speaking, writing or teaching can earn you money, and the older view favors ventures with siblings. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 3rd house [astro.091]
 
-3rd house ruler in the 3rd house | The ruler returns to its own house. Start with choices and feedback within learning and communication. Check sign and aspects before interpreting ease or difficulty.
+3rd house ruler in the 3rd house | Your mind stays busy. You like to connect people and know what is going on, though you can get distracted. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 4th house [astro.092]
 
-3rd house ruler in the 4th house | Explore learning and communication through home life and family roles. Ask how recent experiences with home life and family roles have shaped your approach to learning and communication.
+3rd house ruler in the 4th house | You are often the one who keeps the family in touch, and you write well quietly at home. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 5th house [astro.093]
 
-3rd house ruler in the 5th house | Explore learning and communication through creative play and dating. Ask how recent experiences with creative play and dating have shaped your approach to learning and communication.
+3rd house ruler in the 5th house | You talk with flair, enjoy writing about life and creative work, and often travel for fun. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 6th house [astro.094]
 
-3rd house ruler in the 6th house | Explore learning and communication through daily schedules and tasks. Ask how recent experiences with daily schedules and tasks have shaped your approach to learning and communication.
+3rd house ruler in the 6th house | Work involves a lot of talking and writing, and your mind is often on daily routines. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 7th house [astro.095]
 
-3rd house ruler in the 7th house | Explore learning and communication through one-to-one agreements. Ask how recent experiences with one-to-one agreements have shaped your approach to learning and communication.
+3rd house ruler in the 7th house | You want a partner you can talk to, and you often work things out by talking with them. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 8th house [astro.096]
 
-3rd house ruler in the 8th house | Explore learning and communication through shared budgets and privacy boundaries. Ask how recent experiences with shared budgets and privacy boundaries have shaped your approach to learning and communication.
+3rd house ruler in the 8th house | You are curious about what is under the surface, which suits research or psychology, and you keep your own thoughts guarded. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 9th house [astro.097]
 
-3rd house ruler in the 9th house | Explore learning and communication through travel and higher education. Ask how recent experiences with travel and higher education have shaped your approach to learning and communication.
+3rd house ruler in the 9th house | You keep learning, often toward higher degrees, beliefs or other cultures, and may travel to study. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 10th house [astro.098]
 
-3rd house ruler in the 10th house | Explore learning and communication through career plans and public roles. Ask how recent experiences with career plans and public roles have shaped your approach to learning and communication.
+3rd house ruler in the 10th house | You build your name by writing and speaking and often speak for the team. The older view adds a job with travel. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 11th house [astro.099]
 
-3rd house ruler in the 11th house | Explore learning and communication through friendships and group projects. Ask how recent experiences with friendships and group projects have shaped your approach to learning and communication.
+3rd house ruler in the 11th house | You make friends by talking, enjoy thinking with a group, and may have friends in several countries. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 3rd house ruler in the 12th house [astro.100]
 
-3rd house ruler in the 12th house | Explore learning and communication through private reflection and behind-the-scenes work. Ask how recent experiences with private reflection and behind-the-scenes work have shaped your approach to learning and communication.
+3rd house ruler in the 12th house | You have a strong imagination and write best alone, though you can be hard to follow. The older view says to read documents carefully before signing. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 1st house [astro.101]
 
-4th house ruler in the 1st house | Explore home and roots through personal decisions and self-presentation. Ask how recent experiences with personal decisions and self-presentation have shaped your approach to home and roots.
+4th house ruler in the 1st house | Family and upbringing shape who you are, and people can tell. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 2nd house [astro.102]
 
-4th house ruler in the 2nd house | Explore home and roots through budgeting and priorities. Ask how recent experiences with budgeting and priorities have shaped your approach to home and roots.
+4th house ruler in the 2nd house | Home and money are closely linked. Owning property matters, and you may follow a family line of work. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 3rd house [astro.103]
 
-4th house ruler in the 3rd house | Explore home and roots through everyday conversations and study. Ask how recent experiences with everyday conversations and study have shaped your approach to home and roots.
+4th house ruler in the 3rd house | Family is a constant topic. Sources differ on where you live: one says frequent moves, another says deep roots close by. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 4th house [astro.104]
 
-4th house ruler in the 4th house | The ruler returns to its own house. Start with choices and feedback within home and roots. Check sign and aspects before interpreting ease or difficulty.
+4th house ruler in the 4th house | Home comes first, your roots run deep, and leaving is not easy. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 5th house [astro.105]
 
-4th house ruler in the 5th house | Explore home and roots through creative play and dating. Ask how recent experiences with creative play and dating have shaped your approach to home and roots.
+4th house ruler in the 5th house | Home is lively and centers on children, hobbies or the arts. The older view warns against spending family money on fun. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 6th house [astro.106]
 
-4th house ruler in the 6th house | Explore home and roots through daily schedules and tasks. Ask how recent experiences with daily schedules and tasks have shaped your approach to home and roots.
+4th house ruler in the 6th house | You like an organized home, and family habits influence the work you choose. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 7th house [astro.107]
 
-4th house ruler in the 7th house | Explore home and roots through one-to-one agreements. Ask how recent experiences with one-to-one agreements have shaped your approach to home and roots.
+4th house ruler in the 7th house | You want a steady partner early, and marriage means security to you. The older view reads it as a wealthy, stable marriage. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 8th house [astro.108]
 
-4th house ruler in the 8th house | Explore home and roots through shared budgets and privacy boundaries. Ask how recent experiences with shared budgets and privacy boundaries have shaped your approach to home and roots.
+4th house ruler in the 8th house | You keep what really goes on at home private, and in the older view an inheritance helps you get ahead. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 9th house [astro.109]
 
-4th house ruler in the 9th house | Explore home and roots through travel and higher education. Ask how recent experiences with travel and higher education have shaped your approach to home and roots.
+4th house ruler in the 9th house | Your property or home may be far from where you were born, and it often holds books and touches of other cultures. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 10th house [astro.110]
 
-4th house ruler in the 10th house | Explore home and roots through career plans and public roles. Ask how recent experiences with career plans and public roles have shaped your approach to home and roots.
+4th house ruler in the 10th house | Home and career overlap, and family ideas influence the work you choose. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 11th house [astro.111]
 
-4th house ruler in the 11th house | Explore home and roots through friendships and group projects. Ask how recent experiences with friendships and group projects have shaped your approach to home and roots.
+4th house ruler in the 11th house | You treat friends like family, and those friendships last. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 4th house ruler in the 12th house [astro.112]
 
-4th house ruler in the 12th house | Explore home and roots through private reflection and behind-the-scenes work. Ask how recent experiences with private reflection and behind-the-scenes work have shaped your approach to home and roots.
+4th house ruler in the 12th house | You like a quiet, tucked-away home, and the older view places it far from the crowd. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 1st house [astro.113]
 
-5th house ruler in the 1st house | Explore creativity and romance through personal decisions and self-presentation. Ask how recent experiences with personal decisions and self-presentation have shaped your approach to creativity and romance.
+5th house ruler in the 1st house | You are a romantic and it shows. People can tell when you like someone, and you know how to flirt. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 2nd house [astro.114]
 
-5th house ruler in the 2nd house | Explore creativity and romance through budgeting and priorities. Ask how recent experiences with budgeting and priorities have shaped your approach to creativity and romance.
+5th house ruler in the 2nd house | You spend on romance, beautiful things and good times, so it helps to keep an eye on the budget. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 3rd house [astro.115]
 
-5th house ruler in the 3rd house | Explore creativity and romance through everyday conversations and study. Ask how recent experiences with everyday conversations and study have shaped your approach to creativity and romance.
+5th house ruler in the 3rd house | You fall for good conversation, and talking or writing brings you closer. You can also overthink a romance instead of feeling it. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 4th house [astro.116]
 
-5th house ruler in the 4th house | Explore creativity and romance through home life and family roles. Ask how recent experiences with home life and family roles have shaped your approach to creativity and romance.
+5th house ruler in the 4th house | You keep romance private, like staying in together and want your family to approve. You often click with people from a similar background. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 5th house [astro.117]
 
-5th house ruler in the 5th house | The ruler returns to its own house. Start with choices and feedback within creativity and romance. Check sign and aspects before interpreting ease or difficulty.
+5th house ruler in the 5th house | You love being in love, and you go for creative, expressive people. You date for fun and can take risks with your heart. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 6th house [astro.118]
 
-5th house ruler in the 6th house | Explore creativity and romance through daily schedules and tasks. Ask how recent experiences with daily schedules and tasks have shaped your approach to creativity and romance.
+5th house ruler in the 6th house | You are likely to meet someone at work or in your daily routine. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 7th house [astro.119]
 
-5th house ruler in the 7th house | Explore creativity and romance through one-to-one agreements. Ask how recent experiences with one-to-one agreements have shaped your approach to creativity and romance.
+5th house ruler in the 7th house | You date to find the one. You want shared hobbies, and you may change yourself to suit your partner. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 8th house [astro.120]
 
-5th house ruler in the 8th house | Explore creativity and romance through shared budgets and privacy boundaries. Ask how recent experiences with shared budgets and privacy boundaries have shaped your approach to creativity and romance.
+5th house ruler in the 8th house | You love intensely and want real closeness, and at times the feeling can overwhelm you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 9th house [astro.121]
 
-5th house ruler in the 9th house | Explore creativity and romance through travel and higher education. Ask how recent experiences with travel and higher education have shaped your approach to creativity and romance.
+5th house ruler in the 9th house | You may find romance while traveling or studying, often with someone from a different culture or belief. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 10th house [astro.122]
 
-5th house ruler in the 10th house | Explore creativity and romance through career plans and public roles. Ask how recent experiences with career plans and public roles have shaped your approach to creativity and romance.
+5th house ruler in the 10th house | You may meet someone through work, and people may talk about your love life in ways that touch your reputation. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 11th house [astro.123]
 
-5th house ruler in the 11th house | Explore creativity and romance through friendships and group projects. Ask how recent experiences with friendships and group projects have shaped your approach to creativity and romance.
+5th house ruler in the 11th house | Friends turn into something more, mostly at parties, clubs or shared hobbies. If you want to meet someone, say yes to more invitations. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 5th house ruler in the 12th house [astro.124]
 
-5th house ruler in the 12th house | Explore creativity and romance through private reflection and behind-the-scenes work. Ask how recent experiences with private reflection and behind-the-scenes work have shaped your approach to creativity and romance.
+5th house ruler in the 12th house | You tend to keep your feelings hidden, and complicated or secret relationships can draw you in. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 1st house [astro.125]
 
-6th house ruler in the 1st house | Explore routines and work habits through personal decisions and self-presentation. Ask how recent experiences with personal decisions and self-presentation have shaped your approach to routines and work habits.
+6th house ruler in the 1st house | People notice how steady and careful you are, and mastering a skill gives you direction. The older view says to avoid excess and look after your health. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 2nd house [astro.126]
 
-6th house ruler in the 2nd house | Explore routines and work habits through budgeting and priorities. Ask how recent experiences with budgeting and priorities have shaped your approach to routines and work habits.
+6th house ruler in the 2nd house | Your days revolve around earning, a steady job makes you feel secure, and you know what effort is worth. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 3rd house [astro.127]
 
-6th house ruler in the 3rd house | Explore routines and work habits through everyday conversations and study. Ask how recent experiences with everyday conversations and study have shaped your approach to routines and work habits.
+6th house ruler in the 3rd house | Daily work means writing, talking or teaching, and you need variety to stay with it. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 4th house [astro.128]
 
-6th house ruler in the 4th house | Explore routines and work habits through home life and family roles. Ask how recent experiences with home life and family roles have shaped your approach to routines and work habits.
+6th house ruler in the 4th house | You may work from home or with family, and real estate, interiors or care work can suit you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 5th house [astro.129]
 
-6th house ruler in the 5th house | Explore routines and work habits through creative play and dating. Ask how recent experiences with creative play and dating have shaped your approach to routines and work habits.
+6th house ruler in the 5th house | Work needs to be creative and fun, like design or performing, which take both ideas and skill. A coworker may become a romance. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 6th house [astro.130]
 
-6th house ruler in the 6th house | The ruler returns to its own house. Start with choices and feedback within routines and work habits. Check sign and aspects before interpreting ease or difficulty.
+6th house ruler in the 6th house | You are detailed and rely on routine, which suits technical, organized or animal-related work. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 7th house [astro.131]
 
-6th house ruler in the 7th house | Explore routines and work habits through one-to-one agreements. Ask how recent experiences with one-to-one agreements have shaped your approach to routines and work habits.
+6th house ruler in the 7th house | One-on-one client work or teaming up suits you, perhaps with your own partner. The older view warns of disputes with employees. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 8th house [astro.132]
 
-6th house ruler in the 8th house | Explore routines and work habits through shared budgets and privacy boundaries. Ask how recent experiences with shared budgets and privacy boundaries have shaped your approach to routines and work habits.
+6th house ruler in the 8th house | Auditing, tax or investigation suits you, where you dig deep or manage other people's money, and you are good at untangling problems. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 9th house [astro.133]
 
-6th house ruler in the 9th house | Explore routines and work habits through travel and higher education. Ask how recent experiences with travel and higher education have shaped your approach to routines and work habits.
+6th house ruler in the 9th house | Work may involve travel, going overseas or people from other cultures, and teaching or journalism can fit. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 10th house [astro.134]
 
-6th house ruler in the 10th house | Explore routines and work habits through career plans and public roles. Ask how recent experiences with career plans and public roles have shaped your approach to routines and work habits.
+6th house ruler in the 10th house | How you work each day shapes your reputation and promotions. The older view warns against overwork. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 11th house [astro.135]
 
-6th house ruler in the 11th house | Explore routines and work habits through friendships and group projects. Ask how recent experiences with friendships and group projects have shaped your approach to routines and work habits.
+6th house ruler in the 11th house | Teams and nonprofits suit you, and coworkers often become friends. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 6th house ruler in the 12th house [astro.136]
 
-6th house ruler in the 12th house | Explore routines and work habits through private reflection and behind-the-scenes work. Ask how recent experiences with private reflection and behind-the-scenes work have shaped your approach to routines and work habits.
+6th house ruler in the 12th house | You often work alone or behind the scenes, or in places like hospitals and nonprofits, and fixed routines are hard to keep. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 1st house [astro.137]
 
-7th house ruler in the 1st house | Explore partnerships and agreements through personal decisions and self-presentation. Ask how recent experiences with personal decisions and self-presentation have shaped your approach to partnerships and agreements.
+7th house ruler in the 1st house | You tend to pick your partner yourself, often on a strong first impression. You two stick close, so keep a little of your own mind. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 2nd house [astro.138]
 
-7th house ruler in the 2nd house | Explore partnerships and agreements through budgeting and priorities. Ask how recent experiences with budgeting and priorities have shaped your approach to partnerships and agreements.
+7th house ruler in the 2nd house | A partner who earns well and likes a solid life, and who is usually willing to back you with money or resources. Money is also what you would argue about, so talk it through. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 3rd house [astro.139]
 
-7th house ruler in the 3rd house | Explore partnerships and agreements through everyday conversations and study. Ask how recent experiences with everyday conversations and study have shaped your approach to partnerships and agreements.
+7th house ruler in the 3rd house | Conversation holds you two together, so you look for someone quick who really listens. The older view also warns of quarrels with people around you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 4th house [astro.140]
 
-7th house ruler in the 4th house | Explore partnerships and agreements through home life and family roles. Ask how recent experiences with home life and family roles have shaped your approach to partnerships and agreements.
+7th house ruler in the 4th house | You want someone to build a home with who also fits into your family, and they give you a sense of roots. Whether home is peaceful depends on how both sides get along. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 5th house [astro.141]
 
-7th house ruler in the 5th house | Explore partnerships and agreements through creative play and dating. Ask how recent experiences with creative play and dating have shaped your approach to partnerships and agreements.
+7th house ruler in the 5th house | Romance comes first, with a partner who is fun and knows how to charm you. When life gets routine it can feel flat, so keep planning dates. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 6th house [astro.142]
 
-7th house ruler in the 6th house | Explore partnerships and agreements through daily schedules and tasks. Ask how recent experiences with daily schedules and tasks have shaped your approach to partnerships and agreements.
+7th house ruler in the 6th house | You may meet through work or daily routine, and your partner is a doer. Watch out for one of you carrying all the chores, and say it out loud when it is uneven. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 7th house [astro.143]
 
-7th house ruler in the 7th house | The ruler returns to its own house. Start with choices and feedback within partnerships and agreements. Check sign and aspects before interpreting ease or difficulty.
+7th house ruler in the 7th house | Sources disagree here. The good side: the older view reads it as luck in money and love, with two equals who talk things through. The other side: a partner who can be self-centered and live a separate life, with open arguments. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 8th house [astro.144]
 
-7th house ruler in the 8th house | Explore partnerships and agreements through shared budgets and privacy boundaries. Ask how recent experiences with shared budgets and privacy boundaries have shaped your approach to partnerships and agreements.
+7th house ruler in the 8th house | The bond runs deep and money gets mixed together, often with a partner who has assets or handles them well. Trust is everything, so settle early who manages what. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 9th house [astro.145]
 
-7th house ruler in the 9th house | Explore partnerships and agreements through travel and higher education. Ask how recent experiences with travel and higher education have shaped your approach to partnerships and agreements.
+7th house ruler in the 9th house | Often someone from another city or country, or someone you meet while studying or traveling. They widen your world, and your habits will differ, so ask rather than assume. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 10th house [astro.146]
 
-7th house ruler in the 10th house | Explore how partnerships enter public life. How do both people negotiate visibility or work schedules? This does not establish where they will meet.
+7th house ruler in the 10th house | Someone ambitious you would be proud to introduce, maybe met through work, and good for your own career. Busy weeks eat into home life, so protect some time. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 11th house [astro.147]
 
-7th house ruler in the 11th house | Explore partnerships and agreements through friendships and group projects. Ask how recent experiences with friendships and group projects have shaped your approach to partnerships and agreements.
+7th house ruler in the 11th house | You probably meet through friends or a shared circle and start as friends. The good side: you get along like friends and give each other room. The other side: some say it is often long distance, changeable and short-lived, or more friendship than romance. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 7th house ruler in the 12th house [astro.148]
 
-7th house ruler in the 12th house | Explore partnerships and agreements through private reflection and behind-the-scenes work. Ask how recent experiences with private reflection and behind-the-scenes work have shaped your approach to partnerships and agreements.
+7th house ruler in the 12th house | You tend to keep the relationship private. The good side: a deep bond where you shelter each other. The other side: you can give too much and misread how they really feel. The older view is harsher, often separation and loneliness, so hold your own line. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 1st house [astro.149]
 
-8th house ruler in the 1st house | Explore shared resources and trust through personal decisions and self-presentation. Ask how recent experiences with personal decisions and self-presentation have shaped your approach to shared resources and trust.
+8th house ruler in the 1st house | You bring hidden things into the open, and life keeps pushing you toward honesty and depth. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 2nd house [astro.150]
 
-8th house ruler in the 2nd house | Explore shared resources and trust through budgeting and priorities. Ask how recent experiences with budgeting and priorities have shaped your approach to shared resources and trust.
+8th house ruler in the 2nd house | You rethink what real security means, and in the older view an inheritance or marriage improves your finances. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 3rd house [astro.151]
 
-8th house ruler in the 3rd house | Explore shared resources and trust through everyday conversations and study. Ask how recent experiences with everyday conversations and study have shaped your approach to shared resources and trust.
+8th house ruler in the 3rd house | Surface answers do not satisfy you. You suit studying psychology and hidden meaning, and you say what others avoid. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 4th house [astro.152]
 
-8th house ruler in the 4th house | Explore shared resources and trust through home life and family roles. Ask how recent experiences with home life and family roles have shaped your approach to shared resources and trust.
+8th house ruler in the 4th house | Your family carries things left unsaid, and you are often the emotional anchor. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 5th house [astro.153]
 
-8th house ruler in the 5th house | Explore shared resources and trust through creative play and dating. Ask how recent experiences with creative play and dating have shaped your approach to shared resources and trust.
+8th house ruler in the 5th house | You invest deeply, and love, creative work or time with children changes you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 6th house [astro.154]
 
-8th house ruler in the 6th house | Explore shared resources and trust through daily schedules and tasks. Ask how recent experiences with daily schedules and tasks have shaped your approach to shared resources and trust.
+8th house ruler in the 6th house | Work often means handling crises and complex problems, and steady daily effort is how you recover. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 7th house [astro.155]
 
-8th house ruler in the 7th house | Explore shared resources and trust through one-to-one agreements. Ask how recent experiences with one-to-one agreements have shaped your approach to shared resources and trust.
+8th house ruler in the 7th house | You sense what goes unsaid between two people, and counseling, research or managing shared assets with a partner suits you. The older view adds some heartache. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 8th house [astro.156]
 
-8th house ruler in the 8th house | The ruler returns to its own house. Start with choices and feedback within shared resources and trust. Check sign and aspects before interpreting ease or difficulty.
+8th house ruler in the 8th house | You are perceptive about what others avoid and help people through big changes. The older view reads it as very fortunate. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 9th house [astro.157]
 
-8th house ruler in the 9th house | Explore shared resources and trust through travel and higher education. Ask how recent experiences with travel and higher education have shaped your approach to shared resources and trust.
+8th house ruler in the 9th house | You suit working through complex subjects and explaining them, in academia, publishing or international relations. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 10th house [astro.158]
 
-8th house ruler in the 10th house | Explore shared resources and trust through career plans and public roles. Ask how recent experiences with career plans and public roles have shaped your approach to shared resources and trust.
+8th house ruler in the 10th house | You stay calm in a crisis, which suits leadership, and you are good at managing other people's resources. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 11th house [astro.159]
 
-8th house ruler in the 11th house | Explore shared resources and trust through friendships and group projects. Ask how recent experiences with friendships and group projects have shaped your approach to shared resources and trust.
+8th house ruler in the 11th house | Your friendships run deep, and organizing a community or managing shared resources suits you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 8th house ruler in the 12th house [astro.160]
 
-8th house ruler in the 12th house | Explore shared resources and trust through private reflection and behind-the-scenes work. Ask how recent experiences with private reflection and behind-the-scenes work have shaped your approach to shared resources and trust.
+8th house ruler in the 12th house | You suit helping people heal behind the scenes, in hospitals, research or retreat centers, and you pick up on others' feelings. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 1st house [astro.161]
 
-9th house ruler in the 1st house | Explore travel and beliefs through personal decisions and self-presentation. Ask how recent experiences with personal decisions and self-presentation have shaped your approach to travel and beliefs.
+9th house ruler in the 1st house | Travel and study shape who you are. People notice how well traveled or educated you are, and being on the road helps you work out what you want. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 2nd house [astro.162]
 
-9th house ruler in the 2nd house | Explore travel and beliefs through budgeting and priorities. Ask how recent experiences with budgeting and priorities have shaped your approach to travel and beliefs.
+9th house ruler in the 2nd house | Going far and earning go together, and dealing with people from other countries can bring income. Education, law, publishing, travel or international work fits. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 3rd house [astro.163]
 
-9th house ruler in the 3rd house | Explore travel and beliefs through everyday conversations and study. Ask how recent experiences with everyday conversations and study have shaped your approach to travel and beliefs.
+9th house ruler in the 3rd house | What you see and learn turns into stories. Writing or talking about your travels and studies suits you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 4th house [astro.164]
 
-9th house ruler in the 4th house | Explore travel and beliefs through home life and family roles. Ask how recent experiences with home life and family roles have shaped your approach to travel and beliefs.
+9th house ruler in the 4th house | Other cultures find their way into your home, through foreign guests or things you bring back, and home is where you study and think. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 5th house [astro.165]
 
-9th house ruler in the 5th house | Explore travel and beliefs through creative play and dating. Ask how recent experiences with creative play and dating have shaped your approach to travel and beliefs.
+9th house ruler in the 5th house | You travel mostly for fun and love a romantic getaway, and you may fall for someone from another culture. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 6th house [astro.166]
 
-9th house ruler in the 6th house | Explore travel and beliefs through daily schedules and tasks. Ask how recent experiences with daily schedules and tasks have shaped your approach to travel and beliefs.
+9th house ruler in the 6th house | Work may involve travel or colleagues from other countries, and education, publishing or international work fits. The older view says to mind your health on the road. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 7th house [astro.167]
 
-9th house ruler in the 7th house | Explore travel and beliefs through one-to-one agreements. Ask how recent experiences with one-to-one agreements have shaped your approach to travel and beliefs.
+9th house ruler in the 7th house | You may end up with someone from another country or culture, and you want a partner who likes to travel. Talk through your differences, since one older book reads this as a difficult marriage. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 8th house [astro.168]
 
-9th house ruler in the 8th house | Explore travel and beliefs through shared budgets and privacy boundaries. Ask how recent experiences with shared budgets and privacy boundaries have shaped your approach to travel and beliefs.
+9th house ruler in the 8th house | You like to dig deep when you study, so research, psychology, finance or law suits you, and you want travel to be intense rather than easy. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 9th house [astro.169]
 
-9th house ruler in the 9th house | The ruler returns to its own house. Start with choices and feedback within travel and beliefs. Check sign and aspects before interpreting ease or difficulty.
+9th house ruler in the 9th house | The planet in charge of faraway places is right at home there, traditionally one of the best placements for study and life abroad. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 10th house [astro.170]
 
-9th house ruler in the 10th house | Explore travel and beliefs through career plans and public roles. Ask how recent experiences with career plans and public roles have shaped your approach to travel and beliefs.
+9th house ruler in the 10th house | Your education and experience build your reputation. Education, law, publishing or work with other cultures fits, and the older view is that fame comes sooner than money. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 11th house [astro.171]
 
-9th house ruler in the 11th house | Explore travel and beliefs through friendships and group projects. Ask how recent experiences with friendships and group projects have shaped your approach to travel and beliefs.
+9th house ruler in the 11th house | Your friends come from many places. You meet people through study groups, academic clubs or international circles, and you think and work well together. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 9th house ruler in the 12th house [astro.172]
 
-9th house ruler in the 12th house | Explore travel and beliefs through private reflection and behind-the-scenes work. Ask how recent experiences with private reflection and behind-the-scenes work have shaped your approach to travel and beliefs.
+9th house ruler in the 12th house | You learn best in quiet and solitude, and travel helps you let go of sadness. The older view says to mind your health abroad. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 1st house [astro.173]
 
-10th house ruler in the 1st house | Explore career and public roles through personal decisions and self-presentation. Ask how recent experiences with personal decisions and self-presentation have shaped your approach to career and public roles.
+10th house ruler in the 1st house | You build your own career and dislike being managed. You do best where you make the calls, including working for yourself. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 2nd house [astro.174]
 
-10th house ruler in the 2nd house | Explore career and public roles through budgeting and priorities. Ask how recent experiences with budgeting and priorities have shaped your approach to career and public roles.
+10th house ruler in the 2nd house | You are practical and look at the pay first. Finance, sales, food or managing resources suits you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 3rd house [astro.175]
 
-10th house ruler in the 3rd house | Explore career and public roles through everyday conversations and study. Ask how recent experiences with everyday conversations and study have shaped your approach to career and public roles.
+10th house ruler in the 3rd house | Your career runs on writing and speaking. Writing, education or communications fits, and you can become known locally. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 4th house [astro.176]
 
-10th house ruler in the 4th house | Explore career and public roles through home life and family roles. Ask how recent experiences with home life and family roles have shaped your approach to career and public roles.
+10th house ruler in the 4th house | Career and home are linked: a family business, property, or working from home. Before relocating, get home settled. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 5th house [astro.177]
 
-10th house ruler in the 5th house | Explore career and public roles through creative play and dating. Ask how recent experiences with creative play and dating have shaped your approach to career and public roles.
+10th house ruler in the 5th house | You can turn a hobby into a career. The arts, performing, sports or work with children fits, and you need creative freedom. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 6th house [astro.178]
 
-10th house ruler in the 6th house | Explore career and public roles through daily schedules and tasks. Ask how recent experiences with daily schedules and tasks have shaped your approach to career and public roles.
+10th house ruler in the 6th house | People respect you for daily performance and one skill done well, often learned from the ground up. You can turn into a workaholic, and the older view warns that poor health can hurt your career. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 7th house [astro.179]
 
-10th house ruler in the 7th house | Start with career development. Which client relationship or partnership agreement most influences your professional choices?
+10th house ruler in the 7th house | Clients and partners open doors for you. Consulting, law, brokering or business development fits better than working alone. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 8th house [astro.180]
 
-10th house ruler in the 8th house | Explore career and public roles through shared budgets and privacy boundaries. Ask how recent experiences with shared budgets and privacy boundaries have shaped your approach to career and public roles.
+10th house ruler in the 8th house | Deep, high-pressure work suits you: investigation, psychology or managing complex resources. You show what you can do in a crisis. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 9th house [astro.181]
 
-10th house ruler in the 9th house | Explore career and public roles through travel and higher education. Ask how recent experiences with travel and higher education have shaped your approach to career and public roles.
+10th house ruler in the 9th house | Your career points away from home: international companies, postings abroad, education, law, publishing. Degrees and languages count in your favor. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 10th house [astro.182]
 
-10th house ruler in the 10th house | The ruler returns to its own house. Start with choices and feedback within career and public roles. Check sign and aspects before interpreting ease or difficulty.
+10th house ruler in the 10th house | Career is a strong point. Stick with your field and a reputation follows, along with responsibility. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 11th house [astro.183]
 
-10th house ruler in the 11th house | Explore career and public roles through friendships and group projects. Ask how recent experiences with friendships and group projects have shaped your approach to career and public roles.
+10th house ruler in the 11th house | You rise through teams and contacts. Bigger companies suit you, and a referral beats a cold application. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 10th house ruler in the 12th house [astro.184]
 
-10th house ruler in the 12th house | Explore career and public roles through private reflection and behind-the-scenes work. Ask how recent experiences with private reflection and behind-the-scenes work have shaped your approach to career and public roles.
+10th house ruler in the 12th house | Behind-the-scenes or solo work suits you, or helping people in hospitals and nonprofits. The older view is that getting established takes longer. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 1st house [astro.185]
 
-11th house ruler in the 1st house | Explore friends and collective goals through personal decisions and self-presentation. Ask how recent experiences with personal decisions and self-presentation have shaped your approach to friends and collective goals.
+11th house ruler in the 1st house | You are friendly with many helpful friends, and belonging to the group matters to you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 2nd house [astro.186]
 
-11th house ruler in the 2nd house | Explore friends and collective goals through budgeting and priorities. Ask how recent experiences with budgeting and priorities have shaped your approach to friends and collective goals.
+11th house ruler in the 2nd house | Friends and contacts bring chances to earn, and partnerships tend to pay off. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 3rd house [astro.187]
 
-11th house ruler in the 3rd house | Explore friends and collective goals through everyday conversations and study. Ask how recent experiences with everyday conversations and study have shaped your approach to friends and collective goals.
+11th house ruler in the 3rd house | You keep friends by talking and messaging, and you like friends who teach you something. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 4th house [astro.188]
 
-11th house ruler in the 4th house | Explore friends and collective goals through home life and family roles. Ask how recent experiences with home life and family roles have shaped your approach to friends and collective goals.
+11th house ruler in the 4th house | Friends are family to you, and you like having people over. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 5th house [astro.189]
 
-11th house ruler in the 5th house | Explore friends and collective goals through creative play and dating. Ask how recent experiences with creative play and dating have shaped your approach to friends and collective goals.
+11th house ruler in the 5th house | Friends and hobbies go together. You enjoy creating with others, and romance may start within your circle. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 6th house [astro.190]
 
-11th house ruler in the 6th house | Explore friends and collective goals through daily schedules and tasks. Ask how recent experiences with daily schedules and tasks have shaped your approach to friends and collective goals.
+11th house ruler in the 6th house | Many of your friends come from work, and you are often the one who gets things done. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 7th house [astro.191]
 
-11th house ruler in the 7th house | Explore friends and collective goals through one-to-one agreements. Ask how recent experiences with one-to-one agreements have shaped your approach to friends and collective goals.
+11th house ruler in the 7th house | Friends can become partners in love or business, and the older view reads it as harmony and good contracts. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 8th house [astro.192]
 
-11th house ruler in the 8th house | Explore friends and collective goals through shared budgets and privacy boundaries. Ask how recent experiences with shared budgets and privacy boundaries have shaped your approach to friends and collective goals.
+11th house ruler in the 8th house | Your friendships are sincere and lasting, often formed around deep subjects like psychology or finance. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 9th house [astro.193]
 
-11th house ruler in the 9th house | Explore friends and collective goals through travel and higher education. Ask how recent experiences with travel and higher education have shaped your approach to friends and collective goals.
+11th house ruler in the 9th house | Your friends come from many places, you travel together, and you make friends abroad or in academic circles. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 10th house [astro.194]
 
-11th house ruler in the 10th house | Explore friends and collective goals through career plans and public roles. Ask how recent experiences with career plans and public roles have shaped your approach to friends and collective goals.
+11th house ruler in the 10th house | Friends and professional groups help you rise, and you have people to rely on. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 11th house [astro.195]
 
-11th house ruler in the 11th house | The ruler returns to its own house. Start with choices and feedback within friends and collective goals. Check sign and aspects before interpreting ease or difficulty.
+11th house ruler in the 11th house | You make friends through shared interests and are good at connecting different groups. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 11th house ruler in the 12th house [astro.196]
 
-11th house ruler in the 12th house | Explore friends and collective goals through private reflection and behind-the-scenes work. Ask how recent experiences with private reflection and behind-the-scenes work have shaped your approach to friends and collective goals.
+11th house ruler in the 12th house | You help the group quietly but often want to be alone. The older view warns of worries through friends. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 1st house [astro.197]
 
-12th house ruler in the 1st house | Explore solitude and hidden experiences through personal decisions and self-presentation. Ask how recent experiences with personal decisions and self-presentation have shaped your approach to solitude and hidden experiences.
+12th house ruler in the 1st house | You keep to yourself, seem a little mysterious and need to withdraw now and then. The older view adds a hard start in life. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 2nd house [astro.198]
 
-12th house ruler in the 2nd house | Explore solitude and hidden experiences through budgeting and priorities. Ask how recent experiences with budgeting and priorities have shaped your approach to solitude and hidden experiences.
+12th house ruler in the 2nd house | When you feel low your money gets messy too, and you are generous. Work in institutions or wellness can earn you a living. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 3rd house [astro.199]
 
-12th house ruler in the 3rd house | Explore solitude and hidden experiences through everyday conversations and study. Ask how recent experiences with everyday conversations and study have shaped your approach to solitude and hidden experiences.
+12th house ruler in the 3rd house | You are sensitive to what goes on around you and need quiet breaks. Painful things stay on your mind, and writing them down suits you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 4th house [astro.200]
 
-12th house ruler in the 4th house | Explore solitude and hidden experiences through home life and family roles. Ask how recent experiences with home life and family roles have shaped your approach to solitude and hidden experiences.
+12th house ruler in the 4th house | There may be unspoken sadness in the family, and you tend to absorb it. The older view reads it as a less harmonious home. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 5th house [astro.201]
 
-12th house ruler in the 5th house | Explore solitude and hidden experiences through creative play and dating. Ask how recent experiences with creative play and dating have shaped your approach to solitude and hidden experiences.
+12th house ruler in the 5th house | You can idealize someone and miss who they really are. You create best when alone. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 6th house [astro.202]
 
-12th house ruler in the 6th house | Explore solitude and hidden experiences through daily schedules and tasks. Ask how recent experiences with daily schedules and tasks have shaped your approach to solitude and hidden experiences.
+12th house ruler in the 6th house | Work in hospitals or charities can suit you. Your mind drifts on the job, and unresolved feelings disrupt your routine. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 7th house [astro.203]
 
-12th house ruler in the 7th house | Explore solitude and hidden experiences through one-to-one agreements. Ask how recent experiences with one-to-one agreements have shaped your approach to solitude and hidden experiences.
+12th house ruler in the 7th house | Relationships and agreements often have something left unclear, so bring it up. The older view is harsher: conflict at home, even separation. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 8th house [astro.204]
 
-12th house ruler in the 8th house | Explore solitude and hidden experiences through shared budgets and privacy boundaries. Ask how recent experiences with shared budgets and privacy boundaries have shaped your approach to solitude and hidden experiences.
+12th house ruler in the 8th house | You have strong intuition and go into subjects others avoid. One source warns that debt can hurt you. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 9th house [astro.205]
 
-12th house ruler in the 9th house | Explore solitude and hidden experiences through travel and higher education. Ask how recent experiences with travel and higher education have shaped your approach to solitude and hidden experiences.
+12th house ruler in the 9th house | You feel deep empathy for other cultures, and study can be spiritually rewarding. The older view is that travel may not bring what you hoped for. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 10th house [astro.206]
 
-12th house ruler in the 10th house | Explore solitude and hidden experiences through career plans and public roles. Ask how recent experiences with career plans and public roles have shaped your approach to solitude and hidden experiences.
+12th house ruler in the 10th house | People find you hard to read at work, and imagination and empathy are your strengths there. The older view is a career of ups and downs that takes time to settle. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 11th house [astro.207]
 
-12th house ruler in the 11th house | Explore solitude and hidden experiences through friendships and group projects. Ask how recent experiences with friendships and group projects have shaped your approach to solitude and hidden experiences.
+12th house ruler in the 11th house | You can feel like an outsider even in a group, with friends online or far away. The older view is few reliable friends. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
 ## 12th house ruler in the 12th house [astro.208]
 
-12th house ruler in the 12th house | The ruler returns to its own house. Start with choices and feedback within solitude and hidden experiences. Check sign and aspects before interpreting ease or difficulty.
+12th house ruler in the 12th house | You need a lot of time alone and absorb other people's moods. The older view is many trials, which some come through and others find disappointing. This is a traditional reading. Weigh it with the whole chart.
 
 Refs A6, A7, P
 
@@ -1320,75 +1320,75 @@ Refs A1, A2, A7, A8, A9, A10, P
 
 ## Sun in the 1st house [astro.house.Sun.1]
 
-Sun in the 1st house | Explore expressing personal aims in self-presentation. Use entering an unfamiliar setting as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 1st house | People notice you. You do well leading or starting things, as long as you don't dwell on what others think. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Sun in the 2nd house [astro.house.Sun.2]
 
-Sun in the 2nd house | Explore expressing personal aims in values and resources. Use allocating time and income as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 2nd house | Security and ownership matter to you, and you keep your promises. Your bank balance is not your worth, though. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Sun in the 3rd house [astro.house.Sun.3]
 
-Sun in the 3rd house | Explore expressing personal aims in learning and communication. Use a key conversation or short course as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 3rd house | You get restless without a change of scene. You think fast and love both learning and explaining. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Sun in the 4th house [astro.house.Sun.4]
 
-Sun in the 4th house | Explore expressing personal aims in home and roots. Use moving home or sharing chores as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 4th house | Your pride and effort go into home and family. You are protective of them and value privacy. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Sun in the 5th house [astro.house.Sun.5]
 
-Sun in the 5th house | Explore expressing personal aims in creativity and dating. Use a hobby or date without performance pressure as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 5th house | You like to be noticed and are happiest making or performing something. You don't always need center stage. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Sun in the 6th house [astro.house.Sun.6]
 
-Sun in the 6th house | Explore expressing personal aims in daily work. Use a weekly routine and recurring duties as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 6th house | Your work shapes how you see yourself. You feel good when busy and proud of the result, and criticism of it stings. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Sun in the 7th house [astro.house.Sun.7]
 
-Sun in the 7th house | Explore expressing personal aims in partnerships. Use a one-to-one commitment or renegotiation as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 7th house | Having a partner matters a lot, and you are good at finding middle ground. Don't put yourself last to keep the peace. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Sun in the 8th house [astro.house.Sun.8]
 
-Sun in the 8th house | Explore expressing personal aims in shared resources and trust. Use shared expenses or privacy agreements as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 8th house | Ordinary experiences don't satisfy you. You want to go deeper and are curious about what others avoid. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Sun in the 9th house [astro.house.Sun.9]
 
-Sun in the 9th house | Explore expressing personal aims in higher learning and beliefs. Use cross-cultural contact or long-term study as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 9th house | You look to the horizon, want to understand the world and get restless. Watch the urge to lecture. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Sun in the 10th house [astro.house.Sun.10]
 
-Sun in the 10th house | Explore expressing personal aims in career and public roles. Use public feedback or a new responsibility as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 10th house | You are ambitious and dislike taking orders, so work that lets you run things suits you. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Sun in the 11th house [astro.house.Sun.11]
 
-Sun in the 11th house | Explore expressing personal aims in friends and groups. Use joining a group or setting collective goals as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 11th house | You belong among like-minded people. You care about fairness more than titles and have big hopes for the future. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Sun in the 12th house [astro.house.Sun.12]
 
-Sun in the 12th house | Explore expressing personal aims in solitude and private work. Use private recovery or unseen preparation as a test case and consider what you want recognized in a decision. Locate the house ruler separately to see which other area connects to this house.
+Sun in the 12th house | You recharge alone and avoid the spotlight. Even in a public role, you keep your real self hidden. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in Aries [astro.sign.Moon.Aries]
 
@@ -1464,75 +1464,75 @@ Refs A1, A2, A7, A8, A9, A10, P
 
 ## Moon in the 1st house [astro.house.Moon.1]
 
-Moon in the 1st house | Explore finding emotional security in self-presentation. Use entering an unfamiliar setting as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 1st house | Your feelings show on your face and change quickly. You need movement and freedom. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in the 2nd house [astro.house.Moon.2]
 
-Moon in the 2nd house | Explore finding emotional security in values and resources. Use allocating time and income as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 2nd house | Your spending follows your mood, generous one day and careful the next. Paid bills and savings make you feel safe. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in the 3rd house [astro.house.Moon.3]
 
-Moon in the 3rd house | Explore finding emotional security in learning and communication. Use a key conversation or short course as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 3rd house | You are quick, chatty and may pick up languages easily. When upset, you either analyze it to death or say it with too much heat. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in the 4th house [astro.house.Moon.4]
 
-Moon in the 4th house | Explore finding emotional security in home and roots. Use moving home or sharing chores as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 4th house | You long for a place where you truly belong. You may move often or keep changing things at home. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in the 5th house [astro.house.Moon.5]
 
-Moon in the 5th house | Explore finding emotional security in creativity and dating. Use a hobby or date without performance pressure as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 5th house | You take love seriously, though it may go through many changes. You are imaginative and fond of children. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in the 6th house [astro.house.Moon.6]
 
-Moon in the 6th house | Explore finding emotional security in daily work. Use a weekly routine and recurring duties as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 6th house | You feel steady when life is organized and you are useful. Without variety at work, you start thinking about leaving. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in the 7th house [astro.house.Moon.7]
 
-Moon in the 7th house | Explore finding emotional security in partnerships. Use a one-to-one commitment or renegotiation as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 7th house | You like having company and often understand your own feelings through a partner. The next person is not always the answer. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in the 8th house [astro.house.Moon.8]
 
-Moon in the 8th house | Explore finding emotional security in shared resources and trust. Use shared expenses or privacy agreements as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 8th house | You go deep emotionally, are curious about people and secrets, and may change your way of life more than once. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in the 9th house [astro.house.Moon.9]
 
-Moon in the 9th house | Explore finding emotional security in higher learning and beliefs. Use cross-cultural contact or long-term study as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 9th house | Everyday routine leaves you restless, and other places and cultures attract you. When unhappy, you may think moving would fix it. A clear goal steadies you. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in the 10th house [astro.house.Moon.10]
 
-Moon in the 10th house | Explore finding emotional security in career and public roles. Use public feedback or a new responsibility as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 10th house | You need recognition and may change direction a few times before the right career. Other people's expectations weigh on you. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in the 11th house [astro.house.Moon.11]
 
-Moon in the 11th house | Explore finding emotional security in friends and groups. Use joining a group or setting collective goals as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 11th house | You need to belong among friends and you support them in return. When your mood shifts, your social life can too. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Moon in the 12th house [astro.house.Moon.12]
 
-Moon in the 12th house | Explore finding emotional security in solitude and private work. Use private recovery or unseen preparation as a test case and consider the response you need under stress. Locate the house ruler separately to see which other area connects to this house.
+Moon in the 12th house | You are sensitive, and feelings often reach you late. You need time alone and can feel misunderstood. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in Aries [astro.sign.Mercury.Aries]
 
@@ -1608,75 +1608,75 @@ Refs A1, A2, A7, A8, A9, A10, P
 
 ## Mercury in the 1st house [astro.house.Mercury.1]
 
-Mercury in the 1st house | Explore processing and sharing information in self-presentation. Use entering an unfamiliar setting as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 1st house | You think and talk fast, love a chat and get distracted. Leave room to listen. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in the 2nd house [astro.house.Mercury.2]
 
-Mercury in the 2nd house | Explore processing and sharing information in values and resources. Use allocating time and income as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 2nd house | You think in practical terms, work at your own pace, one thing at a time, and rarely change your mind. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in the 3rd house [astro.house.Mercury.3]
 
-Mercury in the 3rd house | Explore processing and sharing information in learning and communication. Use a key conversation or short course as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 3rd house | You are curious about everything and quick to learn and share. With so many interests, you may only skim each one. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in the 4th house [astro.house.Mercury.4]
 
-Mercury in the 4th house | Explore processing and sharing information in home and roots. Use moving home or sharing chores as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 4th house | You are imaginative with a good memory and an interest in history and psychology. Working from home may suit you. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in the 5th house [astro.house.Mercury.5]
 
-Mercury in the 5th house | Explore processing and sharing information in creativity and dating. Use a hobby or date without performance pressure as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 5th house | You are witty and create best through writing or speaking. Think before you promise more than you can deliver. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in the 6th house [astro.house.Mercury.6]
 
-Mercury in the 6th house | Explore processing and sharing information in daily work. Use a weekly routine and recurring duties as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 6th house | You are great with details, lists and research, and people rely on you. Don't lose the big picture. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in the 7th house [astro.house.Mercury.7]
 
-Mercury in the 7th house | Explore processing and sharing information in partnerships. Use a one-to-one commitment or renegotiation as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 7th house | You want a partner to talk and debate with. Discussion helps you think, though the final decision is hard. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in the 8th house [astro.house.Mercury.8]
 
-Mercury in the 8th house | Explore processing and sharing information in shared resources and trust. Use shared expenses or privacy agreements as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 8th house | You read motives well and are persuasive. Research, investigation or finance can suit you. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in the 9th house [astro.house.Mercury.9]
 
-Mercury in the 9th house | Explore processing and sharing information in higher learning and beliefs. Use cross-cultural contact or long-term study as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 9th house | You love learning for its own sake and enjoy trading ideas. You see the big picture, so double-check the details. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in the 10th house [astro.house.Mercury.10]
 
-Mercury in the 10th house | Explore processing and sharing information in career and public roles. Use public feedback or a new responsibility as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 10th house | Language and communication feature in your career. You may juggle jobs or change direction, and you need variety. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in the 11th house [astro.house.Mercury.11]
 
-Mercury in the 11th house | Explore processing and sharing information in friends and groups. Use joining a group or setting collective goals as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 11th house | You are drawn to people with fresh ideas and care about fairness. Your own plans change often. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mercury in the 12th house [astro.house.Mercury.12]
 
-Mercury in the 12th house | Explore processing and sharing information in solitude and private work. Use private recovery or unseen preparation as a test case and consider how you check meaning after a misunderstanding. Locate the house ruler separately to see which other area connects to this house.
+Mercury in the 12th house | You are quiet, keep secrets well and have good instincts, but overthinking can stop you from acting. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in Aries [astro.sign.Venus.Aries]
 
@@ -1752,75 +1752,75 @@ Refs A1, A2, A7, A8, A9, A10, P
 
 ## Venus in the 1st house [astro.house.Venus.1]
 
-Venus in the 1st house | Explore expressing affection and values in self-presentation. Use entering an unfamiliar setting as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 1st house | You are warm, likable and easy to befriend. Don't hide what you think just to please people. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in the 2nd house [astro.house.Venus.2]
 
-Venus in the 2nd house | Explore expressing affection and values in values and resources. Use allocating time and income as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 2nd house | You have good taste, like quality and want love shown in tangible ways. Keep an eye on spending. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in the 3rd house [astro.house.Venus.3]
 
-Venus in the 3rd house | Explore expressing affection and values in learning and communication. Use a key conversation or short course as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 3rd house | You are tactful, generous with compliments and good at settling arguments. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in the 4th house [astro.house.Venus.4]
 
-Venus in the 4th house | Explore expressing affection and values in home and roots. Use moving home or sharing chores as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 4th house | You like a beautiful, comfortable home. You are sentimental, slow to give your heart and show love by caring. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in the 5th house [astro.house.Venus.5]
 
-Venus in the 5th house | Explore expressing affection and values in creativity and dating. Use a hobby or date without performance pressure as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 5th house | You enjoy romance, play and beauty, and there is often someone you like. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in the 6th house [astro.house.Venus.6]
 
-Venus in the 6th house | Explore expressing affection and values in daily work. Use a weekly routine and recurring duties as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 6th house | You show love by doing: helping, being there and remembering small things, more than with grand words. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in the 7th house [astro.house.Venus.7]
 
-Venus in the 7th house | Explore expressing affection and values in partnerships. Use a one-to-one commitment or renegotiation as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 7th house | Life without a partner is hard to picture, and harmony matters. Your partner may be charming or well off. Don't keep giving in to avoid a fight. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in the 8th house [astro.house.Venus.8]
 
-Venus in the 8th house | Explore expressing affection and values in shared resources and trust. Use shared expenses or privacy agreements as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 8th house | You want intensity, not something casual. You also fear betrayal, which can make you jealous. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in the 9th house [astro.house.Venus.9]
 
-Venus in the 9th house | Explore expressing affection and values in higher learning and beliefs. Use cross-cultural contact or long-term study as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 9th house | You are drawn to people from other cultures. A relationship needs freedom and room to grow. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in the 10th house [astro.house.Venus.10]
 
-Venus in the 10th house | Explore expressing affection and values in career and public roles. Use public feedback or a new responsibility as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 10th house | You come across as charming and have admirers. You care about your image and can seem a little distant. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in the 11th house [astro.house.Venus.11]
 
-Venus in the 11th house | Explore expressing affection and values in friends and groups. Use joining a group or setting collective goals as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 11th house | Friendship has to come first. You like people who stand out, and a relationship needs something unusual to hold your interest. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Venus in the 12th house [astro.house.Venus.12]
 
-Venus in the 12th house | Explore expressing affection and values in solitude and private work. Use private recovery or unseen preparation as a test case and consider what you willingly spend time on. Locate the house ruler separately to see which other area connects to this house.
+Venus in the 12th house | You give yourself fully in love and lose track of boundaries, so you can get hurt. Watch for people who take advantage. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in Aries [astro.sign.Mars.Aries]
 
@@ -1896,75 +1896,75 @@ Refs A1, A2, A7, A8, A9, A10, P
 
 ## Mars in the 1st house [astro.house.Mars.1]
 
-Mars in the 1st house | Explore taking action and handling disagreement in self-presentation. Use entering an unfamiliar setting as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 1st house | You act fast and start with enthusiasm. Finishing is the harder part. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in the 2nd house [astro.house.Mars.2]
 
-Mars in the 2nd house | Explore taking action and handling disagreement in values and resources. Use allocating time and income as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 2nd house | You work hard and carefully for money, but can be impulsive when spending it. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in the 3rd house [astro.house.Mars.3]
 
-Mars in the 3rd house | Explore taking action and handling disagreement in learning and communication. Use a key conversation or short course as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 3rd house | You speak bluntly, know a lot and love a debate. Small things can set you off. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in the 4th house [astro.house.Mars.4]
 
-Mars in the 4th house | Explore taking action and handling disagreement in home and roots. Use moving home or sharing chores as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 4th house | You are fiercely protective of family and tend to bury anger. Saying it directly works better. Home can be lively and tense. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in the 5th house [astro.house.Mars.5]
 
-Mars in the 5th house | Explore taking action and handling disagreement in creativity and dating. Use a hobby or date without performance pressure as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 5th house | You go after romance directly and enjoy games, sports and a bit of risk. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in the 6th house [astro.house.Mars.6]
 
-Mars in the 6th house | Explore taking action and handling disagreement in daily work. Use a weekly routine and recurring duties as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 6th house | You work hard, sometimes to exhaustion. Independent work suits you, because slow teammates test your patience. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in the 7th house [astro.house.Mars.7]
 
-Mars in the 7th house | Explore taking action and handling disagreement in partnerships. Use a one-to-one commitment or renegotiation as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 7th house | You need a partner who challenges you. Your relationships are passionate and can be impulsive. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in the 8th house [astro.house.Mars.8]
 
-Mars in the 8th house | Explore taking action and handling disagreement in shared resources and trust. Use shared expenses or privacy agreements as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 8th house | You dig hard into what interests you, which suits research. Fear of betrayal can make trust difficult. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in the 9th house [astro.house.Mars.9]
 
-Mars in the 9th house | Explore taking action and handling disagreement in higher learning and beliefs. Use cross-cultural contact or long-term study as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 9th house | You love adventure, learning and a good argument. Try not to take disagreement personally. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in the 10th house [astro.house.Mars.10]
 
-Mars in the 10th house | Explore taking action and handling disagreement in career and public roles. Use public feedback or a new responsibility as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 10th house | Your career drive is constant. You do best when you control your own time and often take the lead. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in the 11th house [astro.house.Mars.11]
 
-Mars in the 11th house | Explore taking action and handling disagreement in friends and groups. Use joining a group or setting collective goals as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 11th house | You organize things and jump in when friends need help, though you may lead a little too often. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Mars in the 12th house [astro.house.Mars.12]
 
-Mars in the 12th house | Explore taking action and handling disagreement in solitude and private work. Use private recovery or unseen preparation as a test case and consider your first reaction to obstacles. Locate the house ruler separately to see which other area connects to this house.
+Mars in the 12th house | Asserting yourself is hard when young and gets easier. You are resourceful alone, so don't give up before you try. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in Aries [astro.sign.Jupiter.Aries]
 
@@ -2040,75 +2040,75 @@ Refs A1, A2, A7, A8, A9, A10, P
 
 ## Jupiter in the 1st house [astro.house.Jupiter.1]
 
-Jupiter in the 1st house | Explore expanding opportunities and beliefs in self-presentation. Use entering an unfamiliar setting as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 1st house | You are upbeat and generous, and your optimism often carries you further. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in the 2nd house [astro.house.Jupiter.2]
 
-Jupiter in the 2nd house | Explore expanding opportunities and beliefs in values and resources. Use allocating time and income as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 2nd house | People think you are lucky with money, but you are really resourceful. You enjoy comfort, so avoid overdoing it. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in the 3rd house [astro.house.Jupiter.3]
 
-Jupiter in the 3rd house | Explore expanding opportunities and beliefs in learning and communication. Use a key conversation or short course as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 3rd house | You are curious, love sharing ideas and see the big picture, so people come to you for advice. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in the 4th house [astro.house.Jupiter.4]
 
-Jupiter in the 4th house | Explore expanding opportunities and beliefs in home and roots. Use moving home or sharing chores as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 4th house | You value family and want a roomy home. The older view reads it as comfortable later years. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in the 5th house [astro.house.Jupiter.5]
 
-Jupiter in the 5th house | Explore expanding opportunities and beliefs in creativity and dating. Use a hobby or date without performance pressure as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 5th house | You are generous and playful with children and in love. Creative work, entertainment and teaching tend to go well. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in the 6th house [astro.house.Jupiter.6]
 
-Jupiter in the 6th house | Explore expanding opportunities and beliefs in daily work. Use a weekly routine and recurring duties as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 6th house | You work honestly and to a high standard. It may cost you deals early on, but trust builds over time. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in the 7th house [astro.house.Jupiter.7]
 
-Jupiter in the 7th house | Explore expanding opportunities and beliefs in partnerships. Use a one-to-one commitment or renegotiation as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 7th house | You do well in partnership, negotiate fairly and mediate well. The older view adds luck in legal matters. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in the 8th house [astro.house.Jupiter.8]
 
-Jupiter in the 8th house | Explore expanding opportunities and beliefs in shared resources and trust. Use shared expenses or privacy agreements as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 8th house | You are good at research and strategy, enjoy getting to the bottom of things and are generous with a partner. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in the 9th house [astro.house.Jupiter.9]
 
-Jupiter in the 9th house | Explore expanding opportunities and beliefs in higher learning and beliefs. Use cross-cultural contact or long-term study as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 9th house | You love learning and teach well. The traditional view sees success in travel, education, publishing and other cultures. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in the 10th house [astro.house.Jupiter.10]
 
-Jupiter in the 10th house | Explore expanding opportunities and beliefs in career and public roles. Use public feedback or a new responsibility as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 10th house | Others may call you lucky at work. You lead kindly and responsibly, and achievement comes fairly naturally. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in the 11th house [astro.house.Jupiter.11]
 
-Jupiter in the 11th house | Explore expanding opportunities and beliefs in friends and groups. Use joining a group or setting collective goals as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 11th house | Friends mean a lot and often help you. You enjoy groups and are open-minded. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Jupiter in the 12th house [astro.house.Jupiter.12]
 
-Jupiter in the 12th house | Explore expanding opportunities and beliefs in solitude and private work. Use private recovery or unseen preparation as a test case and consider evidence behind optimistic expectations. Locate the house ruler separately to see which other area connects to this house.
+Jupiter in the 12th house | Often called a guardian angel position, with things turning around at the last minute. Time alone restores you, and you help others quietly. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in Aries [astro.sign.Saturn.Aries]
 
@@ -2184,75 +2184,75 @@ Refs A1, A2, A7, A8, A9, A10, P
 
 ## Saturn in the 1st house [astro.house.Saturn.1]
 
-Saturn in the 1st house | Explore setting limits and accepting responsibility in self-presentation. Use entering an unfamiliar setting as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 1st house | You take responsibility seriously and are self-conscious about how you come across. Don't take on everything. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in the 2nd house [astro.house.Saturn.2]
 
-Saturn in the 2nd house | Explore setting limits and accepting responsibility in values and resources. Use allocating time and income as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 2nd house | You need security, and early experiences may have left a fear of going without. Slow, steady building works for you. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in the 3rd house [astro.house.Saturn.3]
 
-Saturn in the 3rd house | Explore setting limits and accepting responsibility in learning and communication. Use a key conversation or short course as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 3rd house | You grew up early, think seriously and can expect the worst. You prefer to be sure before you speak. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in the 4th house [astro.house.Saturn.4]
 
-Saturn in the 4th house | Explore setting limits and accepting responsibility in home and roots. Use moving home or sharing chores as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 4th house | Home and stability are serious matters, and you work for them. You may not move far from where you were born and can feel stuck. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in the 5th house [astro.house.Saturn.5]
 
-Saturn in the 5th house | Explore setting limits and accepting responsibility in creativity and dating. Use a hobby or date without performance pressure as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 5th house | It is hard to relax, as if fun needs a good reason. Enjoying yourself is something you learn over time. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in the 6th house [astro.house.Saturn.6]
 
-Saturn in the 6th house | Explore setting limits and accepting responsibility in daily work. Use a weekly routine and recurring duties as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 6th house | You are responsible and can master a craft. You like to help, though work and health can worry you. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in the 7th house [astro.house.Saturn.7]
 
-Saturn in the 7th house | Explore setting limits and accepting responsibility in partnerships. Use a one-to-one commitment or renegotiation as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 7th house | You take relationships seriously, want commitment and choose quality over quantity. You start slowly and open up slowly. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in the 8th house [astro.house.Saturn.8]
 
-Saturn in the 8th house | Explore setting limits and accepting responsibility in shared resources and trust. Use shared expenses or privacy agreements as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 8th house | Being vulnerable is hard, and you hate feeling indebted. You need safety first, with money and with closeness. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in the 9th house [astro.house.Saturn.9]
 
-Saturn in the 9th house | Explore setting limits and accepting responsibility in higher learning and beliefs. Use cross-cultural contact or long-term study as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 9th house | You question ready-made beliefs and can turn cynical. Your convictions are built slowly, by yourself. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in the 10th house [astro.house.Saturn.10]
 
-Saturn in the 10th house | Explore setting limits and accepting responsibility in career and public roles. Use public feedback or a new responsibility as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 10th house | Career and reputation weigh on you, as if people are always watching. Credibility comes with time and real results. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in the 11th house [astro.house.Saturn.11]
 
-Saturn in the 11th house | Explore setting limits and accepting responsibility in friends and groups. Use joining a group or setting collective goals as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 11th house | You take friendship seriously and dislike small talk, so groups can feel awkward. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Saturn in the 12th house [astro.house.Saturn.12]
 
-Saturn in the 12th house | Explore setting limits and accepting responsibility in solitude and private work. Use private recovery or unseen preparation as a test case and consider which duties are actually yours. Locate the house ruler separately to see which other area connects to this house.
+Saturn in the 12th house | You may carry guilt or worry you can't quite explain. Quiet time to sort through it makes you steadier. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in Aries [astro.sign.Uranus.Aries]
 
@@ -2328,75 +2328,75 @@ Refs A1, A2, A7, A8, A9, A10, P
 
 ## Uranus in the 1st house [astro.house.Uranus.1]
 
-Uranus in the 1st house | Explore seeking autonomy and change in self-presentation. Use entering an unfamiliar setting as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 1st house | You are clearly your own person and would rather try what others haven't. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in the 2nd house [astro.house.Uranus.2]
 
-Uranus in the 2nd house | Explore seeking autonomy and change in values and resources. Use allocating time and income as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 2nd house | You handle money and security in your own unconventional way and want more freedom there. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in the 3rd house [astro.house.Uranus.3]
 
-Uranus in the 3rd house | Explore seeking autonomy and change in learning and communication. Use a key conversation or short course as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 3rd house | You talk and learn in your own way, question authority and get sudden ideas. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in the 4th house [astro.house.Uranus.4]
 
-Uranus in the 4th house | Explore seeking autonomy and change in home and roots. Use moving home or sharing chores as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 4th house | Your idea of home is different. You need space and tend to rewrite the family rules. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in the 5th house [astro.house.Uranus.5]
 
-Uranus in the 5th house | Explore seeking autonomy and change in creativity and dating. Use a hobby or date without performance pressure as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 5th house | You don't follow the crowd in love or hobbies. You are inventive and like novelty. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in the 6th house [astro.house.Uranus.6]
 
-Uranus in the 6th house | Explore seeking autonomy and change in daily work. Use a weekly routine and recurring duties as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 6th house | Rigid routines don't suit you. You want to work your own way, ideally somewhere that welcomes new ideas. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in the 7th house [astro.house.Uranus.7]
 
-Uranus in the 7th house | Explore seeking autonomy and change in partnerships. Use a one-to-one commitment or renegotiation as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 7th house | Your relationships don't follow the usual script, and both of you need independence. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in the 8th house [astro.house.Uranus.8]
 
-Uranus in the 8th house | Explore seeking autonomy and change in shared resources and trust. Use shared expenses or privacy agreements as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 8th house | You have your own approach to closeness and sharing, and deep insights can come suddenly. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in the 9th house [astro.house.Uranus.9]
 
-Uranus in the 9th house | Explore seeking autonomy and change in higher learning and beliefs. Use cross-cultural contact or long-term study as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 9th house | You challenge accepted beliefs, like to go exploring without much of a plan and form your own view of other cultures. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in the 10th house [astro.house.Uranus.10]
 
-Uranus in the 10th house | Explore seeking autonomy and change in career and public roles. Use public feedback or a new responsibility as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 10th house | Being your own boss or doing something new suits you. You see the big picture and don't like being managed. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in the 11th house [astro.house.Uranus.11]
 
-Uranus in the 11th house | Explore seeking autonomy and change in friends and groups. Use joining a group or setting collective goals as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 11th house | Your friends tend to be unusual. You judge a group by what it is now, not by how long you have known it. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Uranus in the 12th house [astro.house.Uranus.12]
 
-Uranus in the 12th house | Explore seeking autonomy and change in solitude and private work. Use private recovery or unseen preparation as a test case and consider how stability returns after a change. Locate the house ruler separately to see which other area connects to this house.
+Uranus in the 12th house | You quietly want freedom and a better world, and often help others from behind the scenes. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in Aries [astro.sign.Neptune.Aries]
 
@@ -2472,75 +2472,75 @@ Refs A1, A2, A7, A8, A9, A10, P
 
 ## Neptune in the 1st house [astro.house.Neptune.1]
 
-Neptune in the 1st house | Explore imagining possibilities and ideals in self-presentation. Use entering an unfamiliar setting as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 1st house | You are gentle, sensitive and dreamy. Different people see very different versions of you, and your surroundings affect you. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in the 2nd house [astro.house.Neptune.2]
 
-Neptune in the 2nd house | Explore imagining possibilities and ideals in values and resources. Use allocating time and income as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 2nd house | Money isn't your focus, and you may earn through art. Get sound advice before big financial decisions. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in the 3rd house [astro.house.Neptune.3]
 
-Neptune in the 3rd house | Explore imagining possibilities and ideals in learning and communication. Use a key conversation or short course as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 3rd house | You learn through images, not dry facts. You are perceptive but can miss details and schedules. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in the 4th house [astro.house.Neptune.4]
 
-Neptune in the 4th house | Explore imagining possibilities and ideals in home and roots. Use moving home or sharing chores as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 4th house | Early home life may have been confusing. You long to belong and may build a family out of friends. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in the 5th house [astro.house.Neptune.5]
 
-Neptune in the 5th house | Explore imagining possibilities and ideals in creativity and dating. Use a hobby or date without performance pressure as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 5th house | You are artistic, with a sense of drama in love and creative work, and you need to feel appreciated. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in the 6th house [astro.house.Neptune.6]
 
-Neptune in the 6th house | Explore imagining possibilities and ideals in daily work. Use a weekly routine and recurring duties as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 6th house | Daily chores bore you, but ignoring them creates chaos. Don't give in to coworkers too easily, and take credit for your work. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in the 7th house [astro.house.Neptune.7]
 
-Neptune in the 7th house | Explore imagining possibilities and ideals in partnerships. Use a one-to-one commitment or renegotiation as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 7th house | You may see a partner through rose-colored glasses and give more than you get. Step back and look at who they really are. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in the 8th house [astro.house.Neptune.8]
 
-Neptune in the 8th house | Explore imagining possibilities and ideals in shared resources and trust. Use shared expenses or privacy agreements as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 8th house | You want a soul connection, and dreams and intuition are strong. Something can always feel just out of reach. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in the 9th house [astro.house.Neptune.9]
 
-Neptune in the 9th house | Explore imagining possibilities and ideals in higher learning and beliefs. Use cross-cultural contact or long-term study as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 9th house | You believe anything is possible, and that faith can help. Plans still need practical steps, not just hope. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in the 10th house [astro.house.Neptune.10]
 
-Neptune in the 10th house | Explore imagining possibilities and ideals in career and public roles. Use public feedback or a new responsibility as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 10th house | You sense what the public wants. The arts, media or helping professions suit you, though you can drift without a clear goal. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in the 11th house [astro.house.Neptune.11]
 
-Neptune in the 11th house | Explore imagining possibilities and ideals in friends and groups. Use joining a group or setting collective goals as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 11th house | You are idealistic and accepting with friends. Saying no is hard, so watch for people who use you. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Neptune in the 12th house [astro.house.Neptune.12]
 
-Neptune in the 12th house | Explore imagining possibilities and ideals in solitude and private work. Use private recovery or unseen preparation as a test case and consider which hopes have factual support. Locate the house ruler separately to see which other area connects to this house.
+Neptune in the 12th house | Your intuition is strong and you have more inner strength than people expect. You care deeply but may struggle to say so. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in Aries [astro.sign.Pluto.Aries]
 
@@ -2616,75 +2616,75 @@ Refs A1, A2, A7, A8, A9, A10, P
 
 ## Pluto in the 1st house [astro.house.Pluto.1]
 
-Pluto in the 1st house | Explore facing deep change and control in self-presentation. Use entering an unfamiliar setting as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 1st house | You make a strong first impression and may intimidate people. Underneath, you guard your privacy and fear being overpowered. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in the 2nd house [astro.house.Pluto.2]
 
-Pluto in the 2nd house | Explore facing deep change and control in values and resources. Use allocating time and income as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 2nd house | You hold on tightly to money and belongings and can be strongly driven to earn. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in the 3rd house [astro.house.Pluto.3]
 
-Pluto in the 3rd house | Explore facing deep change and control in learning and communication. Use a key conversation or short course as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 3rd house | You don't take what you hear at face value. You look for hidden meaning and speak with authority. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in the 4th house [astro.house.Pluto.4]
 
-Pluto in the 4th house | Explore facing deep change and control in home and roots. Use moving home or sharing chores as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 4th house | There may have been things your family didn't talk about, so you learned to protect yourself. Understanding that past steadies you. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in the 5th house [astro.house.Pluto.5]
 
-Pluto in the 5th house | Explore facing deep change and control in creativity and dating. Use a hobby or date without performance pressure as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 5th house | You pour everything into love and creative work. Nothing shallow appeals, and it can be all or nothing. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in the 6th house [astro.house.Pluto.6]
 
-Pluto in the 6th house | Explore facing deep change and control in daily work. Use a weekly routine and recurring duties as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 6th house | You work hard and come alive with a difficult problem, but it can become an obsession. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in the 7th house [astro.house.Pluto.7]
 
-Pluto in the 7th house | Explore facing deep change and control in partnerships. Use a one-to-one commitment or renegotiation as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 7th house | Close relationships can turn into a struggle over control. You want closeness and fear losing yourself in it. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in the 8th house [astro.house.Pluto.8]
 
-Pluto in the 8th house | Explore facing deep change and control in shared resources and trust. Use shared expenses or privacy agreements as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 8th house | You see past appearances and are fascinated by motives and hidden things. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in the 9th house [astro.house.Pluto.9]
 
-Pluto in the 9th house | Explore facing deep change and control in higher learning and beliefs. Use cross-cultural contact or long-term study as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 9th house | Your opinions are strong and well researched. Watch that a debate doesn't become a need to convert people. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in the 10th house [astro.house.Pluto.10]
 
-Pluto in the 10th house | Explore facing deep change and control in career and public roles. Use public feedback or a new responsibility as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 10th house | You pursue goals with focus and suit research or improving things. Power struggles at work are possible. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in the 11th house [astro.house.Pluto.11]
 
-Pluto in the 11th house | Explore facing deep change and control in friends and groups. Use joining a group or setting collective goals as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 11th house | You value loyalty and form intense friendships. Your circle may change drastically, and you can lead a group. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Pluto in the 12th house [astro.house.Pluto.12]
 
-Pluto in the 12th house | Explore facing deep change and control in solitude and private work. Use private recovery or unseen preparation as a test case and consider which decisions can be shared. Locate the house ruler separately to see which other area connects to this house.
+Pluto in the 12th house | You explore your own inner life and understand what others struggle with. Look after yourself when you help. This is a traditional reading. Weigh it with the whole chart.
 
-Refs A2, A3, A6, P
+Refs CA, KE, A3
 
 ## Natal Sun conjunct Moon [astro.natal.Sun.conjunct.Moon]
 

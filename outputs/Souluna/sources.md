@@ -31,6 +31,8 @@ The 144 placement prompts are authored examples, not translations from Astrowiki
 |B8|[6tail · Yun.py](https://github.com/6tail/lunar-python/blob/master/lunar_python/eightchar/Yun.py)|起运顺逆与区间折算参考。 Direction and timing conventions.|
 |B9|[《三命通会》卷七](https://zh.wikisource.org/wiki/三命通會/卷七)|六亲的历史角色。 Historical kinship conventions.|
 |B10|[《三命通会》卷三](https://zh.wikisource.org/wiki/三命通會/卷三)|驿马等神煞背景，另见 B5 卷二。 Auxiliary stars.|
+|CA|[Cafe Astrology: Planets in Houses](https://cafeastrology.com/natal/planetsinhouses.html)|十颗星落十二宫 120 条的主要对照来源，每颗星一页。文字为本项目改写。 Reworded, not quoted.|
+|KE|[Kerykeion Learn Astrology](https://kerykeion.net/content/learn-astrology)|同上，每个落宫一页，只核对主题方向，未署作者。 Checked for overall theme only.|
 |A8|[Exaltation](https://www.astro.com/astrowiki/en/Exaltation) · [Fall](https://www.astro.com/astrowiki/en/Fall)|传统七曜擢升与落陷。|
 |A9|[Domicile](https://www.astro.com/astrowiki/en/Domicile)|守护与失势。 Domicile and detriment.|
 |A10|[Dispositor](https://www.astro.com/astrowiki/en/Dispositor)|定位关系。 Dispositor links.|
@@ -62,3 +64,31 @@ classics.json 共 250 条。中文先用大白话解释，再附原文。文件�
 
 These entries record historical traditions. They do not show that a reading is accurate.
 
+“你的盘里有什么”每一行下面都列出来源链接（src/cites.js）。十颗星落十二宫的 120 条（src/planets.json）主要对照 CA，用自己的话改写，KE 只核对主题方向。十神和日主的说法对照下表。神煞只有星位查法有出处，含义、相位、夫妻宫的其余几条由本项目按常见传统说法撰写。全部未经占星或命理从业者审校。
+
+|用在哪里|来源|
+|---|---|
+|十神的长处和要留意的地方|[Skillon，Peter Yap](https://www.skillon.com/bazi-feng-shui.cfm/topic/2733/BaZi-A-Deeper-Understanding-of-the-Ten-Gods)、[看中国转载“易学之家”](https://www.secretchina.com/news/b5/2014/04/11/536903.html)、《渊海子平》|
+|十个日主|[新浪，壹道的道](https://sina.cn/news/detail/5273589855290252.html)、[DEV，The 10 Day Masters](https://dev.to/han_han_31f4e9c28f1c00b8e/how-to-find-your-day-master-the-10-types-explained-n90)、《滴天髓阐微》|
+|夫妻宫坐正财、正官、食神|[网易号](https://www.163.com/dy/article/F29VGDF305483PLJ.html)，原文只讲男命，仅此一处来源|
+
+这些多是个人作者或自媒体文章，不是权威资料。来源里关于官灾、伤病、离婚率的断语没有收录。回答里的编号由程序对照用词得出，不是模型写的。
+
+有没有驿马、宫主星落在哪里等事实由程序按出生资料计算。
+
+144 条“几飞几”白话解读（src/flights.json）由本项目对照下面的来源、用自己的话改写，每条末尾的字母是它对照的来源：
+
+|字母|来源|
+|---|---|
+|A|Astrofix，[1 宫](https://astrofix.net/ruler-of-the-1st-house-in-houses-astrology/)、[2 宫](https://astrofix.net/ruler-of-the-2nd-house-in-houses-astrology/)、[3 宫](https://astrofix.net/ruler-of-the-3rd-house-in-houses-astrology/)、[4 宫](https://astrofix.net/ruler-of-the-4th-house-in-houses-astrology/)、[5 宫](https://astrofix.net/ruler-of-the-5th-house-in-houses-astrology/)、[6 宫](https://astrofix.net/ruler-of-the-6th-house-in-houses-astrology/)、[7 宫](https://astrofix.net/ruler-of-the-7th-house-in-houses-astrology/)、[9 宫](https://astrofix.net/ruler-of-the-9th-house-in-houses-astrology/)、[10 宫](https://astrofix.net/ruler-of-the-10th-house-in-houses-astrology/)、[11 宫](https://astrofix.net/ruler-of-the-11th-house-in-houses-astrology/)、[12 宫](https://astrofix.net/ruler-of-the-12th-house-in-houses-astrology/)。8 宫那一页没有取到正文，所以没有用|
+|C|[Cafe Astrology: House Rulers in Houses](https://cafeastrology.com/natal/rulersofhousesinhouses.html)，偏老式的吉凶说法|
+|I|[爱星盘：七宫主星所落宫位看另一半](https://www.ixingpan.com/article/2010.html)|
+|K|[Kerykeion Learn Astrology](https://kerykeion.net/content/learn-astrology/natal-fifth-house-ruler-eighth-house)，每个落宫一页，未署作者|
+|S|[新浪：7 宫主飞 6、8、12 宫](https://www.sina.cn/news/detail/5259446818967156.html)，只用于 7 飞 12|
+|P|The Astrology Podcast 文稿，[宫主星](https://theastrologypodcast.com/transcripts/tap-ep-442-transcript-the-rulers-of-the-houses-in-astrology/)、[2 宫](https://theastrologypodcast.com/?p=14377)|
+
+有来源只表示别的占星作者也这样说，不表示准确。只有一处来源的有 26 条：2 飞 1、2 飞 9、2 飞 10、5 飞 2、5 飞 8、5 飞 11、5 飞 12、7 飞 6、7 飞 8、8 飞 1、8 飞 3、8 飞 4、8 飞 5、8 飞 6、8 飞 9、8 飞 10、8 飞 11、8 飞 12、9 飞 5、9 飞 9、10 飞 1、10 飞 2、10 飞 7、10 飞 9、10 飞 10、10 飞 11。7 飞 7、7 飞 11、7 飞 12 各家说法不一，好坏两面都写了。来源里关于死亡、重病的断语没有收录。各家用的宫位制可能不同，同一张盘在别处查到的“几飞几”也可能不同。
+
+78 张牌的白话牌意、画面说明和好坏分值（src/plain.json）由本项目撰写，未经审校。三张牌默认读作过去、现在、将来，这是最常见的读法，“现状、阻碍、建议”是常见变体，参见 [HowStuffWorks: Three-Card Spread](https://science.howstuffworks.com/science-vs-myth/extrasensory-perceptions/three-card-spread.htm) 和 [Mary K. Greer: Three Card Spreads](https://marykgreer.com/2008/10/23/three-card-spreads-the-essentials/)。
+
+“往后五年的走势”（src/forecast.js）的计分规则由本项目按常见传统说法拟定，未经从业者审校。行星位置由 astronomy-engine 计算，干支和大运由 lunar-javascript 计算。

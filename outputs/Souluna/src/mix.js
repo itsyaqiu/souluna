@@ -1,12 +1,25 @@
 import {strategy} from './intent.js'
 import {detect,readTopic} from './reading.js'
-const sources=[/塔罗|塔羅|牌面|第[一二三四五1-5]张|tarot|\bcards?\b/i,/八字|四柱|日主|日干|day master|day stem|ba\s*zi|four pillars/i,/星盘|星盤|占星|宫主|house ruler|astrolog|natal chart|birth chart/i]
+const sources=[/塔罗|塔羅|牌面|第[一二三四五1-5]张|tarot|(?<!\b(?:green|credit|debit|bank|gift|id|sim|business|report)[ -])\bcards?\b/i,/八字|四柱|日主|日干|day master|day stem|ba\s*zi|four pillars|华盖|華蓋|将星|將星/i,/星盘|星盤|占星|宫主|house ruler|astrolog|natal chart|birth chart/i]
 export function requested(q){return sources.flatMap((r,i)=>r.test(q)?[i]:[])}
+// Cards are drawn only when the words ask for a draw. Everything else is read from the birth charts.
+const NODRAW=/(?:不|别|没|不要|不想|不用|不是|不需要|没让你|没叫你|没说要?)\s*(?:再|给我|帮我|想|要)?\s*[抽翻]|no cards|(?:don't|do not|not|without) (?:draw|pull)/i
+const DRAW=/[抽翻摸](?![到的过了中])[^，。？！,.?!]{0,8}牌|(?:重新|再)抽(?![到的过了中])|抽\s*[一二两三四五1-5]\s*张|\b(?:draw|pull|pick|deal)\b[^.?!]{0,20}(?<!\b(?:green|credit|debit|bank|gift|id|sim|business|report) )\bcards?\b/i
+export const wantsDraw=q=>DRAW.test(q)&&!NODRAW.test(q)
+// "Draw three cards" with no question in it.
+export const bareDraw=q=>wantsDraw(q)&&!q.replace(/[一二两三四五1-5]\s*张|帮我|给我|麻烦|可以|能不能|重新|塔罗|一次|一下|看看|[请你我想要再来抽翻摸牌吧啊呢吗能个]|\b(?:please|can|could|you|i|want|to|draw|pull|pick|deal|me|for|my|a|the|some|new|again|one|two|three|five|tarot|cards?)\b/gi,'').replace(/[^\p{L}\p{N}]/gu,'')
+export function drawCount(q){
+ const m=q.match(/(?<!第)([一二两三四五1-5])\s*张|\b(a|one|two|three|four|five|[1-5])\s+(?:\w+\s+)?cards?\b/i)
+ if(!m)return 0
+ return Number(m[1]||m[2])||{一:1,二:2,两:2,三:3,四:4,五:5,a:1,one:1,two:2,three:3,four:4,five:5}[(m[1]||m[2]).toLowerCase()]
+}
+// 算 means working it out from the charts. 打算, 算了 and the like are other words.
+export const wantsChart=q=>/(?<![打就总不合划预结暗盘失])算(?![了是不数法])|\bcalculate\b|\bmy (?:birth )?charts?\b/i.test(q)
 export const together=q=>/综合|綜合|混合|结合|一起看|三个都|三种都|combine|all three|together|integrat/i.test(q)
 export function scope(q,active){
  const ids=requested(q)
  if(!ids.length)return /三个都|三种都|三者|all three/i.test(q)?[0,1,2]:active
- if(/不看|不要看|去掉|排除|without|exclude|ignore/i.test(q))return active.filter(i=>!ids.includes(i))
+ if(/不看|(?<![要用])不[要用]|去掉|排除|without|exclude|ignore/i.test(q))return active.filter(i=>!ids.includes(i))
  if(/只看|单看|仅看|only|alone/i.test(q)||ids.length>1)return ids
  return /加上|再看|加进|也看|加入|结合|一起|add|include|also|with/i.test(q)?[...new Set([...active,...ids])]:ids
 }
@@ -15,10 +28,12 @@ export function topicsFor(q,prev){
  if(/进公司|入职|企业|\bfor work\b|\boffer\b|工作机会|海外任职|职业选择|换公司|岗位|轮岗|getting a job/i.test(q)&&!ids.includes('career'))ids=[...ids,'career']
  if((/^(那|如果|再|what about|how about|and |what if)/i.test(q))&&prev.some(k=>['abroad','move','study'].includes(k))&&ids.some(k=>['love','marriage','career'].includes(k)))ids=[...new Set([...prev,...ids])]
  if(/只看|仅看|only/i.test(q)&&requested(q).length&&!detect(q).length&&prev.length&&!/日主|宫主|第.张|day master|house ruler/i.test(q))return prev
- if(!ids.length&&/别再联系|不要联系|联系他|联系她|她说|恋人|no contact|asked me not to|要不要联系|发消息|他在想|她在想|要主动|该主动|约会|这段感情|能和好|会和好|在乎我|还喜欢|reach out|text (him|her)|still care|back together/i.test(q))return ['love']
+ if(!ids.length&&/拉黑|blocked me|别再联系|不要联系|联系他|联系她|她说|恋人|no contact|asked me not to|要不要联系|发消息|他在想|她在想|要主动|该主动|约会|这段感情|能和好|会和好|在乎我|还喜欢|reach out|text (him|her)|still care|back together/i.test(q))return ['love']
  if(!ids.length&&/offer|换公司|升官|换行业|上班|岗位|简历|录用|resign|switch companies|job search/i.test(q))return ['career']
  if(!ids.length&&prev.length&&/怎么办|怎么做|哪个更|下一步|next step|what should i do/i.test(q))return prev
  if(ids.length)return ids
+ // A general fortune question covers work and love.
+ if(/运势|运气|走势|命运|命好|命怎么样|我的命|fortune|horoscope|my luck|my future|year ahead/i.test(q)&&!/今天|today/i.test(q))return ['career','love']
  if(/宫主|house ruler|日主|日干|day master|day stem|第[一二三四五1-5]张|(?:first|second|third|fourth|fifth) card/i.test(q))return []
  if(prev.length&&(requested(q).length||together(q)||/^(那|再|详细|说说|why|how about|and |tell me more)/i.test(q)))return prev
  return []
@@ -42,7 +57,7 @@ function lookup(q,charts,env){
  if(cards&&card){
   const i=card[2]?['first','second','third','fourth','fifth'].indexOf(card[2].toLowerCase()):number(card[1]||card[3])-1
   const c=cards.draw[i]
-  if(c)add(0,c.label+' · '+c.word,t('沿用本次抽牌的顺序和正逆位。','Uses the original order and orientation.'),[c.id])
+  if(c)add(0,c.label+'：'+c.say,t('沿用本次抽牌的顺序和正逆位。','Uses the original order and orientation.'),[c.id])
   else add(0,t('这次只抽了'+cards.draw.length+'张，找不到指定牌位。','The requested position is outside this spread.'),t('沿用原牌。','Original draw retained.'),[])
  }
  return rows
@@ -51,16 +66,16 @@ export function plan(q,keys,last,deck){
  const follow=/^(那|如果|再|然后|为什么|下一步|怎么做|怎么判断|还有|and |what if|what about|how about|when|so |why|tell me more)/i.test(q)
  const specific=requested(q).length||/三个都|三种都|三者|all three/i.test(q)
  let kind=keys.length?strategy(q,keys,follow?last?.kind:null):'unknown'
- const base={now:[0],place:[2],cycle:[1],life:[2,1],decision:[2,1,0],unknown:[]}[kind]
+ const base={now:[2,1],place:[2],cycle:[1],life:[2,1],decision:[2,1],unknown:[]}[kind]
  const same=last&&keys.some(k=>last.keys.includes(k))
  const prior=same&&(follow||/加上|结合|加入|include|add /i.test(q))?last.ids:base
  let ids=specific?scope(q,prior):base
  if(!specific&&follow&&same)ids=last.specific?last.ids:[...new Set([...last.ids,...base])]
- if(!specific&&deck&&!deck.auto&&keys.length&&(!deck.q||detect(deck.q).some(k=>keys.includes(k)))&&!ids.includes(0)&&!last?.specific)ids=[...ids,0]
- if(/不抽|不要抽|别抽|不想抽|no cards|don't draw|without drawing/i.test(q))ids=ids.filter(i=>i!==0)
- if(!specific&&same&&follow&&last.ids.includes(0)&&!ids.includes(0)&&!/不抽|不要抽|别抽|不想抽|no cards|don't draw|without drawing/i.test(q))ids=[...ids,0]
+ if(NODRAW.test(q))ids=ids.filter(i=>i!==0)
+ if(!specific&&same&&follow&&last.ids.includes(0)&&!ids.includes(0)&&!NODRAW.test(q))ids=[...ids,0]
  const use=ids.includes(0)
- const draw=use&&(!deck||deck.auto&&last&&!same&&!follow&&keys.length&&!/原牌|上次|same cards|previous draw/i.test(q))
+ // Naming tarot reuses the cards already drawn for this subject and deals new ones for another.
+ const draw=use&&(!deck||!follow&&keys.length>0&&!topicsFor(deck.q||'',[]).some(k=>keys.includes(k))&&!/原牌|上次|刚才|抽到|same cards|previous draw/i.test(q))
  return {ids,kind,specific:!!specific||!!(follow&&same&&last.specific),draw}
 }
 function practical(m,t,by){
@@ -140,8 +155,8 @@ export function combine(m,charts,env){
   }
  }
  if(main&&deck){
-  const c=deck.draw[deck.draw.length===3?1:0]
-  reasons.push(t((m.draw?'这次为你的问题抽到的':'沿用的')+'「'+c.label+'」提示“'+c.word+'”。可以想想最近有没有这样的经历，没有就不用硬套。',(m.draw?'The new draw':'The existing draw')+' includes '+c.label+', suggesting “'+c.word+'”. Look for a real example and set it aside if it does not fit.'))
+  const c=(deck.draw.find(x=>['next','block'].includes(x.key))||deck.draw[0])
+  reasons.push(t((m.draw?'这次为你的问题抽到的':'沿用的')+'「'+c.label+'」说的是：'+c.say+'。对得上就参考，对不上不用硬套。',(m.draw?'The new draw':'The existing draw')+' includes '+c.label+': '+c.say+'. Use it if it fits and set it aside if it does not.'))
  }
  let answer=direct.map(x=>x.text).join(t('。',' '))
  if(direct.length&&main)answer+=t('。',' ')
