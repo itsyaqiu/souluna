@@ -1,0 +1,3085 @@
+[
+ {
+  "id": "topic.abroad.astro",
+  "domain": "astro",
+  "topic": "abroad",
+  "category": "专题解读",
+  "title": "出国 · 星盘",
+  "title_en": "Going abroad · Astrology",
+  "aliases": [
+   "出国"
+  ],
+  "aliases_en": [
+   "Going abroad"
+  ],
+  "text": "出国｜第九宫看远行，第四宫看居住安排，第十宫看工作。把九宫主落点和木星所在的领域放在一起，区分旅行、出差与搬家。单凭这份解读，判断不了你有没有“出国运”。第九宫空着也有宫主星。远行相关的标志不能代表实际邀请或出行许可。",
+  "text_en": "Going abroad | House 9 covers long journeys, 4 home and 10 work. Read the ninth ruler alongside Jupiter to distinguish travel, assignments and a move. This reading cannot tell you whether you will go abroad. The ninth house still has a ruler when empty. Travel symbolism cannot establish an invitation or travel permission.",
+  "refs": [
+   "A3",
+   "A4",
+   "A6",
+   "A7",
+   "P"
+  ],
+  "reason": [
+   "第九宫看远行，第四宫看居住安排，第十宫看工作。把九宫主落点和木星所在的领域放在一起，区分旅行、出差与搬家。",
+   "House 9 covers long journeys, 4 home and 10 work. Read the ninth ruler alongside Jupiter to distinguish travel, assignments and a move."
+  ],
+  "limit": [
+   "单凭这份解读，判断不了你有没有“出国运”。",
+   "This reading cannot tell you whether you will go abroad."
+  ],
+  "missing": [
+   "第九宫空着也有宫主星。远行相关的标志不能代表实际邀请或出行许可。",
+   "The ninth house still has a ruler when empty. Travel symbolism cannot establish an invitation or travel permission."
+  ],
+  "houses": [
+   9,
+   4,
+   10
+  ],
+  "planets": [
+   "Jupiter"
+  ],
+  "gods": [
+   0
+  ],
+  "actions": [
+   [
+    "先分清你想短期旅行、去读书，还是换个地方工作。三种计划要准备的东西不同。",
+    "Start by separating a short trip, a degree and a job abroad. Each needs different preparation."
+   ],
+   [
+    "可以先问主管，海外岗位要求什么经验、预计待多久。",
+    "Ask which skills the overseas role requires and how long the assignment would last."
+   ],
+   [
+    "先选一个能请到假的时间段，再核对目的地和行程安排。",
+    "Start with dates you can take off, then check the destination and itinerary."
+   ]
+  ],
+  "questions": [
+   [
+    "我有没有出国的运气",
+    "Will I get a chance to go abroad?"
+   ],
+   [
+    "公司会派我去国外吗",
+    "Could my employer send me overseas?"
+   ],
+   [
+    "我什么时候能去国外旅行",
+    "When could I travel overseas?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.abroad.bazi",
+  "domain": "bazi",
+  "topic": "abroad",
+  "category": "专题解读",
+  "title": "出国 · 八字",
+  "title_en": "Going abroad · BaZi",
+  "aliases": [
+   "出国"
+  ],
+  "aliases_en": [
+   "Going abroad"
+  ],
+  "text": "出国｜用年支和日支分别查驿马，观察环境变动。换团队、搬家或出差都可能符合这个主题。单凭这份解读，判断不了你有没有“出国运”。没有驿马也不代表不能出国。具体行程还要看出行目的、时间和实际邀请。",
+  "text_en": "Going abroad | Look for the Traveling Horse from year and day branches separately. A change could mean a new team, a move or a work trip. This reading cannot tell you whether you will go abroad. No Traveling Horse does not rule out travel. Check the purpose, timing and any real invitation.",
+  "refs": [
+   "B3",
+   "B4",
+   "B5",
+   "P"
+  ],
+  "reason": [
+   "用年支和日支分别查驿马，观察环境变动。换团队、搬家或出差都可能符合这个主题。",
+   "Look for the Traveling Horse from year and day branches separately. A change could mean a new team, a move or a work trip."
+  ],
+  "limit": [
+   "单凭这份解读，判断不了你有没有“出国运”。",
+   "This reading cannot tell you whether you will go abroad."
+  ],
+  "missing": [
+   "没有驿马也不代表不能出国。具体行程还要看出行目的、时间和实际邀请。",
+   "No Traveling Horse does not rule out travel. Check the purpose, timing and any real invitation."
+  ],
+  "houses": [
+   9,
+   4,
+   10
+  ],
+  "planets": [
+   "Jupiter"
+  ],
+  "gods": [
+   0
+  ],
+  "actions": [
+   [
+    "先分清你想短期旅行、去读书，还是换个地方工作。三种计划要准备的东西不同。",
+    "Start by separating a short trip, a degree and a job abroad. Each needs different preparation."
+   ],
+   [
+    "可以先问主管，海外岗位要求什么经验、预计待多久。",
+    "Ask which skills the overseas role requires and how long the assignment would last."
+   ],
+   [
+    "先选一个能请到假的时间段，再核对目的地和行程安排。",
+    "Start with dates you can take off, then check the destination and itinerary."
+   ]
+  ],
+  "questions": [
+   [
+    "我有没有出国的运气",
+    "Will I get a chance to go abroad?"
+   ],
+   [
+    "公司会派我去国外吗",
+    "Could my employer send me overseas?"
+   ],
+   [
+    "我什么时候能去国外旅行",
+    "When could I travel overseas?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.abroad.tarot",
+  "domain": "tarot",
+  "topic": "abroad",
+  "category": "专题解读",
+  "title": "出国 · 塔罗",
+  "title_en": "Going abroad · Tarot",
+  "aliases": [
+   "出国"
+  ],
+  "aliases_en": [
+   "Going abroad"
+  ],
+  "text": "出国｜看牌位里对新环境的期待和顾虑，区分想出发与已经准备好。单凭这份解读，判断不了你有没有“出国运”。牌面能帮助整理想法，但不能确认出行资格、行程或邀请。",
+  "text_en": "Going abroad | Separate the wish for a change of scene from practical readiness, using the actual card positions. This reading cannot tell you whether you will go abroad. Cards help organize thoughts. They cannot confirm eligibility, an itinerary or an invitation.",
+  "refs": [
+   "T",
+   "P"
+  ],
+  "reason": [
+   "看牌位里对新环境的期待和顾虑，区分想出发与已经准备好。",
+   "Separate the wish for a change of scene from practical readiness, using the actual card positions."
+  ],
+  "limit": [
+   "单凭这份解读，判断不了你有没有“出国运”。",
+   "This reading cannot tell you whether you will go abroad."
+  ],
+  "missing": [
+   "牌面能帮助整理想法，但不能确认出行资格、行程或邀请。",
+   "Cards help organize thoughts. They cannot confirm eligibility, an itinerary or an invitation."
+  ],
+  "houses": [
+   9,
+   4,
+   10
+  ],
+  "planets": [
+   "Jupiter"
+  ],
+  "gods": [
+   0
+  ],
+  "actions": [
+   [
+    "先分清你想短期旅行、去读书，还是换个地方工作。三种计划要准备的东西不同。",
+    "Start by separating a short trip, a degree and a job abroad. Each needs different preparation."
+   ],
+   [
+    "可以先问主管，海外岗位要求什么经验、预计待多久。",
+    "Ask which skills the overseas role requires and how long the assignment would last."
+   ],
+   [
+    "先选一个能请到假的时间段，再核对目的地和行程安排。",
+    "Start with dates you can take off, then check the destination and itinerary."
+   ]
+  ],
+  "questions": [
+   [
+    "我有没有出国的运气",
+    "Will I get a chance to go abroad?"
+   ],
+   [
+    "公司会派我去国外吗",
+    "Could my employer send me overseas?"
+   ],
+   [
+    "我什么时候能去国外旅行",
+    "When could I travel overseas?"
+   ]
+  ]
+ },
+ {
+  "id": "guide.abroad.0",
+  "topic": "abroad",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "我有没有出国的运气",
+  "title_en": "Will I get a chance to go abroad?",
+  "text": "我有没有出国的运气｜单凭这份解读，判断不了你有没有“出国运”。先分清你想短期旅行、去读书，还是换个地方工作。三种计划要准备的东西不同。",
+  "text_en": "Will I get a chance to go abroad? | This reading cannot tell you whether you will go abroad. Start by separating a short trip, a degree and a job abroad. Each needs different preparation.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "出国"
+  ],
+  "aliases_en": [
+   "Going abroad"
+  ]
+ },
+ {
+  "id": "guide.abroad.1",
+  "topic": "abroad",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "公司会派我去国外吗",
+  "title_en": "Could my employer send me overseas?",
+  "text": "公司会派我去国外吗｜单凭这份解读，判断不了你有没有“出国运”。可以先问主管，海外岗位要求什么经验、预计待多久。",
+  "text_en": "Could my employer send me overseas? | This reading cannot tell you whether you will go abroad. Ask which skills the overseas role requires and how long the assignment would last.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "出国"
+  ],
+  "aliases_en": [
+   "Going abroad"
+  ]
+ },
+ {
+  "id": "guide.abroad.2",
+  "topic": "abroad",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "我什么时候能去国外旅行",
+  "title_en": "When could I travel overseas?",
+  "text": "我什么时候能去国外旅行｜单凭这份解读，判断不了你有没有“出国运”。先选一个能请到假的时间段，再核对目的地和行程安排。",
+  "text_en": "When could I travel overseas? | This reading cannot tell you whether you will go abroad. Start with dates you can take off, then check the destination and itinerary.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "出国"
+  ],
+  "aliases_en": [
+   "Going abroad"
+  ]
+ },
+ {
+  "id": "topic.study.astro",
+  "domain": "astro",
+  "topic": "study",
+  "category": "专题解读",
+  "title": "留学 · 星盘",
+  "title_en": "Studying abroad · Astrology",
+  "aliases": [
+   "留学"
+  ],
+  "aliases_en": [
+   "Studying abroad"
+  ],
+  "text": "留学｜第九宫看高等教育和远行，第三宫看日常学习与沟通，第二宫看可用资源。再查水星和木星，区别学习准备与录取结果。解读不能预测录取结果，也不能替你决定是否适合留学。需要对照目标项目的实际要求、语言成绩、截止日期和预算。",
+  "text_en": "Studying abroad | House 9 covers higher education and travel, 3 learning and communication, 2 resources. Mercury and Jupiter frame preparation, not admission. A reading cannot predict admission or decide whether studying abroad suits you. Check the actual course requirements, language results, deadlines and budget.",
+  "refs": [
+   "A3",
+   "A4",
+   "A6",
+   "A7",
+   "P"
+  ],
+  "reason": [
+   "第九宫看高等教育和远行，第三宫看日常学习与沟通，第二宫看可用资源。再查水星和木星，区别学习准备与录取结果。",
+   "House 9 covers higher education and travel, 3 learning and communication, 2 resources. Mercury and Jupiter frame preparation, not admission."
+  ],
+  "limit": [
+   "解读不能预测录取结果，也不能替你决定是否适合留学。",
+   "A reading cannot predict admission or decide whether studying abroad suits you."
+  ],
+  "missing": [
+   "需要对照目标项目的实际要求、语言成绩、截止日期和预算。",
+   "Check the actual course requirements, language results, deadlines and budget."
+  ],
+  "houses": [
+   9,
+   3,
+   2
+  ],
+  "planets": [
+   "Mercury",
+   "Jupiter"
+  ],
+  "gods": [
+   8,
+   9
+  ],
+  "actions": [
+   [
+    "选一门目标课程，看看它能不能教会你最想学的技能。",
+    "Pick one course and compare its syllabus with the skill you most want to learn."
+   ],
+   [
+    "把已经符合的要求和还缺的材料分开，先处理最早截止的一项。",
+    "Separate requirements you meet from missing documents. Start with the earliest deadline."
+   ],
+   [
+    "把学费、房租和日常支出列成一张表，再看还有多少缺口。",
+    "List tuition, rent and daily expenses, then compare them with available funding."
+   ]
+  ],
+  "questions": [
+   [
+    "我适合去国外读研吗",
+    "Would studying for a degree abroad suit me?"
+   ],
+   [
+    "申请能过吗",
+    "Will my university application succeed?"
+   ],
+   [
+    "我担心留学费用",
+    "I am worried about tuition and living costs."
+   ]
+  ]
+ },
+ {
+  "id": "topic.study.bazi",
+  "domain": "bazi",
+  "topic": "study",
+  "category": "专题解读",
+  "title": "留学 · 八字",
+  "title_en": "Studying abroad · BaZi",
+  "aliases": [
+   "留学"
+  ],
+  "aliases_en": [
+   "Studying abroad"
+  ],
+  "text": "留学｜先看日主与月令，再查正印、偏印所在位置。印星常用来讨论学习支持，不能当成分数。解读不能预测录取结果，也不能替你决定是否适合留学。需要对照目标项目的实际要求、语言成绩、截止日期和预算。",
+  "text_en": "Studying abroad | Start with the day stem and month, then locate Direct and Indirect Resource. They suggest study support, not grades. A reading cannot predict admission or decide whether studying abroad suits you. Check the actual course requirements, language results, deadlines and budget.",
+  "refs": [
+   "B3",
+   "B4",
+   "B5",
+   "P"
+  ],
+  "reason": [
+   "先看日主与月令，再查正印、偏印所在位置。印星常用来讨论学习支持，不能当成分数。",
+   "Start with the day stem and month, then locate Direct and Indirect Resource. They suggest study support, not grades."
+  ],
+  "limit": [
+   "解读不能预测录取结果，也不能替你决定是否适合留学。",
+   "A reading cannot predict admission or decide whether studying abroad suits you."
+  ],
+  "missing": [
+   "需要对照目标项目的实际要求、语言成绩、截止日期和预算。",
+   "Check the actual course requirements, language results, deadlines and budget."
+  ],
+  "houses": [
+   9,
+   3,
+   2
+  ],
+  "planets": [
+   "Mercury",
+   "Jupiter"
+  ],
+  "gods": [
+   8,
+   9
+  ],
+  "actions": [
+   [
+    "选一门目标课程，看看它能不能教会你最想学的技能。",
+    "Pick one course and compare its syllabus with the skill you most want to learn."
+   ],
+   [
+    "把已经符合的要求和还缺的材料分开，先处理最早截止的一项。",
+    "Separate requirements you meet from missing documents. Start with the earliest deadline."
+   ],
+   [
+    "把学费、房租和日常支出列成一张表，再看还有多少缺口。",
+    "List tuition, rent and daily expenses, then compare them with available funding."
+   ]
+  ],
+  "questions": [
+   [
+    "我适合去国外读研吗",
+    "Would studying for a degree abroad suit me?"
+   ],
+   [
+    "申请能过吗",
+    "Will my university application succeed?"
+   ],
+   [
+    "我担心留学费用",
+    "I am worried about tuition and living costs."
+   ]
+  ]
+ },
+ {
+  "id": "topic.study.tarot",
+  "domain": "tarot",
+  "topic": "study",
+  "category": "专题解读",
+  "title": "留学 · 塔罗",
+  "title_en": "Studying abroad · Tarot",
+  "aliases": [
+   "留学"
+  ],
+  "aliases_en": [
+   "Studying abroad"
+  ],
+  "text": "留学｜按牌位区分学习动力、申请障碍和可以动手准备的材料。解读不能预测录取结果，也不能替你决定是否适合留学。需要对照目标项目的实际要求、语言成绩、截止日期和预算。",
+  "text_en": "Studying abroad | Use the positions to separate motivation, application obstacles and practical preparation. A reading cannot predict admission or decide whether studying abroad suits you. Check the actual course requirements, language results, deadlines and budget.",
+  "refs": [
+   "T",
+   "P"
+  ],
+  "reason": [
+   "按牌位区分学习动力、申请障碍和可以动手准备的材料。",
+   "Use the positions to separate motivation, application obstacles and practical preparation."
+  ],
+  "limit": [
+   "解读不能预测录取结果，也不能替你决定是否适合留学。",
+   "A reading cannot predict admission or decide whether studying abroad suits you."
+  ],
+  "missing": [
+   "需要对照目标项目的实际要求、语言成绩、截止日期和预算。",
+   "Check the actual course requirements, language results, deadlines and budget."
+  ],
+  "houses": [
+   9,
+   3,
+   2
+  ],
+  "planets": [
+   "Mercury",
+   "Jupiter"
+  ],
+  "gods": [
+   8,
+   9
+  ],
+  "actions": [
+   [
+    "选一门目标课程，看看它能不能教会你最想学的技能。",
+    "Pick one course and compare its syllabus with the skill you most want to learn."
+   ],
+   [
+    "把已经符合的要求和还缺的材料分开，先处理最早截止的一项。",
+    "Separate requirements you meet from missing documents. Start with the earliest deadline."
+   ],
+   [
+    "把学费、房租和日常支出列成一张表，再看还有多少缺口。",
+    "List tuition, rent and daily expenses, then compare them with available funding."
+   ]
+  ],
+  "questions": [
+   [
+    "我适合去国外读研吗",
+    "Would studying for a degree abroad suit me?"
+   ],
+   [
+    "申请能过吗",
+    "Will my university application succeed?"
+   ],
+   [
+    "我担心留学费用",
+    "I am worried about tuition and living costs."
+   ]
+  ]
+ },
+ {
+  "id": "guide.study.0",
+  "topic": "study",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "我适合去国外读研吗",
+  "title_en": "Would studying for a degree abroad suit me?",
+  "text": "我适合去国外读研吗｜解读不能预测录取结果，也不能替你决定是否适合留学。选一门目标课程，看看它能不能教会你最想学的技能。",
+  "text_en": "Would studying for a degree abroad suit me? | A reading cannot predict admission or decide whether studying abroad suits you. Pick one course and compare its syllabus with the skill you most want to learn.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "留学"
+  ],
+  "aliases_en": [
+   "Studying abroad"
+  ]
+ },
+ {
+  "id": "guide.study.1",
+  "topic": "study",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "申请能过吗",
+  "title_en": "Will my university application succeed?",
+  "text": "申请能过吗｜解读不能预测录取结果，也不能替你决定是否适合留学。把已经符合的要求和还缺的材料分开，先处理最早截止的一项。",
+  "text_en": "Will my university application succeed? | A reading cannot predict admission or decide whether studying abroad suits you. Separate requirements you meet from missing documents. Start with the earliest deadline.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "留学"
+  ],
+  "aliases_en": [
+   "Studying abroad"
+  ]
+ },
+ {
+  "id": "guide.study.2",
+  "topic": "study",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "我担心留学费用",
+  "title_en": "I am worried about tuition and living costs.",
+  "text": "我担心留学费用｜解读不能预测录取结果，也不能替你决定是否适合留学。把学费、房租和日常支出列成一张表，再看还有多少缺口。",
+  "text_en": "I am worried about tuition and living costs. | A reading cannot predict admission or decide whether studying abroad suits you. List tuition, rent and daily expenses, then compare them with available funding.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "留学"
+  ],
+  "aliases_en": [
+   "Studying abroad"
+  ]
+ },
+ {
+  "id": "topic.move.astro",
+  "domain": "astro",
+  "topic": "move",
+  "category": "专题解读",
+  "title": "移民 · 星盘",
+  "title_en": "Immigration and settling abroad · Astrology",
+  "aliases": [
+   "移民"
+  ],
+  "aliases_en": [
+   "Immigration and settling abroad"
+  ],
+  "text": "移民｜先看代表居住与归属的第四宫，再看远行的第九宫和工作的第十宫。四宫主和九宫主之间的联系用来讨论搬家与长期生活的区别。这份解读无法判断移民、签证或永居申请能否获批。审批以主管机构的决定为准。也要分开考虑工作、住房与身边的支持。",
+  "text_en": "Immigration and settling abroad | Begin with home in house 4, distance in 9 and work in 10. Compare the fourth and ninth rulers to distinguish moving from putting down roots. This reading cannot tell you whether a visa or residence application will be approved. Only the responsible authority decides the application. Consider work, housing and support separately.",
+  "refs": [
+   "A3",
+   "A4",
+   "A6",
+   "A7",
+   "P"
+  ],
+  "reason": [
+   "先看代表居住与归属的第四宫，再看远行的第九宫和工作的第十宫。四宫主和九宫主之间的联系用来讨论搬家与长期生活的区别。",
+   "Begin with home in house 4, distance in 9 and work in 10. Compare the fourth and ninth rulers to distinguish moving from putting down roots."
+  ],
+  "limit": [
+   "这份解读无法判断移民、签证或永居申请能否获批。",
+   "This reading cannot tell you whether a visa or residence application will be approved."
+  ],
+  "missing": [
+   "审批以主管机构的决定为准。也要分开考虑工作、住房与身边的支持。",
+   "Only the responsible authority decides the application. Consider work, housing and support separately."
+  ],
+  "houses": [
+   4,
+   9,
+   10
+  ],
+  "planets": [
+   "Moon",
+   "Jupiter"
+  ],
+  "gods": [
+   0
+  ],
+  "actions": [
+   [
+    "想象搬家半年后的普通一天。工作、通勤和照顾家人，哪一项最难安排？",
+    "Picture an ordinary day six months after moving. Which is hardest to arrange, work, travel or family care?"
+   ],
+   [
+    "把已经收到的官方通知和还在等待的事项分开，别把等待当成拒绝。",
+    "Separate official notices from items still pending. A wait is not evidence of refusal."
+   ],
+   [
+    "先想想生病或临时需要帮忙时，当地有哪些人能联系。",
+    "Consider who you could call locally if you needed help at short notice."
+   ]
+  ],
+  "questions": [
+   [
+    "我适合移民定居吗",
+    "Could I settle overseas long term?"
+   ],
+   [
+    "我的签证能下来吗",
+    "Will my visa be approved?"
+   ],
+   [
+    "搬到国外后能适应吗",
+    "Will I adjust to living abroad?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.move.bazi",
+  "domain": "bazi",
+  "topic": "move",
+  "category": "专题解读",
+  "title": "移民 · 八字",
+  "title_en": "Immigration and settling abroad · BaZi",
+  "aliases": [
+   "移民"
+  ],
+  "aliases_en": [
+   "Immigration and settling abroad"
+  ],
+  "text": "移民｜驿马只提示环境切换的主题。年支与日支分别核对，长期安顿还需要看现实支持。这份解读无法判断移民、签证或永居申请能否获批。审批以主管机构的决定为准。也要分开考虑工作、住房与身边的支持。",
+  "text_en": "Immigration and settling abroad | Check the Traveling Horse separately for the year and day branches. A theme of change cannot tell you whether a new home is sustainable. This reading cannot tell you whether a visa or residence application will be approved. Only the responsible authority decides the application. Consider work, housing and support separately.",
+  "refs": [
+   "B3",
+   "B4",
+   "B5",
+   "P"
+  ],
+  "reason": [
+   "驿马只提示环境切换的主题。年支与日支分别核对，长期安顿还需要看现实支持。",
+   "Check the Traveling Horse separately for the year and day branches. A theme of change cannot tell you whether a new home is sustainable."
+  ],
+  "limit": [
+   "这份解读无法判断移民、签证或永居申请能否获批。",
+   "This reading cannot tell you whether a visa or residence application will be approved."
+  ],
+  "missing": [
+   "审批以主管机构的决定为准。也要分开考虑工作、住房与身边的支持。",
+   "Only the responsible authority decides the application. Consider work, housing and support separately."
+  ],
+  "houses": [
+   4,
+   9,
+   10
+  ],
+  "planets": [
+   "Moon",
+   "Jupiter"
+  ],
+  "gods": [
+   0
+  ],
+  "actions": [
+   [
+    "想象搬家半年后的普通一天。工作、通勤和照顾家人，哪一项最难安排？",
+    "Picture an ordinary day six months after moving. Which is hardest to arrange, work, travel or family care?"
+   ],
+   [
+    "把已经收到的官方通知和还在等待的事项分开，别把等待当成拒绝。",
+    "Separate official notices from items still pending. A wait is not evidence of refusal."
+   ],
+   [
+    "先想想生病或临时需要帮忙时，当地有哪些人能联系。",
+    "Consider who you could call locally if you needed help at short notice."
+   ]
+  ],
+  "questions": [
+   [
+    "我适合移民定居吗",
+    "Could I settle overseas long term?"
+   ],
+   [
+    "我的签证能下来吗",
+    "Will my visa be approved?"
+   ],
+   [
+    "搬到国外后能适应吗",
+    "Will I adjust to living abroad?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.move.tarot",
+  "domain": "tarot",
+  "topic": "move",
+  "category": "专题解读",
+  "title": "移民 · 塔罗",
+  "title_en": "Immigration and settling abroad · Tarot",
+  "aliases": [
+   "移民"
+  ],
+  "aliases_en": [
+   "Immigration and settling abroad"
+  ],
+  "text": "移民｜区分想离开原环境的理由和愿意长期留下的条件。这份解读无法判断移民、签证或永居申请能否获批。审批以主管机构的决定为准。也要分开考虑工作、住房与身边的支持。",
+  "text_en": "Immigration and settling abroad | Separate reasons to leave the current setting from reasons to settle in a new one. This reading cannot tell you whether a visa or residence application will be approved. Only the responsible authority decides the application. Consider work, housing and support separately.",
+  "refs": [
+   "T",
+   "P"
+  ],
+  "reason": [
+   "区分想离开原环境的理由和愿意长期留下的条件。",
+   "Separate reasons to leave the current setting from reasons to settle in a new one."
+  ],
+  "limit": [
+   "这份解读无法判断移民、签证或永居申请能否获批。",
+   "This reading cannot tell you whether a visa or residence application will be approved."
+  ],
+  "missing": [
+   "审批以主管机构的决定为准。也要分开考虑工作、住房与身边的支持。",
+   "Only the responsible authority decides the application. Consider work, housing and support separately."
+  ],
+  "houses": [
+   4,
+   9,
+   10
+  ],
+  "planets": [
+   "Moon",
+   "Jupiter"
+  ],
+  "gods": [
+   0
+  ],
+  "actions": [
+   [
+    "想象搬家半年后的普通一天。工作、通勤和照顾家人，哪一项最难安排？",
+    "Picture an ordinary day six months after moving. Which is hardest to arrange, work, travel or family care?"
+   ],
+   [
+    "把已经收到的官方通知和还在等待的事项分开，别把等待当成拒绝。",
+    "Separate official notices from items still pending. A wait is not evidence of refusal."
+   ],
+   [
+    "先想想生病或临时需要帮忙时，当地有哪些人能联系。",
+    "Consider who you could call locally if you needed help at short notice."
+   ]
+  ],
+  "questions": [
+   [
+    "我适合移民定居吗",
+    "Could I settle overseas long term?"
+   ],
+   [
+    "我的签证能下来吗",
+    "Will my visa be approved?"
+   ],
+   [
+    "搬到国外后能适应吗",
+    "Will I adjust to living abroad?"
+   ]
+  ]
+ },
+ {
+  "id": "guide.move.0",
+  "topic": "move",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "我适合移民定居吗",
+  "title_en": "Could I settle overseas long term?",
+  "text": "我适合移民定居吗｜这份解读无法判断移民、签证或永居申请能否获批。想象搬家半年后的普通一天。工作、通勤和照顾家人，哪一项最难安排？",
+  "text_en": "Could I settle overseas long term? | This reading cannot tell you whether a visa or residence application will be approved. Picture an ordinary day six months after moving. Which is hardest to arrange, work, travel or family care?",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "移民"
+  ],
+  "aliases_en": [
+   "Immigration and settling abroad"
+  ]
+ },
+ {
+  "id": "guide.move.1",
+  "topic": "move",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "我的签证能下来吗",
+  "title_en": "Will my visa be approved?",
+  "text": "我的签证能下来吗｜这份解读无法判断移民、签证或永居申请能否获批。把已经收到的官方通知和还在等待的事项分开，别把等待当成拒绝。",
+  "text_en": "Will my visa be approved? | This reading cannot tell you whether a visa or residence application will be approved. Separate official notices from items still pending. A wait is not evidence of refusal.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "移民"
+  ],
+  "aliases_en": [
+   "Immigration and settling abroad"
+  ]
+ },
+ {
+  "id": "guide.move.2",
+  "topic": "move",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "搬到国外后能适应吗",
+  "title_en": "Will I adjust to living abroad?",
+  "text": "搬到国外后能适应吗｜这份解读无法判断移民、签证或永居申请能否获批。先想想生病或临时需要帮忙时，当地有哪些人能联系。",
+  "text_en": "Will I adjust to living abroad? | This reading cannot tell you whether a visa or residence application will be approved. Consider who you could call locally if you needed help at short notice.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "移民"
+  ],
+  "aliases_en": [
+   "Immigration and settling abroad"
+  ]
+ },
+ {
+  "id": "topic.love.astro",
+  "domain": "astro",
+  "topic": "love",
+  "category": "专题解读",
+  "title": "感情 · 星盘",
+  "title_en": "Relationships · Astrology",
+  "aliases": [
+   "感情"
+  ],
+  "aliases_en": [
+   "Relationships"
+  ],
+  "text": "感情｜第五宫谈心动和约会，第七宫谈双方怎样相处，第三宫看沟通。金星与月亮可用来讨论表达喜欢和获得安全感的差别。这份解读看不出对方的心思，也不能断定你们会不会在一起。是否愿意继续相处，要看双方清楚表达的意愿和实际行动。",
+  "text_en": "Relationships | House 5 concerns attraction, 7 partnership and 3 communication. Venus and the Moon suggest different ways of showing affection and feeling secure. A reading cannot reveal another person's feelings or tell you how the relationship will turn out. Both people’s stated wishes and actions matter.",
+  "refs": [
+   "A3",
+   "A4",
+   "A6",
+   "A7",
+   "P"
+  ],
+  "reason": [
+   "第五宫谈心动和约会，第七宫谈双方怎样相处，第三宫看沟通。金星与月亮可用来讨论表达喜欢和获得安全感的差别。",
+   "House 5 concerns attraction, 7 partnership and 3 communication. Venus and the Moon suggest different ways of showing affection and feeling secure."
+  ],
+  "limit": [
+   "这份解读看不出对方的心思，也不能断定你们会不会在一起。",
+   "A reading cannot reveal another person's feelings or tell you how the relationship will turn out."
+  ],
+  "missing": [
+   "是否愿意继续相处，要看双方清楚表达的意愿和实际行动。",
+   "Both people’s stated wishes and actions matter."
+  ],
+  "houses": [
+   5,
+   7,
+   3
+  ],
+  "planets": [
+   "Venus",
+   "Moon"
+  ],
+  "gods": [
+   1
+  ],
+  "actions": [
+   [
+    "回想一次你主动约对方之后的回应。对方是否愿意一起定下时间？",
+    "Think of the last invitation you made. Did they help set a time?"
+   ],
+   [
+    "先看以前的问题有没有实际改变。如果对方已明确拒绝联系，就尊重这个决定。",
+    "Look for real changes in the issue that led to separation. Respect any request for no contact."
+   ],
+   [
+    "挑一件最近的小事，说说你希望下次怎么做，也听听对方的想法。",
+    "Choose one recent disagreement and ask what each of you would like to do differently."
+   ]
+  ],
+  "questions": [
+   [
+    "对方喜欢我吗",
+    "Do they like me?"
+   ],
+   [
+    "前任会回来吗",
+    "Will my ex come back?"
+   ],
+   [
+    "最近总吵架怎么办",
+    "How do we handle repeated arguments?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.love.bazi",
+  "domain": "bazi",
+  "topic": "love",
+  "category": "专题解读",
+  "title": "感情 · 八字",
+  "title_en": "Relationships · BaZi",
+  "aliases": [
+   "感情"
+  ],
+  "aliases_en": [
+   "Relationships"
+  ],
+  "text": "感情｜从日支讨论亲密互动，桃花只作社交线索。单人的八字没有对方的意愿信息。这份解读看不出对方的心思，也不能断定你们会不会在一起。是否愿意继续相处，要看双方清楚表达的意愿和实际行动。",
+  "text_en": "Relationships | Use the day branch to explore intimacy and Peach Blossom as a social cue. One chart cannot reveal another person's wishes. A reading cannot reveal another person's feelings or tell you how the relationship will turn out. Both people’s stated wishes and actions matter.",
+  "refs": [
+   "B3",
+   "B4",
+   "B5",
+   "P"
+  ],
+  "reason": [
+   "从日支讨论亲密互动，桃花只作社交线索。单人的八字没有对方的意愿信息。",
+   "Use the day branch to explore intimacy and Peach Blossom as a social cue. One chart cannot reveal another person's wishes."
+  ],
+  "limit": [
+   "这份解读看不出对方的心思，也不能断定你们会不会在一起。",
+   "A reading cannot reveal another person's feelings or tell you how the relationship will turn out."
+  ],
+  "missing": [
+   "是否愿意继续相处，要看双方清楚表达的意愿和实际行动。",
+   "Both people’s stated wishes and actions matter."
+  ],
+  "houses": [
+   5,
+   7,
+   3
+  ],
+  "planets": [
+   "Venus",
+   "Moon"
+  ],
+  "gods": [
+   1
+  ],
+  "actions": [
+   [
+    "回想一次你主动约对方之后的回应。对方是否愿意一起定下时间？",
+    "Think of the last invitation you made. Did they help set a time?"
+   ],
+   [
+    "先看以前的问题有没有实际改变。如果对方已明确拒绝联系，就尊重这个决定。",
+    "Look for real changes in the issue that led to separation. Respect any request for no contact."
+   ],
+   [
+    "挑一件最近的小事，说说你希望下次怎么做，也听听对方的想法。",
+    "Choose one recent disagreement and ask what each of you would like to do differently."
+   ]
+  ],
+  "questions": [
+   [
+    "对方喜欢我吗",
+    "Do they like me?"
+   ],
+   [
+    "前任会回来吗",
+    "Will my ex come back?"
+   ],
+   [
+    "最近总吵架怎么办",
+    "How do we handle repeated arguments?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.love.tarot",
+  "domain": "tarot",
+  "topic": "love",
+  "category": "专题解读",
+  "title": "感情 · 塔罗",
+  "title_en": "Relationships · Tarot",
+  "aliases": [
+   "感情"
+  ],
+  "aliases_en": [
+   "Relationships"
+  ],
+  "text": "感情｜区分自己的感受、已经发生的互动和对对方的猜测。逆位也不是拒绝的证据。这份解读看不出对方的心思，也不能断定你们会不会在一起。是否愿意继续相处，要看双方清楚表达的意愿和实际行动。",
+  "text_en": "Relationships | Separate feelings from observed interactions and guesses. A reversal does not establish rejection. A reading cannot reveal another person's feelings or tell you how the relationship will turn out. Both people’s stated wishes and actions matter.",
+  "refs": [
+   "T",
+   "P"
+  ],
+  "reason": [
+   "区分自己的感受、已经发生的互动和对对方的猜测。逆位也不是拒绝的证据。",
+   "Separate feelings from observed interactions and guesses. A reversal does not establish rejection."
+  ],
+  "limit": [
+   "这份解读看不出对方的心思，也不能断定你们会不会在一起。",
+   "A reading cannot reveal another person's feelings or tell you how the relationship will turn out."
+  ],
+  "missing": [
+   "是否愿意继续相处，要看双方清楚表达的意愿和实际行动。",
+   "Both people’s stated wishes and actions matter."
+  ],
+  "houses": [
+   5,
+   7,
+   3
+  ],
+  "planets": [
+   "Venus",
+   "Moon"
+  ],
+  "gods": [
+   1
+  ],
+  "actions": [
+   [
+    "回想一次你主动约对方之后的回应。对方是否愿意一起定下时间？",
+    "Think of the last invitation you made. Did they help set a time?"
+   ],
+   [
+    "先看以前的问题有没有实际改变。如果对方已明确拒绝联系，就尊重这个决定。",
+    "Look for real changes in the issue that led to separation. Respect any request for no contact."
+   ],
+   [
+    "挑一件最近的小事，说说你希望下次怎么做，也听听对方的想法。",
+    "Choose one recent disagreement and ask what each of you would like to do differently."
+   ]
+  ],
+  "questions": [
+   [
+    "对方喜欢我吗",
+    "Do they like me?"
+   ],
+   [
+    "前任会回来吗",
+    "Will my ex come back?"
+   ],
+   [
+    "最近总吵架怎么办",
+    "How do we handle repeated arguments?"
+   ]
+  ]
+ },
+ {
+  "id": "guide.love.0",
+  "topic": "love",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "对方喜欢我吗",
+  "title_en": "Do they like me?",
+  "text": "对方喜欢我吗｜这份解读看不出对方的心思，也不能断定你们会不会在一起。回想一次你主动约对方之后的回应。对方是否愿意一起定下时间？",
+  "text_en": "Do they like me? | A reading cannot reveal another person's feelings or tell you how the relationship will turn out. Think of the last invitation you made. Did they help set a time?",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "感情"
+  ],
+  "aliases_en": [
+   "Relationships"
+  ]
+ },
+ {
+  "id": "guide.love.1",
+  "topic": "love",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "前任会回来吗",
+  "title_en": "Will my ex come back?",
+  "text": "前任会回来吗｜这份解读看不出对方的心思，也不能断定你们会不会在一起。先看以前的问题有没有实际改变。如果对方已明确拒绝联系，就尊重这个决定。",
+  "text_en": "Will my ex come back? | A reading cannot reveal another person's feelings or tell you how the relationship will turn out. Look for real changes in the issue that led to separation. Respect any request for no contact.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "感情"
+  ],
+  "aliases_en": [
+   "Relationships"
+  ]
+ },
+ {
+  "id": "guide.love.2",
+  "topic": "love",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "最近总吵架怎么办",
+  "title_en": "How do we handle repeated arguments?",
+  "text": "最近总吵架怎么办｜这份解读看不出对方的心思，也不能断定你们会不会在一起。挑一件最近的小事，说说你希望下次怎么做，也听听对方的想法。",
+  "text_en": "How do we handle repeated arguments? | A reading cannot reveal another person's feelings or tell you how the relationship will turn out. Choose one recent disagreement and ask what each of you would like to do differently.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "感情"
+  ],
+  "aliases_en": [
+   "Relationships"
+  ]
+ },
+ {
+  "id": "topic.marriage.astro",
+  "domain": "astro",
+  "topic": "marriage",
+  "category": "专题解读",
+  "title": "婚姻 · 星盘",
+  "title_en": "Marriage · Astrology",
+  "aliases": [
+   "婚姻"
+  ],
+  "aliases_en": [
+   "Marriage"
+  ],
+  "text": "婚姻｜第七宫看长期约定，第四宫看共同生活，第八宫看共享资源。金星和土星用来讨论亲密需要与长期责任。不能据此判断你会不会结婚、哪天结婚或是否会离婚。双方意愿、计划和现实条件比单个符号更重要。没有另一人的信息时只讨论你自己的问题。",
+  "text_en": "Marriage | House 7 addresses commitment, 4 home and 8 shared resources. Venus and Saturn frame affection and long-term obligations. This cannot establish a wedding date or predict marriage or divorce. Consider mutual consent, plans and circumstances. A single person's reading covers only their perspective.",
+  "refs": [
+   "A3",
+   "A4",
+   "A6",
+   "A7",
+   "P"
+  ],
+  "reason": [
+   "第七宫看长期约定，第四宫看共同生活，第八宫看共享资源。金星和土星用来讨论亲密需要与长期责任。",
+   "House 7 addresses commitment, 4 home and 8 shared resources. Venus and Saturn frame affection and long-term obligations."
+  ],
+  "limit": [
+   "不能据此判断你会不会结婚、哪天结婚或是否会离婚。",
+   "This cannot establish a wedding date or predict marriage or divorce."
+  ],
+  "missing": [
+   "双方意愿、计划和现实条件比单个符号更重要。没有另一人的信息时只讨论你自己的问题。",
+   "Consider mutual consent, plans and circumstances. A single person's reading covers only their perspective."
+  ],
+  "houses": [
+   7,
+   4,
+   8
+  ],
+  "planets": [
+   "Venus",
+   "Saturn"
+  ],
+  "gods": [
+   7,
+   6,
+   5,
+   4
+  ],
+  "actions": [
+   [
+    "如果双方都愿意，可以先聊聊各自希望的时间和要准备的事情。",
+    "If you both want to marry, compare your preferred timelines and what needs to be ready."
+   ],
+   [
+    "试着分别写下婚后住哪里、钱怎么安排、家务怎么分，再看看还有哪些分歧。",
+    "Compare your expectations about housing, money and household chores before deciding."
+   ],
+   [
+    "先分清哪些分歧可以商量，哪些是必须尊重的个人边界。",
+    "Separate negotiable differences from boundaries that need to be respected."
+   ]
+  ],
+  "questions": [
+   [
+    "我哪年能结婚",
+    "What year will I marry?"
+   ],
+   [
+    "我们适合结婚吗",
+    "Are we ready for marriage?"
+   ],
+   [
+    "婚姻会破裂吗",
+    "Is my marriage going to end?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.marriage.bazi",
+  "domain": "bazi",
+  "topic": "marriage",
+  "category": "专题解读",
+  "title": "婚姻 · 八字",
+  "title_en": "Marriage · BaZi",
+  "aliases": [
+   "婚姻"
+  ],
+  "aliases_en": [
+   "Marriage"
+  ],
+  "text": "婚姻｜先取日支作为关系宫。涉及合婚要分别排两张盘，不能只凭生肖或某一颗十神推断婚姻结局。不能据此判断你会不会结婚、哪天结婚或是否会离婚。双方意愿、计划和现实条件比单个符号更重要。没有另一人的信息时只讨论你自己的问题。",
+  "text_en": "Marriage | Start with the day branch. A comparison requires two separate charts. A zodiac animal or a single Ten God cannot decide the outcome. This cannot establish a wedding date or predict marriage or divorce. Consider mutual consent, plans and circumstances. A single person's reading covers only their perspective.",
+  "refs": [
+   "B3",
+   "B4",
+   "B5",
+   "P"
+  ],
+  "reason": [
+   "先取日支作为关系宫。涉及合婚要分别排两张盘，不能只凭生肖或某一颗十神推断婚姻结局。",
+   "Start with the day branch. A comparison requires two separate charts. A zodiac animal or a single Ten God cannot decide the outcome."
+  ],
+  "limit": [
+   "不能据此判断你会不会结婚、哪天结婚或是否会离婚。",
+   "This cannot establish a wedding date or predict marriage or divorce."
+  ],
+  "missing": [
+   "双方意愿、计划和现实条件比单个符号更重要。没有另一人的信息时只讨论你自己的问题。",
+   "Consider mutual consent, plans and circumstances. A single person's reading covers only their perspective."
+  ],
+  "houses": [
+   7,
+   4,
+   8
+  ],
+  "planets": [
+   "Venus",
+   "Saturn"
+  ],
+  "gods": [
+   7,
+   6,
+   5,
+   4
+  ],
+  "actions": [
+   [
+    "如果双方都愿意，可以先聊聊各自希望的时间和要准备的事情。",
+    "If you both want to marry, compare your preferred timelines and what needs to be ready."
+   ],
+   [
+    "试着分别写下婚后住哪里、钱怎么安排、家务怎么分，再看看还有哪些分歧。",
+    "Compare your expectations about housing, money and household chores before deciding."
+   ],
+   [
+    "先分清哪些分歧可以商量，哪些是必须尊重的个人边界。",
+    "Separate negotiable differences from boundaries that need to be respected."
+   ]
+  ],
+  "questions": [
+   [
+    "我哪年能结婚",
+    "What year will I marry?"
+   ],
+   [
+    "我们适合结婚吗",
+    "Are we ready for marriage?"
+   ],
+   [
+    "婚姻会破裂吗",
+    "Is my marriage going to end?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.marriage.tarot",
+  "domain": "tarot",
+  "topic": "marriage",
+  "category": "专题解读",
+  "title": "婚姻 · 塔罗",
+  "title_en": "Marriage · Tarot",
+  "aliases": [
+   "婚姻"
+  ],
+  "aliases_en": [
+   "Marriage"
+  ],
+  "text": "婚姻｜从牌位提取双方已谈过的承诺、共同生活安排和仍未解决的分歧。不能据此判断你会不会结婚、哪天结婚或是否会离婚。双方意愿、计划和现实条件比单个符号更重要。没有另一人的信息时只讨论你自己的问题。",
+  "text_en": "Marriage | Use the spread to explore commitments already discussed, shared routines and open disagreements. This cannot establish a wedding date or predict marriage or divorce. Consider mutual consent, plans and circumstances. A single person's reading covers only their perspective.",
+  "refs": [
+   "T",
+   "P"
+  ],
+  "reason": [
+   "从牌位提取双方已谈过的承诺、共同生活安排和仍未解决的分歧。",
+   "Use the spread to explore commitments already discussed, shared routines and open disagreements."
+  ],
+  "limit": [
+   "不能据此判断你会不会结婚、哪天结婚或是否会离婚。",
+   "This cannot establish a wedding date or predict marriage or divorce."
+  ],
+  "missing": [
+   "双方意愿、计划和现实条件比单个符号更重要。没有另一人的信息时只讨论你自己的问题。",
+   "Consider mutual consent, plans and circumstances. A single person's reading covers only their perspective."
+  ],
+  "houses": [
+   7,
+   4,
+   8
+  ],
+  "planets": [
+   "Venus",
+   "Saturn"
+  ],
+  "gods": [
+   7,
+   6,
+   5,
+   4
+  ],
+  "actions": [
+   [
+    "如果双方都愿意，可以先聊聊各自希望的时间和要准备的事情。",
+    "If you both want to marry, compare your preferred timelines and what needs to be ready."
+   ],
+   [
+    "试着分别写下婚后住哪里、钱怎么安排、家务怎么分，再看看还有哪些分歧。",
+    "Compare your expectations about housing, money and household chores before deciding."
+   ],
+   [
+    "先分清哪些分歧可以商量，哪些是必须尊重的个人边界。",
+    "Separate negotiable differences from boundaries that need to be respected."
+   ]
+  ],
+  "questions": [
+   [
+    "我哪年能结婚",
+    "What year will I marry?"
+   ],
+   [
+    "我们适合结婚吗",
+    "Are we ready for marriage?"
+   ],
+   [
+    "婚姻会破裂吗",
+    "Is my marriage going to end?"
+   ]
+  ]
+ },
+ {
+  "id": "guide.marriage.0",
+  "topic": "marriage",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "我哪年能结婚",
+  "title_en": "What year will I marry?",
+  "text": "我哪年能结婚｜不能据此判断你会不会结婚、哪天结婚或是否会离婚。如果双方都愿意，可以先聊聊各自希望的时间和要准备的事情。",
+  "text_en": "What year will I marry? | This cannot establish a wedding date or predict marriage or divorce. If you both want to marry, compare your preferred timelines and what needs to be ready.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "婚姻"
+  ],
+  "aliases_en": [
+   "Marriage"
+  ]
+ },
+ {
+  "id": "guide.marriage.1",
+  "topic": "marriage",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "我们适合结婚吗",
+  "title_en": "Are we ready for marriage?",
+  "text": "我们适合结婚吗｜不能据此判断你会不会结婚、哪天结婚或是否会离婚。试着分别写下婚后住哪里、钱怎么安排、家务怎么分，再看看还有哪些分歧。",
+  "text_en": "Are we ready for marriage? | This cannot establish a wedding date or predict marriage or divorce. Compare your expectations about housing, money and household chores before deciding.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "婚姻"
+  ],
+  "aliases_en": [
+   "Marriage"
+  ]
+ },
+ {
+  "id": "guide.marriage.2",
+  "topic": "marriage",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "婚姻会破裂吗",
+  "title_en": "Is my marriage going to end?",
+  "text": "婚姻会破裂吗｜不能据此判断你会不会结婚、哪天结婚或是否会离婚。先分清哪些分歧可以商量，哪些是必须尊重的个人边界。",
+  "text_en": "Is my marriage going to end? | This cannot establish a wedding date or predict marriage or divorce. Separate negotiable differences from boundaries that need to be respected.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "婚姻"
+  ],
+  "aliases_en": [
+   "Marriage"
+  ]
+ },
+ {
+  "id": "topic.career.astro",
+  "domain": "astro",
+  "topic": "career",
+  "category": "专题解读",
+  "title": "事业 · 星盘",
+  "title_en": "Career · Astrology",
+  "aliases": [
+   "事业"
+  ],
+  "aliases_en": [
+   "Career"
+  ],
+  "text": "事业｜第十宫看职业方向，第六宫看日常工作，第二宫看回报。对照太阳和土星，区分想承担的角色和目前的负担。这份解读不能确定你会升职、拿到工作或应该辞职。需要核实岗位要求、实际评价、工时和备选方案。",
+  "text_en": "Career | House 10 concerns career direction, 6 daily tasks and 2 compensation. Compare the Sun and Saturn for desired roles versus current responsibilities. This reading cannot predict a job offer or promotion or decide whether you should resign. Check actual requirements, feedback, hours and alternatives.",
+  "refs": [
+   "A3",
+   "A4",
+   "A6",
+   "A7",
+   "P"
+  ],
+  "reason": [
+   "第十宫看职业方向，第六宫看日常工作，第二宫看回报。对照太阳和土星，区分想承担的角色和目前的负担。",
+   "House 10 concerns career direction, 6 daily tasks and 2 compensation. Compare the Sun and Saturn for desired roles versus current responsibilities."
+  ],
+  "limit": [
+   "这份解读不能确定你会升职、拿到工作或应该辞职。",
+   "This reading cannot predict a job offer or promotion or decide whether you should resign."
+  ],
+  "missing": [
+   "需要核实岗位要求、实际评价、工时和备选方案。",
+   "Check actual requirements, feedback, hours and alternatives."
+  ],
+  "houses": [
+   10,
+   6,
+   2
+  ],
+  "planets": [
+   "Saturn",
+   "Sun"
+  ],
+  "gods": [
+   6,
+   7,
+   2,
+   3
+  ],
+  "actions": [
+   [
+    "可以问主管，下一职级最看重哪项成果、什么时候评估。",
+    "Ask which achievement matters most for the next role and when it will be reviewed."
+   ],
+   [
+    "先分清你不满意的是岗位本身、工作量，还是合作方式。",
+    "Separate dissatisfaction with the role from workload or team dynamics."
+   ],
+   [
+    "从职位要求里挑一项，用真实经历讲清你怎么解决过类似问题。",
+    "Choose one job requirement and prepare a concrete example of handling a similar task."
+   ]
+  ],
+  "questions": [
+   [
+    "我能升职吗",
+    "Am I getting promoted?"
+   ],
+   [
+    "该不该换工作",
+    "Should I change jobs?"
+   ],
+   [
+    "面试能通过吗",
+    "Will I pass my interview?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.career.bazi",
+  "domain": "bazi",
+  "topic": "career",
+  "category": "专题解读",
+  "title": "事业 · 八字",
+  "title_en": "Career · BaZi",
+  "aliases": [
+   "事业"
+  ],
+  "aliases_en": [
+   "Career"
+  ],
+  "text": "事业｜检查官杀与食伤，分别讨论职责压力和技能输出。是否升职取决于实际岗位和考核。这份解读不能确定你会升职、拿到工作或应该辞职。需要核实岗位要求、实际评价、工时和备选方案。",
+  "text_en": "Career | Look for Officer or Killings to discuss duties, and Output to discuss skills. Promotion depends on a real role and review. This reading cannot predict a job offer or promotion or decide whether you should resign. Check actual requirements, feedback, hours and alternatives.",
+  "refs": [
+   "B3",
+   "B4",
+   "B5",
+   "P"
+  ],
+  "reason": [
+   "检查官杀与食伤，分别讨论职责压力和技能输出。是否升职取决于实际岗位和考核。",
+   "Look for Officer or Killings to discuss duties, and Output to discuss skills. Promotion depends on a real role and review."
+  ],
+  "limit": [
+   "这份解读不能确定你会升职、拿到工作或应该辞职。",
+   "This reading cannot predict a job offer or promotion or decide whether you should resign."
+  ],
+  "missing": [
+   "需要核实岗位要求、实际评价、工时和备选方案。",
+   "Check actual requirements, feedback, hours and alternatives."
+  ],
+  "houses": [
+   10,
+   6,
+   2
+  ],
+  "planets": [
+   "Saturn",
+   "Sun"
+  ],
+  "gods": [
+   6,
+   7,
+   2,
+   3
+  ],
+  "actions": [
+   [
+    "可以问主管，下一职级最看重哪项成果、什么时候评估。",
+    "Ask which achievement matters most for the next role and when it will be reviewed."
+   ],
+   [
+    "先分清你不满意的是岗位本身、工作量，还是合作方式。",
+    "Separate dissatisfaction with the role from workload or team dynamics."
+   ],
+   [
+    "从职位要求里挑一项，用真实经历讲清你怎么解决过类似问题。",
+    "Choose one job requirement and prepare a concrete example of handling a similar task."
+   ]
+  ],
+  "questions": [
+   [
+    "我能升职吗",
+    "Am I getting promoted?"
+   ],
+   [
+    "该不该换工作",
+    "Should I change jobs?"
+   ],
+   [
+    "面试能通过吗",
+    "Will I pass my interview?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.career.tarot",
+  "domain": "tarot",
+  "topic": "career",
+  "category": "专题解读",
+  "title": "事业 · 塔罗",
+  "title_en": "Career · Tarot",
+  "aliases": [
+   "事业"
+  ],
+  "aliases_en": [
+   "Career"
+  ],
+  "text": "事业｜把现状、阻力与建议转成可以验证的岗位问题，不替用户做离职决定。这份解读不能确定你会升职、拿到工作或应该辞职。需要核实岗位要求、实际评价、工时和备选方案。",
+  "text_en": "Career | Turn the situation, obstacle and advice into practical questions about the role. Do not decide whether someone should resign. This reading cannot predict a job offer or promotion or decide whether you should resign. Check actual requirements, feedback, hours and alternatives.",
+  "refs": [
+   "T",
+   "P"
+  ],
+  "reason": [
+   "把现状、阻力与建议转成可以验证的岗位问题，不替用户做离职决定。",
+   "Turn the situation, obstacle and advice into practical questions about the role. Do not decide whether someone should resign."
+  ],
+  "limit": [
+   "这份解读不能确定你会升职、拿到工作或应该辞职。",
+   "This reading cannot predict a job offer or promotion or decide whether you should resign."
+  ],
+  "missing": [
+   "需要核实岗位要求、实际评价、工时和备选方案。",
+   "Check actual requirements, feedback, hours and alternatives."
+  ],
+  "houses": [
+   10,
+   6,
+   2
+  ],
+  "planets": [
+   "Saturn",
+   "Sun"
+  ],
+  "gods": [
+   6,
+   7,
+   2,
+   3
+  ],
+  "actions": [
+   [
+    "可以问主管，下一职级最看重哪项成果、什么时候评估。",
+    "Ask which achievement matters most for the next role and when it will be reviewed."
+   ],
+   [
+    "先分清你不满意的是岗位本身、工作量，还是合作方式。",
+    "Separate dissatisfaction with the role from workload or team dynamics."
+   ],
+   [
+    "从职位要求里挑一项，用真实经历讲清你怎么解决过类似问题。",
+    "Choose one job requirement and prepare a concrete example of handling a similar task."
+   ]
+  ],
+  "questions": [
+   [
+    "我能升职吗",
+    "Am I getting promoted?"
+   ],
+   [
+    "该不该换工作",
+    "Should I change jobs?"
+   ],
+   [
+    "面试能通过吗",
+    "Will I pass my interview?"
+   ]
+  ]
+ },
+ {
+  "id": "guide.career.0",
+  "topic": "career",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "我能升职吗",
+  "title_en": "Am I getting promoted?",
+  "text": "我能升职吗｜这份解读不能确定你会升职、拿到工作或应该辞职。可以问主管，下一职级最看重哪项成果、什么时候评估。",
+  "text_en": "Am I getting promoted? | This reading cannot predict a job offer or promotion or decide whether you should resign. Ask which achievement matters most for the next role and when it will be reviewed.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "事业"
+  ],
+  "aliases_en": [
+   "Career"
+  ]
+ },
+ {
+  "id": "guide.career.1",
+  "topic": "career",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "该不该换工作",
+  "title_en": "Should I change jobs?",
+  "text": "该不该换工作｜这份解读不能确定你会升职、拿到工作或应该辞职。先分清你不满意的是岗位本身、工作量，还是合作方式。",
+  "text_en": "Should I change jobs? | This reading cannot predict a job offer or promotion or decide whether you should resign. Separate dissatisfaction with the role from workload or team dynamics.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "事业"
+  ],
+  "aliases_en": [
+   "Career"
+  ]
+ },
+ {
+  "id": "guide.career.2",
+  "topic": "career",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "面试能通过吗",
+  "title_en": "Will I pass my interview?",
+  "text": "面试能通过吗｜这份解读不能确定你会升职、拿到工作或应该辞职。从职位要求里挑一项，用真实经历讲清你怎么解决过类似问题。",
+  "text_en": "Will I pass my interview? | This reading cannot predict a job offer or promotion or decide whether you should resign. Choose one job requirement and prepare a concrete example of handling a similar task.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "事业"
+  ],
+  "aliases_en": [
+   "Career"
+  ]
+ },
+ {
+  "id": "topic.money.astro",
+  "domain": "astro",
+  "topic": "money",
+  "category": "专题解读",
+  "title": "财运 · 星盘",
+  "title_en": "Money · Astrology",
+  "aliases": [
+   "财运"
+  ],
+  "aliases_en": [
+   "Money"
+  ],
+  "text": "财运｜第二宫看个人资源，第八宫看共同开销和责任，第十宫看职业收入的背景。金星和木星只提示偏好与扩张主题。不能靠这份解读预测收益、中奖或保证发财。要看真实的收支和约定，不能据此决定买卖、借贷或投入金额。",
+  "text_en": "Money | House 2 covers personal resources, 8 shared costs and 10 work context. Venus and Jupiter offer themes of value and expansion. This reading cannot predict returns, lottery results or future wealth. Use real income, expenses and agreements. Do not base trades or borrowing on this reading.",
+  "refs": [
+   "A3",
+   "A4",
+   "A6",
+   "A7",
+   "P"
+  ],
+  "reason": [
+   "第二宫看个人资源，第八宫看共同开销和责任，第十宫看职业收入的背景。金星和木星只提示偏好与扩张主题。",
+   "House 2 covers personal resources, 8 shared costs and 10 work context. Venus and Jupiter offer themes of value and expansion."
+  ],
+  "limit": [
+   "不能靠这份解读预测收益、中奖或保证发财。",
+   "This reading cannot predict returns, lottery results or future wealth."
+  ],
+  "missing": [
+   "要看真实的收支和约定，不能据此决定买卖、借贷或投入金额。",
+   "Use real income, expenses and agreements. Do not base trades or borrowing on this reading."
+  ],
+  "houses": [
+   2,
+   8,
+   10
+  ],
+  "planets": [
+   "Venus",
+   "Jupiter"
+  ],
+  "gods": [
+   4,
+   5
+  ],
+  "actions": [
+   [
+    "拿上个月的收入和固定开销对照一下，看看真正能留下多少。",
+    "Compare last month’s income and recurring expenses to see what remained."
+   ],
+   [
+    "把预期收益和已经到账的钱分开记录，不把运气当成回报保证。",
+    "Separate hoped-for gains from money actually received. Luck is no guarantee of returns."
+   ],
+   [
+    "找一笔双方都记得的共同支出，先确认各自理解的分摊方式。",
+    "Pick one shared expense you both remember and compare how each of you expected to split it."
+   ]
+  ],
+  "questions": [
+   [
+    "我最近财运好吗",
+    "How is my money luck?"
+   ],
+   [
+    "偏财能看出该买什么吗",
+    "Can this tell me what to invest in?"
+   ],
+   [
+    "共同支出总是说不清",
+    "How do we handle shared expenses?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.money.bazi",
+  "domain": "bazi",
+  "topic": "money",
+  "category": "专题解读",
+  "title": "财运 · 八字",
+  "title_en": "Money · BaZi",
+  "aliases": [
+   "财运"
+  ],
+  "aliases_en": [
+   "Money"
+  ],
+  "text": "财运｜按日主查正财、偏财的明干和藏干。财星是关系名称，数量不能换算成收入。不能靠这份解读预测收益、中奖或保证发财。要看真实的收支和约定，不能据此决定买卖、借贷或投入金额。",
+  "text_en": "Money | Check visible and hidden Direct and Indirect Wealth relative to the day stem. Their count cannot be converted into income. This reading cannot predict returns, lottery results or future wealth. Use real income, expenses and agreements. Do not base trades or borrowing on this reading.",
+  "refs": [
+   "B3",
+   "B4",
+   "B5",
+   "P"
+  ],
+  "reason": [
+   "按日主查正财、偏财的明干和藏干。财星是关系名称，数量不能换算成收入。",
+   "Check visible and hidden Direct and Indirect Wealth relative to the day stem. Their count cannot be converted into income."
+  ],
+  "limit": [
+   "不能靠这份解读预测收益、中奖或保证发财。",
+   "This reading cannot predict returns, lottery results or future wealth."
+  ],
+  "missing": [
+   "要看真实的收支和约定，不能据此决定买卖、借贷或投入金额。",
+   "Use real income, expenses and agreements. Do not base trades or borrowing on this reading."
+  ],
+  "houses": [
+   2,
+   8,
+   10
+  ],
+  "planets": [
+   "Venus",
+   "Jupiter"
+  ],
+  "gods": [
+   4,
+   5
+  ],
+  "actions": [
+   [
+    "拿上个月的收入和固定开销对照一下，看看真正能留下多少。",
+    "Compare last month’s income and recurring expenses to see what remained."
+   ],
+   [
+    "把预期收益和已经到账的钱分开记录，不把运气当成回报保证。",
+    "Separate hoped-for gains from money actually received. Luck is no guarantee of returns."
+   ],
+   [
+    "找一笔双方都记得的共同支出，先确认各自理解的分摊方式。",
+    "Pick one shared expense you both remember and compare how each of you expected to split it."
+   ]
+  ],
+  "questions": [
+   [
+    "我最近财运好吗",
+    "How is my money luck?"
+   ],
+   [
+    "偏财能看出该买什么吗",
+    "Can this tell me what to invest in?"
+   ],
+   [
+    "共同支出总是说不清",
+    "How do we handle shared expenses?"
+   ]
+  ]
+ },
+ {
+  "id": "topic.money.tarot",
+  "domain": "tarot",
+  "topic": "money",
+  "category": "专题解读",
+  "title": "财运 · 塔罗",
+  "title_en": "Money · Tarot",
+  "aliases": [
+   "财运"
+  ],
+  "aliases_en": [
+   "Money"
+  ],
+  "text": "财运｜关注花钱动机、被忽略的成本与可核对的记录。牌面不能给出买卖信号。不能靠这份解读预测收益、中奖或保证发财。要看真实的收支和约定，不能据此决定买卖、借贷或投入金额。",
+  "text_en": "Money | Use the spread to discuss spending triggers and overlooked costs. Cards do not provide trading signals. This reading cannot predict returns, lottery results or future wealth. Use real income, expenses and agreements. Do not base trades or borrowing on this reading.",
+  "refs": [
+   "T",
+   "P"
+  ],
+  "reason": [
+   "关注花钱动机、被忽略的成本与可核对的记录。牌面不能给出买卖信号。",
+   "Use the spread to discuss spending triggers and overlooked costs. Cards do not provide trading signals."
+  ],
+  "limit": [
+   "不能靠这份解读预测收益、中奖或保证发财。",
+   "This reading cannot predict returns, lottery results or future wealth."
+  ],
+  "missing": [
+   "要看真实的收支和约定，不能据此决定买卖、借贷或投入金额。",
+   "Use real income, expenses and agreements. Do not base trades or borrowing on this reading."
+  ],
+  "houses": [
+   2,
+   8,
+   10
+  ],
+  "planets": [
+   "Venus",
+   "Jupiter"
+  ],
+  "gods": [
+   4,
+   5
+  ],
+  "actions": [
+   [
+    "拿上个月的收入和固定开销对照一下，看看真正能留下多少。",
+    "Compare last month’s income and recurring expenses to see what remained."
+   ],
+   [
+    "把预期收益和已经到账的钱分开记录，不把运气当成回报保证。",
+    "Separate hoped-for gains from money actually received. Luck is no guarantee of returns."
+   ],
+   [
+    "找一笔双方都记得的共同支出，先确认各自理解的分摊方式。",
+    "Pick one shared expense you both remember and compare how each of you expected to split it."
+   ]
+  ],
+  "questions": [
+   [
+    "我最近财运好吗",
+    "How is my money luck?"
+   ],
+   [
+    "偏财能看出该买什么吗",
+    "Can this tell me what to invest in?"
+   ],
+   [
+    "共同支出总是说不清",
+    "How do we handle shared expenses?"
+   ]
+  ]
+ },
+ {
+  "id": "guide.money.0",
+  "topic": "money",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "我最近财运好吗",
+  "title_en": "How is my money luck?",
+  "text": "我最近财运好吗｜不能靠这份解读预测收益、中奖或保证发财。拿上个月的收入和固定开销对照一下，看看真正能留下多少。",
+  "text_en": "How is my money luck? | This reading cannot predict returns, lottery results or future wealth. Compare last month’s income and recurring expenses to see what remained.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "财运"
+  ],
+  "aliases_en": [
+   "Money"
+  ]
+ },
+ {
+  "id": "guide.money.1",
+  "topic": "money",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "偏财能看出该买什么吗",
+  "title_en": "Can this tell me what to invest in?",
+  "text": "偏财能看出该买什么吗｜不能靠这份解读预测收益、中奖或保证发财。把预期收益和已经到账的钱分开记录，不把运气当成回报保证。",
+  "text_en": "Can this tell me what to invest in? | This reading cannot predict returns, lottery results or future wealth. Separate hoped-for gains from money actually received. Luck is no guarantee of returns.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "财运"
+  ],
+  "aliases_en": [
+   "Money"
+  ]
+ },
+ {
+  "id": "guide.money.2",
+  "topic": "money",
+  "domain": "dialogue",
+  "category": "专题追问",
+  "title": "共同支出总是说不清",
+  "title_en": "How do we handle shared expenses?",
+  "text": "共同支出总是说不清｜不能靠这份解读预测收益、中奖或保证发财。找一笔双方都记得的共同支出，先确认各自理解的分摊方式。",
+  "text_en": "How do we handle shared expenses? | This reading cannot predict returns, lottery results or future wealth. Pick one shared expense you both remember and compare how each of you expected to split it.",
+  "refs": [
+   "P"
+  ],
+  "aliases": [
+   "财运"
+  ],
+  "aliases_en": [
+   "Money"
+  ]
+ },
+ {
+  "id": "topic.academics.astro",
+  "domain": "astro",
+  "topic": "academics",
+  "category": "专题解读",
+  "title": "学业 · 星盘",
+  "title_en": "Academics · Astrology",
+  "aliases": [
+   "学业"
+  ],
+  "aliases_en": [
+   "Academics"
+  ],
+  "text": "学业｜第三宫可用来聊平时怎么学，第九宫看进修方向，第六宫看安排。第三宫主落十一宫时，可以比较自学和同伴讨论的效果。不能凭这些线索断定分数、录取或学习能力。先确认目标、剩余时间和最近一次作业的反馈。",
+  "text_en": "Academics | House 3 frames everyday learning, 9 further study and 6 routines. If the third ruler falls in 11, compare studying alone with discussing work with peers. These symbols cannot establish grades, admission or ability. Check the goal, time available and feedback on the last assignment.",
+  "reason": [
+   "第三宫可用来聊平时怎么学，第九宫看进修方向，第六宫看安排。第三宫主落十一宫时，可以比较自学和同伴讨论的效果。",
+   "House 3 frames everyday learning, 9 further study and 6 routines. If the third ruler falls in 11, compare studying alone with discussing work with peers."
+  ],
+  "limit": [
+   "不能凭这些线索断定分数、录取或学习能力。",
+   "These symbols cannot establish grades, admission or ability."
+  ],
+  "missing": [
+   "先确认目标、剩余时间和最近一次作业的反馈。",
+   "Check the goal, time available and feedback on the last assignment."
+  ],
+  "houses": [
+   3,
+   9,
+   6
+  ],
+  "planets": [
+   "Mercury",
+   "Jupiter"
+  ],
+  "gods": [
+   8,
+   9,
+   2,
+   3
+  ],
+  "actions": [
+   [
+    "合上笔记，试着把今天学的一点讲给同学听。卡住的那一步就是下次复习的起点。",
+    "Close your notes and explain one idea to a classmate. Start your next review where the explanation broke down."
+   ],
+   [
+    "从最近一次练习中挑三道错题，分清没读懂题、忘了步骤和来不及做，先练最常出错的那一类。",
+    "Take three recent mistakes. Separate misreading, missing a step and running out of time. Practise the most frequent issue first."
+   ],
+   [
+    "找两个专业各一份入门作业，分别试做半小时，记下遇到困难后还想继续的是哪一份。",
+    "Try an introductory assignment from each major for half an hour. Which one still holds your interest when you get stuck?"
+   ]
+  ],
+  "questions": [
+   [
+    "我的学习方法哪里可以改一改？",
+    "How can I improve the way I study?"
+   ],
+   [
+    "考试快到了，复习怎么安排？",
+    "How should I prepare for my exam?"
+   ],
+   [
+    "我该怎么选专业？",
+    "How do I choose a major?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "topic.academics.bazi",
+  "domain": "bazi",
+  "topic": "academics",
+  "category": "专题解读",
+  "title": "学业 · 八字",
+  "title_en": "Academics · BaZi",
+  "aliases": [
+   "学业"
+  ],
+  "aliases_en": [
+   "Academics"
+  ],
+  "text": "学业｜可以借印星讨论资料和指导，借食伤讨论把知识讲出来的过程。看懂例题和独立解题是两件事。不能凭这些线索断定分数、录取或学习能力。先确认目标、剩余时间和最近一次作业的反馈。",
+  "text_en": "Academics | Resource can prompt questions about guidance and materials. Output invites a check on explaining a concept without looking at the example. These symbols cannot establish grades, admission or ability. Check the goal, time available and feedback on the last assignment.",
+  "reason": [
+   "可以借印星讨论资料和指导，借食伤讨论把知识讲出来的过程。看懂例题和独立解题是两件事。",
+   "Resource can prompt questions about guidance and materials. Output invites a check on explaining a concept without looking at the example."
+  ],
+  "limit": [
+   "不能凭这些线索断定分数、录取或学习能力。",
+   "These symbols cannot establish grades, admission or ability."
+  ],
+  "missing": [
+   "先确认目标、剩余时间和最近一次作业的反馈。",
+   "Check the goal, time available and feedback on the last assignment."
+  ],
+  "houses": [
+   3,
+   9,
+   6
+  ],
+  "planets": [
+   "Mercury",
+   "Jupiter"
+  ],
+  "gods": [
+   8,
+   9,
+   2,
+   3
+  ],
+  "actions": [
+   [
+    "合上笔记，试着把今天学的一点讲给同学听。卡住的那一步就是下次复习的起点。",
+    "Close your notes and explain one idea to a classmate. Start your next review where the explanation broke down."
+   ],
+   [
+    "从最近一次练习中挑三道错题，分清没读懂题、忘了步骤和来不及做，先练最常出错的那一类。",
+    "Take three recent mistakes. Separate misreading, missing a step and running out of time. Practise the most frequent issue first."
+   ],
+   [
+    "找两个专业各一份入门作业，分别试做半小时，记下遇到困难后还想继续的是哪一份。",
+    "Try an introductory assignment from each major for half an hour. Which one still holds your interest when you get stuck?"
+   ]
+  ],
+  "questions": [
+   [
+    "我的学习方法哪里可以改一改？",
+    "How can I improve the way I study?"
+   ],
+   [
+    "考试快到了，复习怎么安排？",
+    "How should I prepare for my exam?"
+   ],
+   [
+    "我该怎么选专业？",
+    "How do I choose a major?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "topic.academics.tarot",
+  "domain": "tarot",
+  "topic": "academics",
+  "category": "专题解读",
+  "title": "学业 · 塔罗",
+  "title_en": "Academics · Tarot",
+  "aliases": [
+   "学业"
+  ],
+  "aliases_en": [
+   "Academics"
+  ],
+  "text": "学业｜复习时，星币八可以提示重复练习，隐士提示独立复盘。若阻碍位是星币八，检查是否一直在重复已经会的题型。不能凭这些线索断定分数、录取或学习能力。先确认目标、剩余时间和最近一次作业的反馈。",
+  "text_en": "Academics | For revision, the Eight of Pentacles suggests practice and the Hermit a private review. In the obstacle position, check whether you keep drilling only familiar problems. These symbols cannot establish grades, admission or ability. Check the goal, time available and feedback on the last assignment.",
+  "reason": [
+   "复习时，星币八可以提示重复练习，隐士提示独立复盘。若阻碍位是星币八，检查是否一直在重复已经会的题型。",
+   "For revision, the Eight of Pentacles suggests practice and the Hermit a private review. In the obstacle position, check whether you keep drilling only familiar problems."
+  ],
+  "limit": [
+   "不能凭这些线索断定分数、录取或学习能力。",
+   "These symbols cannot establish grades, admission or ability."
+  ],
+  "missing": [
+   "先确认目标、剩余时间和最近一次作业的反馈。",
+   "Check the goal, time available and feedback on the last assignment."
+  ],
+  "houses": [
+   3,
+   9,
+   6
+  ],
+  "planets": [
+   "Mercury",
+   "Jupiter"
+  ],
+  "gods": [
+   8,
+   9,
+   2,
+   3
+  ],
+  "actions": [
+   [
+    "合上笔记，试着把今天学的一点讲给同学听。卡住的那一步就是下次复习的起点。",
+    "Close your notes and explain one idea to a classmate. Start your next review where the explanation broke down."
+   ],
+   [
+    "从最近一次练习中挑三道错题，分清没读懂题、忘了步骤和来不及做，先练最常出错的那一类。",
+    "Take three recent mistakes. Separate misreading, missing a step and running out of time. Practise the most frequent issue first."
+   ],
+   [
+    "找两个专业各一份入门作业，分别试做半小时，记下遇到困难后还想继续的是哪一份。",
+    "Try an introductory assignment from each major for half an hour. Which one still holds your interest when you get stuck?"
+   ]
+  ],
+  "questions": [
+   [
+    "我的学习方法哪里可以改一改？",
+    "How can I improve the way I study?"
+   ],
+   [
+    "考试快到了，复习怎么安排？",
+    "How should I prepare for my exam?"
+   ],
+   [
+    "我该怎么选专业？",
+    "How do I choose a major?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.academics.0",
+  "domain": "dialogue",
+  "topic": "academics",
+  "category": "情境问答",
+  "title": "我的学习方法哪里可以改一改？",
+  "title_en": "How can I improve the way I study?",
+  "aliases": [
+   "学业"
+  ],
+  "aliases_en": [
+   "Academics"
+  ],
+  "text": "我的学习方法哪里可以改一改？｜合上笔记，试着把今天学的一点讲给同学听。卡住的那一步就是下次复习的起点。不能凭这些线索断定分数、录取或学习能力。",
+  "text_en": "How can I improve the way I study? | Close your notes and explain one idea to a classmate. Start your next review where the explanation broke down. These symbols cannot establish grades, admission or ability.",
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.academics.1",
+  "domain": "dialogue",
+  "topic": "academics",
+  "category": "情境问答",
+  "title": "考试快到了，复习怎么安排？",
+  "title_en": "How should I prepare for my exam?",
+  "aliases": [
+   "学业"
+  ],
+  "aliases_en": [
+   "Academics"
+  ],
+  "text": "考试快到了，复习怎么安排？｜从最近一次练习中挑三道错题，分清没读懂题、忘了步骤和来不及做，先练最常出错的那一类。不能凭这些线索断定分数、录取或学习能力。",
+  "text_en": "How should I prepare for my exam? | Take three recent mistakes. Separate misreading, missing a step and running out of time. Practise the most frequent issue first. These symbols cannot establish grades, admission or ability.",
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.academics.2",
+  "domain": "dialogue",
+  "topic": "academics",
+  "category": "情境问答",
+  "title": "我该怎么选专业？",
+  "title_en": "How do I choose a major?",
+  "aliases": [
+   "学业"
+  ],
+  "aliases_en": [
+   "Academics"
+  ],
+  "text": "我该怎么选专业？｜找两个专业各一份入门作业，分别试做半小时，记下遇到困难后还想继续的是哪一份。不能凭这些线索断定分数、录取或学习能力。",
+  "text_en": "How do I choose a major? | Try an introductory assignment from each major for half an hour. Which one still holds your interest when you get stuck? These symbols cannot establish grades, admission or ability.",
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "topic.family.astro",
+  "domain": "astro",
+  "topic": "family",
+  "category": "专题解读",
+  "title": "家庭 · 星盘",
+  "title_en": "Family · Astrology",
+  "aliases": [
+   "家庭"
+  ],
+  "aliases_en": [
+   "Family"
+  ],
+  "text": "家庭｜第四宫看家和归属感，第三宫看沟通，第六宫看日常分工。四宫主落六宫时，可把笼统的家庭压力拆成具体的家务和时间。无法替家人判断他们的想法，也不能推断家庭成员的健康。区分谁已经答应了什么，哪些还只是期待。",
+  "text_en": "Family | House 4 concerns home, 3 communication and 6 routines. A fourth ruler in 6 invites a closer look at which chores take time. A reading cannot reveal relatives’ thoughts or health. Separate confirmed commitments from expectations.",
+  "reason": [
+   "第四宫看家和归属感，第三宫看沟通，第六宫看日常分工。四宫主落六宫时，可把笼统的家庭压力拆成具体的家务和时间。",
+   "House 4 concerns home, 3 communication and 6 routines. A fourth ruler in 6 invites a closer look at which chores take time."
+  ],
+  "limit": [
+   "无法替家人判断他们的想法，也不能推断家庭成员的健康。",
+   "A reading cannot reveal relatives’ thoughts or health."
+  ],
+  "missing": [
+   "区分谁已经答应了什么，哪些还只是期待。",
+   "Separate confirmed commitments from expectations."
+  ],
+  "houses": [
+   4,
+   3,
+   6
+  ],
+  "planets": [
+   "Moon",
+   "Saturn"
+  ],
+  "gods": [
+   7,
+   9,
+   0,
+   1
+  ],
+  "actions": [
+   [
+    "先挑一件最近发生的事，说清它给你带来的影响。请家人也说说他们最担心的地方，先确认双方说的是同一件事。",
+    "Pick one recent incident and describe its effect on you. Ask what worried your family most and check that you are discussing the same issue."
+   ],
+   [
+    "把这周谁做了什么、花了多久列出来，连提醒和采购也算上。先协商一项能完整交出去的事情。",
+    "List tasks and time this week, including reminders and shopping. Agree on one responsibility another person can own from start to finish."
+   ],
+   [
+    "先问清他们需要的是陪伴还是实际帮忙。把同住、定期探望和临时帮忙三种安排的时间成本分别算一下。",
+    "Ask whether they want company or practical help. Compare the time involved in living together, regular visits and occasional help."
+   ]
+  ],
+  "questions": [
+   [
+    "我和家人意见不合，怎么开口？",
+    "How can I talk through a family disagreement?"
+   ],
+   [
+    "家务总落在我身上，怎么分担？",
+    "How can we share household chores more fairly?"
+   ],
+   [
+    "父母希望我搬回家，我该答应吗？",
+    "Should I move back in with my parents?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "topic.family.bazi",
+  "domain": "bazi",
+  "topic": "family",
+  "category": "专题解读",
+  "title": "家庭 · 八字",
+  "title_en": "Family · BaZi",
+  "aliases": [
+   "家庭"
+  ],
+  "aliases_en": [
+   "Family"
+  ],
+  "text": "家庭｜借正官讨论约定，印星讨论支持，比劫讨论分担。谁实际有空应当直接核实，不能从十神推出谁必须照顾谁。无法替家人判断他们的想法，也不能推断家庭成员的健康。区分谁已经答应了什么，哪些还只是期待。",
+  "text_en": "Family | Officer can frame agreements, Resource support and peer stars shared tasks. Ask who has time rather than assigning family duties by a chart. A reading cannot reveal relatives’ thoughts or health. Separate confirmed commitments from expectations.",
+  "reason": [
+   "借正官讨论约定，印星讨论支持，比劫讨论分担。谁实际有空应当直接核实，不能从十神推出谁必须照顾谁。",
+   "Officer can frame agreements, Resource support and peer stars shared tasks. Ask who has time rather than assigning family duties by a chart."
+  ],
+  "limit": [
+   "无法替家人判断他们的想法，也不能推断家庭成员的健康。",
+   "A reading cannot reveal relatives’ thoughts or health."
+  ],
+  "missing": [
+   "区分谁已经答应了什么，哪些还只是期待。",
+   "Separate confirmed commitments from expectations."
+  ],
+  "houses": [
+   4,
+   3,
+   6
+  ],
+  "planets": [
+   "Moon",
+   "Saturn"
+  ],
+  "gods": [
+   7,
+   9,
+   0,
+   1
+  ],
+  "actions": [
+   [
+    "先挑一件最近发生的事，说清它给你带来的影响。请家人也说说他们最担心的地方，先确认双方说的是同一件事。",
+    "Pick one recent incident and describe its effect on you. Ask what worried your family most and check that you are discussing the same issue."
+   ],
+   [
+    "把这周谁做了什么、花了多久列出来，连提醒和采购也算上。先协商一项能完整交出去的事情。",
+    "List tasks and time this week, including reminders and shopping. Agree on one responsibility another person can own from start to finish."
+   ],
+   [
+    "先问清他们需要的是陪伴还是实际帮忙。把同住、定期探望和临时帮忙三种安排的时间成本分别算一下。",
+    "Ask whether they want company or practical help. Compare the time involved in living together, regular visits and occasional help."
+   ]
+  ],
+  "questions": [
+   [
+    "我和家人意见不合，怎么开口？",
+    "How can I talk through a family disagreement?"
+   ],
+   [
+    "家务总落在我身上，怎么分担？",
+    "How can we share household chores more fairly?"
+   ],
+   [
+    "父母希望我搬回家，我该答应吗？",
+    "Should I move back in with my parents?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "topic.family.tarot",
+  "domain": "tarot",
+  "topic": "family",
+  "category": "专题解读",
+  "title": "家庭 · 塔罗",
+  "title_en": "Family · Tarot",
+  "aliases": [
+   "家庭"
+  ],
+  "aliases_en": [
+   "Family"
+  ],
+  "text": "家庭｜权杖十可以提示责任集中，正义可以提示重谈分工。若家人已答应帮忙，进一步核对交接细节。无法替家人判断他们的想法，也不能推断家庭成员的健康。区分谁已经答应了什么，哪些还只是期待。",
+  "text_en": "Family | The Ten of Wands can flag concentrated duties and Justice can invite a review of fairness. If help is confirmed, clarify the handoff. A reading cannot reveal relatives’ thoughts or health. Separate confirmed commitments from expectations.",
+  "reason": [
+   "权杖十可以提示责任集中，正义可以提示重谈分工。若家人已答应帮忙，进一步核对交接细节。",
+   "The Ten of Wands can flag concentrated duties and Justice can invite a review of fairness. If help is confirmed, clarify the handoff."
+  ],
+  "limit": [
+   "无法替家人判断他们的想法，也不能推断家庭成员的健康。",
+   "A reading cannot reveal relatives’ thoughts or health."
+  ],
+  "missing": [
+   "区分谁已经答应了什么，哪些还只是期待。",
+   "Separate confirmed commitments from expectations."
+  ],
+  "houses": [
+   4,
+   3,
+   6
+  ],
+  "planets": [
+   "Moon",
+   "Saturn"
+  ],
+  "gods": [
+   7,
+   9,
+   0,
+   1
+  ],
+  "actions": [
+   [
+    "先挑一件最近发生的事，说清它给你带来的影响。请家人也说说他们最担心的地方，先确认双方说的是同一件事。",
+    "Pick one recent incident and describe its effect on you. Ask what worried your family most and check that you are discussing the same issue."
+   ],
+   [
+    "把这周谁做了什么、花了多久列出来，连提醒和采购也算上。先协商一项能完整交出去的事情。",
+    "List tasks and time this week, including reminders and shopping. Agree on one responsibility another person can own from start to finish."
+   ],
+   [
+    "先问清他们需要的是陪伴还是实际帮忙。把同住、定期探望和临时帮忙三种安排的时间成本分别算一下。",
+    "Ask whether they want company or practical help. Compare the time involved in living together, regular visits and occasional help."
+   ]
+  ],
+  "questions": [
+   [
+    "我和家人意见不合，怎么开口？",
+    "How can I talk through a family disagreement?"
+   ],
+   [
+    "家务总落在我身上，怎么分担？",
+    "How can we share household chores more fairly?"
+   ],
+   [
+    "父母希望我搬回家，我该答应吗？",
+    "Should I move back in with my parents?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.family.0",
+  "domain": "dialogue",
+  "topic": "family",
+  "category": "情境问答",
+  "title": "我和家人意见不合，怎么开口？",
+  "title_en": "How can I talk through a family disagreement?",
+  "aliases": [
+   "家庭"
+  ],
+  "aliases_en": [
+   "Family"
+  ],
+  "text": "我和家人意见不合，怎么开口？｜先挑一件最近发生的事，说清它给你带来的影响。请家人也说说他们最担心的地方，先确认双方说的是同一件事。无法替家人判断他们的想法，也不能推断家庭成员的健康。",
+  "text_en": "How can I talk through a family disagreement? | Pick one recent incident and describe its effect on you. Ask what worried your family most and check that you are discussing the same issue. A reading cannot reveal relatives’ thoughts or health.",
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.family.1",
+  "domain": "dialogue",
+  "topic": "family",
+  "category": "情境问答",
+  "title": "家务总落在我身上，怎么分担？",
+  "title_en": "How can we share household chores more fairly?",
+  "aliases": [
+   "家庭"
+  ],
+  "aliases_en": [
+   "Family"
+  ],
+  "text": "家务总落在我身上，怎么分担？｜把这周谁做了什么、花了多久列出来，连提醒和采购也算上。先协商一项能完整交出去的事情。无法替家人判断他们的想法，也不能推断家庭成员的健康。",
+  "text_en": "How can we share household chores more fairly? | List tasks and time this week, including reminders and shopping. Agree on one responsibility another person can own from start to finish. A reading cannot reveal relatives’ thoughts or health.",
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.family.2",
+  "domain": "dialogue",
+  "topic": "family",
+  "category": "情境问答",
+  "title": "父母希望我搬回家，我该答应吗？",
+  "title_en": "Should I move back in with my parents?",
+  "aliases": [
+   "家庭"
+  ],
+  "aliases_en": [
+   "Family"
+  ],
+  "text": "父母希望我搬回家，我该答应吗？｜先问清他们需要的是陪伴还是实际帮忙。把同住、定期探望和临时帮忙三种安排的时间成本分别算一下。无法替家人判断他们的想法，也不能推断家庭成员的健康。",
+  "text_en": "Should I move back in with my parents? | Ask whether they want company or practical help. Compare the time involved in living together, regular visits and occasional help. A reading cannot reveal relatives’ thoughts or health.",
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "topic.friends.astro",
+  "domain": "astro",
+  "topic": "friends",
+  "category": "专题解读",
+  "title": "人际关系 · 星盘",
+  "title_en": "Friendships · Astrology",
+  "aliases": [
+   "人际关系"
+  ],
+  "aliases_en": [
+   "Friendships"
+  ],
+  "text": "人际关系｜第十一宫看朋友圈与群体，第三宫看沟通，第七宫看一对一合作。十一宫主落三宫时，可以对照群聊和单独交谈的差别。不能据此判断谁真心、谁在背后议论你。先看具体说过什么、做过什么，以及对方有没有提出界限。",
+  "text_en": "Friendships | House 11 frames groups, 3 communication and 7 partnerships. With the eleventh ruler in 3, compare a group chat with a private exchange. A reading cannot identify hidden motives or gossip. Start with observable words, actions and boundaries.",
+  "reason": [
+   "第十一宫看朋友圈与群体，第三宫看沟通，第七宫看一对一合作。十一宫主落三宫时，可以对照群聊和单独交谈的差别。",
+   "House 11 frames groups, 3 communication and 7 partnerships. With the eleventh ruler in 3, compare a group chat with a private exchange."
+  ],
+  "limit": [
+   "不能据此判断谁真心、谁在背后议论你。",
+   "A reading cannot identify hidden motives or gossip."
+  ],
+  "missing": [
+   "先看具体说过什么、做过什么，以及对方有没有提出界限。",
+   "Start with observable words, actions and boundaries."
+  ],
+  "houses": [
+   11,
+   3,
+   7
+  ],
+  "planets": [
+   "Mercury",
+   "Venus"
+  ],
+  "gods": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "actions": [
+   [
+    "如果对方没有要求保持距离，可以发一次不催回复的邀请。对方没回应时就先停下来，别把沉默当成定论。",
+    "If they have not asked for space, send one low-pressure invitation. Pause if they do not respond. Silence alone does not tell you why."
+   ],
+   [
+    "先确认这件事由谁负责，再说清你能帮到哪一步。比如可以帮忙看一遍初稿，但不能代写。",
+    "Check who owns the task and name the limit of your help. You might review a draft without writing it for them."
+   ],
+   [
+    "先选一个你愿意反复参加的小活动，从和一个人聊共同兴趣开始，不必第一次就认识所有人。",
+    "Choose a small recurring activity you enjoy. Start with one conversation about a shared interest. You do not need to meet everyone at once."
+   ]
+  ],
+  "questions": [
+   [
+    "我和朋友渐渐疏远了，该怎么相处？",
+    "How can I reconnect with a friend I am drifting away from?"
+   ],
+   [
+    "同事把事情都推给我，我怎么拒绝？",
+    "How do I set boundaries with a coworker?"
+   ],
+   [
+    "在新圈子里很难融入怎么办？",
+    "How can I feel more at ease in a new group?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "topic.friends.bazi",
+  "domain": "bazi",
+  "topic": "friends",
+  "category": "专题解读",
+  "title": "人际关系 · 八字",
+  "title_en": "Friendships · BaZi",
+  "aliases": [
+   "人际关系"
+  ],
+  "aliases_en": [
+   "Friendships"
+  ],
+  "text": "人际关系｜借比肩讨论平等，劫财讨论共同投入，食伤讨论表达。不要用单一十神给朋友贴标签。不能据此判断谁真心、谁在背后议论你。先看具体说过什么、做过什么，以及对方有没有提出界限。",
+  "text_en": "Friendships | Peer stars prompt questions about equality and shared effort. Output can frame self-expression. A single marker cannot define a friend. A reading cannot identify hidden motives or gossip. Start with observable words, actions and boundaries.",
+  "reason": [
+   "借比肩讨论平等，劫财讨论共同投入，食伤讨论表达。不要用单一十神给朋友贴标签。",
+   "Peer stars prompt questions about equality and shared effort. Output can frame self-expression. A single marker cannot define a friend."
+  ],
+  "limit": [
+   "不能据此判断谁真心、谁在背后议论你。",
+   "A reading cannot identify hidden motives or gossip."
+  ],
+  "missing": [
+   "先看具体说过什么、做过什么，以及对方有没有提出界限。",
+   "Start with observable words, actions and boundaries."
+  ],
+  "houses": [
+   11,
+   3,
+   7
+  ],
+  "planets": [
+   "Mercury",
+   "Venus"
+  ],
+  "gods": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "actions": [
+   [
+    "如果对方没有要求保持距离，可以发一次不催回复的邀请。对方没回应时就先停下来，别把沉默当成定论。",
+    "If they have not asked for space, send one low-pressure invitation. Pause if they do not respond. Silence alone does not tell you why."
+   ],
+   [
+    "先确认这件事由谁负责，再说清你能帮到哪一步。比如可以帮忙看一遍初稿，但不能代写。",
+    "Check who owns the task and name the limit of your help. You might review a draft without writing it for them."
+   ],
+   [
+    "先选一个你愿意反复参加的小活动，从和一个人聊共同兴趣开始，不必第一次就认识所有人。",
+    "Choose a small recurring activity you enjoy. Start with one conversation about a shared interest. You do not need to meet everyone at once."
+   ]
+  ],
+  "questions": [
+   [
+    "我和朋友渐渐疏远了，该怎么相处？",
+    "How can I reconnect with a friend I am drifting away from?"
+   ],
+   [
+    "同事把事情都推给我，我怎么拒绝？",
+    "How do I set boundaries with a coworker?"
+   ],
+   [
+    "在新圈子里很难融入怎么办？",
+    "How can I feel more at ease in a new group?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "topic.friends.tarot",
+  "domain": "tarot",
+  "topic": "friends",
+  "category": "专题解读",
+  "title": "人际关系 · 塔罗",
+  "title_en": "Friendships · Tarot",
+  "aliases": [
+   "人际关系"
+  ],
+  "aliases_en": [
+   "Friendships"
+  ],
+  "text": "人际关系｜圣杯三可以提示友伴支持，月亮提醒你区分事实和猜测。对方已拒绝联系时，任何牌面都不能代替许可。不能据此判断谁真心、谁在背后议论你。先看具体说过什么、做过什么，以及对方有没有提出界限。",
+  "text_en": "Friendships | The Three of Cups suggests friendship. The Moon invites separating facts from guesses. No card overrides a request for space. A reading cannot identify hidden motives or gossip. Start with observable words, actions and boundaries.",
+  "reason": [
+   "圣杯三可以提示友伴支持，月亮提醒你区分事实和猜测。对方已拒绝联系时，任何牌面都不能代替许可。",
+   "The Three of Cups suggests friendship. The Moon invites separating facts from guesses. No card overrides a request for space."
+  ],
+  "limit": [
+   "不能据此判断谁真心、谁在背后议论你。",
+   "A reading cannot identify hidden motives or gossip."
+  ],
+  "missing": [
+   "先看具体说过什么、做过什么，以及对方有没有提出界限。",
+   "Start with observable words, actions and boundaries."
+  ],
+  "houses": [
+   11,
+   3,
+   7
+  ],
+  "planets": [
+   "Mercury",
+   "Venus"
+  ],
+  "gods": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "actions": [
+   [
+    "如果对方没有要求保持距离，可以发一次不催回复的邀请。对方没回应时就先停下来，别把沉默当成定论。",
+    "If they have not asked for space, send one low-pressure invitation. Pause if they do not respond. Silence alone does not tell you why."
+   ],
+   [
+    "先确认这件事由谁负责，再说清你能帮到哪一步。比如可以帮忙看一遍初稿，但不能代写。",
+    "Check who owns the task and name the limit of your help. You might review a draft without writing it for them."
+   ],
+   [
+    "先选一个你愿意反复参加的小活动，从和一个人聊共同兴趣开始，不必第一次就认识所有人。",
+    "Choose a small recurring activity you enjoy. Start with one conversation about a shared interest. You do not need to meet everyone at once."
+   ]
+  ],
+  "questions": [
+   [
+    "我和朋友渐渐疏远了，该怎么相处？",
+    "How can I reconnect with a friend I am drifting away from?"
+   ],
+   [
+    "同事把事情都推给我，我怎么拒绝？",
+    "How do I set boundaries with a coworker?"
+   ],
+   [
+    "在新圈子里很难融入怎么办？",
+    "How can I feel more at ease in a new group?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.friends.0",
+  "domain": "dialogue",
+  "topic": "friends",
+  "category": "情境问答",
+  "title": "我和朋友渐渐疏远了，该怎么相处？",
+  "title_en": "How can I reconnect with a friend I am drifting away from?",
+  "aliases": [
+   "人际关系"
+  ],
+  "aliases_en": [
+   "Friendships"
+  ],
+  "text": "我和朋友渐渐疏远了，该怎么相处？｜如果对方没有要求保持距离，可以发一次不催回复的邀请。对方没回应时就先停下来，别把沉默当成定论。不能据此判断谁真心、谁在背后议论你。",
+  "text_en": "How can I reconnect with a friend I am drifting away from? | If they have not asked for space, send one low-pressure invitation. Pause if they do not respond. Silence alone does not tell you why. A reading cannot identify hidden motives or gossip.",
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.friends.1",
+  "domain": "dialogue",
+  "topic": "friends",
+  "category": "情境问答",
+  "title": "同事把事情都推给我，我怎么拒绝？",
+  "title_en": "How do I set boundaries with a coworker?",
+  "aliases": [
+   "人际关系"
+  ],
+  "aliases_en": [
+   "Friendships"
+  ],
+  "text": "同事把事情都推给我，我怎么拒绝？｜先确认这件事由谁负责，再说清你能帮到哪一步。比如可以帮忙看一遍初稿，但不能代写。不能据此判断谁真心、谁在背后议论你。",
+  "text_en": "How do I set boundaries with a coworker? | Check who owns the task and name the limit of your help. You might review a draft without writing it for them. A reading cannot identify hidden motives or gossip.",
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.friends.2",
+  "domain": "dialogue",
+  "topic": "friends",
+  "category": "情境问答",
+  "title": "在新圈子里很难融入怎么办？",
+  "title_en": "How can I feel more at ease in a new group?",
+  "aliases": [
+   "人际关系"
+  ],
+  "aliases_en": [
+   "Friendships"
+  ],
+  "text": "在新圈子里很难融入怎么办？｜先选一个你愿意反复参加的小活动，从和一个人聊共同兴趣开始，不必第一次就认识所有人。不能据此判断谁真心、谁在背后议论你。",
+  "text_en": "How can I feel more at ease in a new group? | Choose a small recurring activity you enjoy. Start with one conversation about a shared interest. You do not need to meet everyone at once. A reading cannot identify hidden motives or gossip.",
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "topic.growth.astro",
+  "domain": "astro",
+  "topic": "growth",
+  "category": "专题解读",
+  "title": "个人成长 · 星盘",
+  "title_en": "Personal growth · Astrology",
+  "aliases": [
+   "个人成长"
+  ],
+  "aliases_en": [
+   "Personal growth"
+  ],
+  "text": "个人成长｜第一宫对应主动选择，第六宫对应习惯，第九宫对应想探索的方向。一宫主落六宫时，可以把愿望换成能在日常重复的小动作。这些线索不能定义你的性格或限制潜力。用一次小尝试检验想法，并约好回顾的时间。",
+  "text_en": "Personal growth | House 1 suggests agency, 6 habits and 9 exploration. A first ruler in 6 invites turning an intention into a repeatable action. These themes do not define personality or potential. Try a small experiment and set a review date.",
+  "reason": [
+   "第一宫对应主动选择，第六宫对应习惯，第九宫对应想探索的方向。一宫主落六宫时，可以把愿望换成能在日常重复的小动作。",
+   "House 1 suggests agency, 6 habits and 9 exploration. A first ruler in 6 invites turning an intention into a repeatable action."
+  ],
+  "limit": [
+   "这些线索不能定义你的性格或限制潜力。",
+   "These themes do not define personality or potential."
+  ],
+  "missing": [
+   "用一次小尝试检验想法，并约好回顾的时间。",
+   "Try a small experiment and set a review date."
+  ],
+  "houses": [
+   1,
+   6,
+   9
+  ],
+  "planets": [
+   "Sun",
+   "Saturn"
+  ],
+  "gods": [
+   8,
+   2,
+   3,
+   7
+  ],
+  "actions": [
+   [
+    "选一个你希望下周变得不一样的具体场景。把第一步缩到十分钟以内，试完记一句感受。",
+    "Choose one situation you want to change next week. Make the first step shorter than ten minutes and note how it feels."
+   ],
+   [
+    "回想上次中断的那一天。是没时间、忘记了，还是第一步太大？只改一个环节，试一周再看。",
+    "Think back to the last time you stopped. Was it a lack of time, a missed reminder or a step that felt too big? Change one thing for a week."
+   ],
+   [
+    "挑一件你确实做完的小事，写下最难的一步和你用了什么方法。再找一次用过同样方法的经历。",
+    "Pick a small task you finished. Write down the hardest step and how you handled it, then look for another time that skill helped."
+   ]
+  ],
+  "questions": [
+   [
+    "我想改变自己，从哪里开始？",
+    "Where do I start with personal growth?"
+   ],
+   [
+    "总是拖延，怎么坚持一个习惯？",
+    "How do I stick to a habit when I procrastinate?"
+   ],
+   [
+    "我缺少自信，怎么找到自己的长处？",
+    "How do I recognise my strengths when I lack confidence?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "topic.growth.bazi",
+  "domain": "bazi",
+  "topic": "growth",
+  "category": "专题解读",
+  "title": "个人成长 · 八字",
+  "title_en": "Personal growth · BaZi",
+  "aliases": [
+   "个人成长"
+  ],
+  "aliases_en": [
+   "Personal growth"
+  ],
+  "text": "个人成长｜偏印可提示独立探索，食伤可提示表达，正官可提示规则。比较你在自由探索和固定期限下各完成过什么。这些线索不能定义你的性格或限制潜力。用一次小尝试检验想法，并约好回顾的时间。",
+  "text_en": "Personal growth | Indirect Resource suggests independent exploration, Output expression and Officer structure. Compare what you have finished with open time versus a deadline. These themes do not define personality or potential. Try a small experiment and set a review date.",
+  "reason": [
+   "偏印可提示独立探索，食伤可提示表达，正官可提示规则。比较你在自由探索和固定期限下各完成过什么。",
+   "Indirect Resource suggests independent exploration, Output expression and Officer structure. Compare what you have finished with open time versus a deadline."
+  ],
+  "limit": [
+   "这些线索不能定义你的性格或限制潜力。",
+   "These themes do not define personality or potential."
+  ],
+  "missing": [
+   "用一次小尝试检验想法，并约好回顾的时间。",
+   "Try a small experiment and set a review date."
+  ],
+  "houses": [
+   1,
+   6,
+   9
+  ],
+  "planets": [
+   "Sun",
+   "Saturn"
+  ],
+  "gods": [
+   8,
+   2,
+   3,
+   7
+  ],
+  "actions": [
+   [
+    "选一个你希望下周变得不一样的具体场景。把第一步缩到十分钟以内，试完记一句感受。",
+    "Choose one situation you want to change next week. Make the first step shorter than ten minutes and note how it feels."
+   ],
+   [
+    "回想上次中断的那一天。是没时间、忘记了，还是第一步太大？只改一个环节，试一周再看。",
+    "Think back to the last time you stopped. Was it a lack of time, a missed reminder or a step that felt too big? Change one thing for a week."
+   ],
+   [
+    "挑一件你确实做完的小事，写下最难的一步和你用了什么方法。再找一次用过同样方法的经历。",
+    "Pick a small task you finished. Write down the hardest step and how you handled it, then look for another time that skill helped."
+   ]
+  ],
+  "questions": [
+   [
+    "我想改变自己，从哪里开始？",
+    "Where do I start with personal growth?"
+   ],
+   [
+    "总是拖延，怎么坚持一个习惯？",
+    "How do I stick to a habit when I procrastinate?"
+   ],
+   [
+    "我缺少自信，怎么找到自己的长处？",
+    "How do I recognise my strengths when I lack confidence?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "topic.growth.tarot",
+  "domain": "tarot",
+  "topic": "growth",
+  "category": "专题解读",
+  "title": "个人成长 · 塔罗",
+  "title_en": "Personal growth · Tarot",
+  "aliases": [
+   "个人成长"
+  ],
+  "aliases_en": [
+   "Personal growth"
+  ],
+  "text": "个人成长｜愚人提示低成本试一次，战车提示收窄方向，节制提示调整节奏。用现实中能否坚持来检验哪种建议合适。这些线索不能定义你的性格或限制潜力。用一次小尝试检验想法，并约好回顾的时间。",
+  "text_en": "Personal growth | The Fool suggests a small experiment, the Chariot a narrower direction and Temperance an adjustment of pace. Check what is sustainable in real life. These themes do not define personality or potential. Try a small experiment and set a review date.",
+  "reason": [
+   "愚人提示低成本试一次，战车提示收窄方向，节制提示调整节奏。用现实中能否坚持来检验哪种建议合适。",
+   "The Fool suggests a small experiment, the Chariot a narrower direction and Temperance an adjustment of pace. Check what is sustainable in real life."
+  ],
+  "limit": [
+   "这些线索不能定义你的性格或限制潜力。",
+   "These themes do not define personality or potential."
+  ],
+  "missing": [
+   "用一次小尝试检验想法，并约好回顾的时间。",
+   "Try a small experiment and set a review date."
+  ],
+  "houses": [
+   1,
+   6,
+   9
+  ],
+  "planets": [
+   "Sun",
+   "Saturn"
+  ],
+  "gods": [
+   8,
+   2,
+   3,
+   7
+  ],
+  "actions": [
+   [
+    "选一个你希望下周变得不一样的具体场景。把第一步缩到十分钟以内，试完记一句感受。",
+    "Choose one situation you want to change next week. Make the first step shorter than ten minutes and note how it feels."
+   ],
+   [
+    "回想上次中断的那一天。是没时间、忘记了，还是第一步太大？只改一个环节，试一周再看。",
+    "Think back to the last time you stopped. Was it a lack of time, a missed reminder or a step that felt too big? Change one thing for a week."
+   ],
+   [
+    "挑一件你确实做完的小事，写下最难的一步和你用了什么方法。再找一次用过同样方法的经历。",
+    "Pick a small task you finished. Write down the hardest step and how you handled it, then look for another time that skill helped."
+   ]
+  ],
+  "questions": [
+   [
+    "我想改变自己，从哪里开始？",
+    "Where do I start with personal growth?"
+   ],
+   [
+    "总是拖延，怎么坚持一个习惯？",
+    "How do I stick to a habit when I procrastinate?"
+   ],
+   [
+    "我缺少自信，怎么找到自己的长处？",
+    "How do I recognise my strengths when I lack confidence?"
+   ]
+  ],
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.growth.0",
+  "domain": "dialogue",
+  "topic": "growth",
+  "category": "情境问答",
+  "title": "我想改变自己，从哪里开始？",
+  "title_en": "Where do I start with personal growth?",
+  "aliases": [
+   "个人成长"
+  ],
+  "aliases_en": [
+   "Personal growth"
+  ],
+  "text": "我想改变自己，从哪里开始？｜选一个你希望下周变得不一样的具体场景。把第一步缩到十分钟以内，试完记一句感受。这些线索不能定义你的性格或限制潜力。",
+  "text_en": "Where do I start with personal growth? | Choose one situation you want to change next week. Make the first step shorter than ten minutes and note how it feels. These themes do not define personality or potential.",
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.growth.1",
+  "domain": "dialogue",
+  "topic": "growth",
+  "category": "情境问答",
+  "title": "总是拖延，怎么坚持一个习惯？",
+  "title_en": "How do I stick to a habit when I procrastinate?",
+  "aliases": [
+   "个人成长"
+  ],
+  "aliases_en": [
+   "Personal growth"
+  ],
+  "text": "总是拖延，怎么坚持一个习惯？｜回想上次中断的那一天。是没时间、忘记了，还是第一步太大？只改一个环节，试一周再看。这些线索不能定义你的性格或限制潜力。",
+  "text_en": "How do I stick to a habit when I procrastinate? | Think back to the last time you stopped. Was it a lack of time, a missed reminder or a step that felt too big? Change one thing for a week. These themes do not define personality or potential.",
+  "refs": [
+   "P"
+  ]
+ },
+ {
+  "id": "guide.growth.2",
+  "domain": "dialogue",
+  "topic": "growth",
+  "category": "情境问答",
+  "title": "我缺少自信，怎么找到自己的长处？",
+  "title_en": "How do I recognise my strengths when I lack confidence?",
+  "aliases": [
+   "个人成长"
+  ],
+  "aliases_en": [
+   "Personal growth"
+  ],
+  "text": "我缺少自信，怎么找到自己的长处？｜挑一件你确实做完的小事，写下最难的一步和你用了什么方法。再找一次用过同样方法的经历。这些线索不能定义你的性格或限制潜力。",
+  "text_en": "How do I recognise my strengths when I lack confidence? | Pick a small task you finished. Write down the hardest step and how you handled it, then look for another time that skill helped. These themes do not define personality or potential.",
+  "refs": [
+   "P"
+  ]
+ }
+]

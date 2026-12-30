@@ -1,0 +1,29 @@
+train 111
+valid 9
+test 9
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           ./work/qwen4                                         │
+│    type            lora · 8 layers · rank 8                                                                          │
+│    dataset         data                                                                                              │
+│    optimizer       adam · lr 1.8e-05                                                                                 │
+│    batch · iters   2 · 48                                                                                            │
+│    max seq         320                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.091% (3.670M/4022.468M)
+  iter   train_loss     tok/s     tokens
+     1    val 5.901    2.15s
+    10    4.110 ▼       97      0.7k
+    16    val 2.854    2.15s
+  save  0000016_adapters.safetensors
+    20    2.994 ▼       88      1.4k
+    30    2.761 ▼       97      2.1k
+    32    val 2.512    2.18s
+  save  0000032_adapters.safetensors
+    40    2.704 ▼       95      2.8k
+    48    val 2.475    2.22s
+    48    2.621 ▼       95      3.3k
+  save  0000048_adapters.safetensors
+train ██████████████████████████████ 100% ·    48/48

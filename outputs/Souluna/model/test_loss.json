@@ -1,0 +1,12 @@
+{
+  "base": {
+    "questions": 9,
+    "tokens": 317,
+    "mean_loss": 5.3933706674666055
+  },
+  "tuned": {
+    "questions": 9,
+    "tokens": 317,
+    "mean_loss": 2.4132669370633195
+  }
+}

@@ -1,0 +1,590 @@
+[
+  {
+    "model": "previous",
+    "q": "去外地看看还是去找工作，我还没定",
+    "target": 0,
+    "predicted": 0,
+    "key": "abroad"
+  },
+  {
+    "model": "previous",
+    "q": "I am torn between travel and working abroad",
+    "target": 0,
+    "predicted": 1,
+    "key": "abroad"
+  },
+  {
+    "model": "previous",
+    "q": "老板让我去海外部门待一阵子",
+    "target": 1,
+    "predicted": 1,
+    "key": "abroad"
+  },
+  {
+    "model": "previous",
+    "q": "My boss mentioned a posting overseas",
+    "target": 1,
+    "predicted": 1,
+    "key": "abroad"
+  },
+  {
+    "model": "previous",
+    "q": "我想安排一次欧洲旅行，几月去",
+    "target": 2,
+    "predicted": 2,
+    "key": "abroad"
+  },
+  {
+    "model": "previous",
+    "q": "Could I plan a trip to Europe in May",
+    "target": 2,
+    "predicted": 2,
+    "key": "abroad"
+  },
+  {
+    "model": "previous",
+    "q": "去英国念这个学位值不值",
+    "target": 0,
+    "predicted": 2,
+    "key": "study"
+  },
+  {
+    "model": "previous",
+    "q": "Does this degree abroad fit my goals",
+    "target": 0,
+    "predicted": 0,
+    "key": "study"
+  },
+  {
+    "model": "previous",
+    "q": "还要提交什么申请材料",
+    "target": 1,
+    "predicted": 1,
+    "key": "study"
+  },
+  {
+    "model": "previous",
+    "q": "Which application forms should I prepare",
+    "target": 1,
+    "predicted": 1,
+    "key": "study"
+  },
+  {
+    "model": "previous",
+    "q": "上学要花一大笔钱吗",
+    "target": 2,
+    "predicted": 2,
+    "key": "study"
+  },
+  {
+    "model": "previous",
+    "q": "Can I afford to study abroad",
+    "target": 2,
+    "predicted": 2,
+    "key": "study"
+  },
+  {
+    "model": "previous",
+    "q": "以后想在国外安家，需要想什么",
+    "target": 0,
+    "predicted": 0,
+    "key": "move"
+  },
+  {
+    "model": "previous",
+    "q": "How do I plan for a new home overseas",
+    "target": 0,
+    "predicted": 2,
+    "key": "move"
+  },
+  {
+    "model": "previous",
+    "q": "还没收到签证结果怎么办",
+    "target": 1,
+    "predicted": 1,
+    "key": "move"
+  },
+  {
+    "model": "previous",
+    "q": "My residence permit decision is pending",
+    "target": 1,
+    "predicted": 1,
+    "key": "move"
+  },
+  {
+    "model": "previous",
+    "q": "搬过去人生地不熟怎么办",
+    "target": 2,
+    "predicted": 2,
+    "key": "move"
+  },
+  {
+    "model": "previous",
+    "q": "How do I build a support network in a new place",
+    "target": 2,
+    "predicted": 2,
+    "key": "move"
+  },
+  {
+    "model": "previous",
+    "q": "怎么确定他对我有好感",
+    "target": 0,
+    "predicted": 0,
+    "key": "love"
+  },
+  {
+    "model": "previous",
+    "q": "Can I tell if she likes me",
+    "target": 0,
+    "predicted": 2,
+    "key": "love"
+  },
+  {
+    "model": "previous",
+    "q": "分开后还能重新开始吗",
+    "target": 1,
+    "predicted": 2,
+    "key": "love"
+  },
+  {
+    "model": "previous",
+    "q": "Can we reconnect after a breakup",
+    "target": 1,
+    "predicted": 1,
+    "key": "love"
+  },
+  {
+    "model": "previous",
+    "q": "我们一直有矛盾",
+    "target": 2,
+    "predicted": 2,
+    "key": "love"
+  },
+  {
+    "model": "previous",
+    "q": "We keep arguing about little things",
+    "target": 2,
+    "predicted": 2,
+    "key": "love"
+  },
+  {
+    "model": "previous",
+    "q": "我们几岁结婚",
+    "target": 0,
+    "predicted": 0,
+    "key": "marriage"
+  },
+  {
+    "model": "previous",
+    "q": "When should we get married",
+    "target": 0,
+    "predicted": 0,
+    "key": "marriage"
+  },
+  {
+    "model": "previous",
+    "q": "想婚前谈谈日子怎么过",
+    "target": 1,
+    "predicted": 0,
+    "key": "marriage"
+  },
+  {
+    "model": "previous",
+    "q": "What should we agree on before getting married",
+    "target": 1,
+    "predicted": 1,
+    "key": "marriage"
+  },
+  {
+    "model": "previous",
+    "q": "我们会离婚吗",
+    "target": 2,
+    "predicted": 2,
+    "key": "marriage"
+  },
+  {
+    "model": "previous",
+    "q": "Are we about to divorce",
+    "target": 2,
+    "predicted": 2,
+    "key": "marriage"
+  },
+  {
+    "model": "previous",
+    "q": "我能当经理吗",
+    "target": 0,
+    "predicted": 0,
+    "key": "career"
+  },
+  {
+    "model": "previous",
+    "q": "Will I make manager this year",
+    "target": 0,
+    "predicted": 0,
+    "key": "career"
+  },
+  {
+    "model": "previous",
+    "q": "想辞职找下家",
+    "target": 1,
+    "predicted": 1,
+    "key": "career"
+  },
+  {
+    "model": "previous",
+    "q": "Is it time to look for a new job",
+    "target": 1,
+    "predicted": 1,
+    "key": "career"
+  },
+  {
+    "model": "previous",
+    "q": "应聘要准备什么",
+    "target": 2,
+    "predicted": 2,
+    "key": "career"
+  },
+  {
+    "model": "previous",
+    "q": "How should I prepare for an interview",
+    "target": 2,
+    "predicted": 2,
+    "key": "career"
+  },
+  {
+    "model": "previous",
+    "q": "每月收入都花光了",
+    "target": 0,
+    "predicted": 0,
+    "key": "money"
+  },
+  {
+    "model": "previous",
+    "q": "My paycheck disappears every month",
+    "target": 0,
+    "predicted": 0,
+    "key": "money"
+  },
+  {
+    "model": "previous",
+    "q": "买基金能赚钱么",
+    "target": 1,
+    "predicted": 1,
+    "key": "money"
+  },
+  {
+    "model": "previous",
+    "q": "Could I turn a profit trading shares",
+    "target": 1,
+    "predicted": 0,
+    "key": "money"
+  },
+  {
+    "model": "previous",
+    "q": "合租的钱怎么算",
+    "target": 2,
+    "predicted": 2,
+    "key": "money"
+  },
+  {
+    "model": "previous",
+    "q": "How should roommates split bills",
+    "target": 2,
+    "predicted": 2,
+    "key": "money"
+  },
+  {
+    "model": "adapter",
+    "q": "去外地看看还是去找工作，我还没定",
+    "target": 0,
+    "predicted": 0,
+    "key": "abroad"
+  },
+  {
+    "model": "adapter",
+    "q": "I am torn between travel and working abroad",
+    "target": 0,
+    "predicted": 1,
+    "key": "abroad"
+  },
+  {
+    "model": "adapter",
+    "q": "老板让我去海外部门待一阵子",
+    "target": 1,
+    "predicted": 1,
+    "key": "abroad"
+  },
+  {
+    "model": "adapter",
+    "q": "My boss mentioned a posting overseas",
+    "target": 1,
+    "predicted": 1,
+    "key": "abroad"
+  },
+  {
+    "model": "adapter",
+    "q": "我想安排一次欧洲旅行，几月去",
+    "target": 2,
+    "predicted": 2,
+    "key": "abroad"
+  },
+  {
+    "model": "adapter",
+    "q": "Could I plan a trip to Europe in May",
+    "target": 2,
+    "predicted": 2,
+    "key": "abroad"
+  },
+  {
+    "model": "adapter",
+    "q": "去英国念这个学位值不值",
+    "target": 0,
+    "predicted": 2,
+    "key": "study"
+  },
+  {
+    "model": "adapter",
+    "q": "Does this degree abroad fit my goals",
+    "target": 0,
+    "predicted": 0,
+    "key": "study"
+  },
+  {
+    "model": "adapter",
+    "q": "还要提交什么申请材料",
+    "target": 1,
+    "predicted": 1,
+    "key": "study"
+  },
+  {
+    "model": "adapter",
+    "q": "Which application forms should I prepare",
+    "target": 1,
+    "predicted": 1,
+    "key": "study"
+  },
+  {
+    "model": "adapter",
+    "q": "上学要花一大笔钱吗",
+    "target": 2,
+    "predicted": 2,
+    "key": "study"
+  },
+  {
+    "model": "adapter",
+    "q": "Can I afford to study abroad",
+    "target": 2,
+    "predicted": 2,
+    "key": "study"
+  },
+  {
+    "model": "adapter",
+    "q": "以后想在国外安家，需要想什么",
+    "target": 0,
+    "predicted": 0,
+    "key": "move"
+  },
+  {
+    "model": "adapter",
+    "q": "How do I plan for a new home overseas",
+    "target": 0,
+    "predicted": 2,
+    "key": "move"
+  },
+  {
+    "model": "adapter",
+    "q": "还没收到签证结果怎么办",
+    "target": 1,
+    "predicted": 1,
+    "key": "move"
+  },
+  {
+    "model": "adapter",
+    "q": "My residence permit decision is pending",
+    "target": 1,
+    "predicted": 1,
+    "key": "move"
+  },
+  {
+    "model": "adapter",
+    "q": "搬过去人生地不熟怎么办",
+    "target": 2,
+    "predicted": 2,
+    "key": "move"
+  },
+  {
+    "model": "adapter",
+    "q": "How do I build a support network in a new place",
+    "target": 2,
+    "predicted": 2,
+    "key": "move"
+  },
+  {
+    "model": "adapter",
+    "q": "怎么确定他对我有好感",
+    "target": 0,
+    "predicted": 0,
+    "key": "love"
+  },
+  {
+    "model": "adapter",
+    "q": "Can I tell if she likes me",
+    "target": 0,
+    "predicted": 2,
+    "key": "love"
+  },
+  {
+    "model": "adapter",
+    "q": "分开后还能重新开始吗",
+    "target": 1,
+    "predicted": 2,
+    "key": "love"
+  },
+  {
+    "model": "adapter",
+    "q": "Can we reconnect after a breakup",
+    "target": 1,
+    "predicted": 1,
+    "key": "love"
+  },
+  {
+    "model": "adapter",
+    "q": "我们一直有矛盾",
+    "target": 2,
+    "predicted": 2,
+    "key": "love"
+  },
+  {
+    "model": "adapter",
+    "q": "We keep arguing about little things",
+    "target": 2,
+    "predicted": 2,
+    "key": "love"
+  },
+  {
+    "model": "adapter",
+    "q": "我们几岁结婚",
+    "target": 0,
+    "predicted": 0,
+    "key": "marriage"
+  },
+  {
+    "model": "adapter",
+    "q": "When should we get married",
+    "target": 0,
+    "predicted": 0,
+    "key": "marriage"
+  },
+  {
+    "model": "adapter",
+    "q": "想婚前谈谈日子怎么过",
+    "target": 1,
+    "predicted": 1,
+    "key": "marriage"
+  },
+  {
+    "model": "adapter",
+    "q": "What should we agree on before getting married",
+    "target": 1,
+    "predicted": 1,
+    "key": "marriage"
+  },
+  {
+    "model": "adapter",
+    "q": "我们会离婚吗",
+    "target": 2,
+    "predicted": 2,
+    "key": "marriage"
+  },
+  {
+    "model": "adapter",
+    "q": "Are we about to divorce",
+    "target": 2,
+    "predicted": 2,
+    "key": "marriage"
+  },
+  {
+    "model": "adapter",
+    "q": "我能当经理吗",
+    "target": 0,
+    "predicted": 0,
+    "key": "career"
+  },
+  {
+    "model": "adapter",
+    "q": "Will I make manager this year",
+    "target": 0,
+    "predicted": 2,
+    "key": "career"
+  },
+  {
+    "model": "adapter",
+    "q": "想辞职找下家",
+    "target": 1,
+    "predicted": 1,
+    "key": "career"
+  },
+  {
+    "model": "adapter",
+    "q": "Is it time to look for a new job",
+    "target": 1,
+    "predicted": 1,
+    "key": "career"
+  },
+  {
+    "model": "adapter",
+    "q": "应聘要准备什么",
+    "target": 2,
+    "predicted": 2,
+    "key": "career"
+  },
+  {
+    "model": "adapter",
+    "q": "How should I prepare for an interview",
+    "target": 2,
+    "predicted": 2,
+    "key": "career"
+  },
+  {
+    "model": "adapter",
+    "q": "每月收入都花光了",
+    "target": 0,
+    "predicted": 0,
+    "key": "money"
+  },
+  {
+    "model": "adapter",
+    "q": "My paycheck disappears every month",
+    "target": 0,
+    "predicted": 0,
+    "key": "money"
+  },
+  {
+    "model": "adapter",
+    "q": "买基金能赚钱么",
+    "target": 1,
+    "predicted": 1,
+    "key": "money"
+  },
+  {
+    "model": "adapter",
+    "q": "Could I turn a profit trading shares",
+    "target": 1,
+    "predicted": 1,
+    "key": "money"
+  },
+  {
+    "model": "adapter",
+    "q": "合租的钱怎么算",
+    "target": 2,
+    "predicted": 2,
+    "key": "money"
+  },
+  {
+    "model": "adapter",
+    "q": "How should roommates split bills",
+    "target": 2,
+    "predicted": 2,
+    "key": "money"
+  }
+]

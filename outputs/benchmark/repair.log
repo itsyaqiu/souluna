@@ -1,0 +1,32 @@
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from outputs/benchmark/selected/adapters.safetensors
+╭─ [1mmlx_lm.lora[0m ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           [1mwork/qwen4[0m                                                                                        │
+│    type            [1mlora · 8 layers · rank 8[0m                                                                          │
+│    dataset         [1moutputs/benchmark/repair[0m                                                                          │
+│    optimizer       [1madam · lr 6.0e-06[0m                                                                                 │
+│    batch · iters   [1m3 · 46[0m                                                                                            │
+│    max seq         [1m384[0m                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.091% (3.670M/4022.468M)
+  [1miter   train_loss     tok/s     tokens[0m
+     1    [1mval[0m [1m2.801[0m    4.19s
+     4    [1m0.642 ▼[0m    [1m   22[0m      0.1k
+     8    [1m0.067 ▼[0m    [1m   14[0m      0.1k
+    12    [1m0.599 ▲[0m    [1m   23[0m      0.2k
+    16    [1m0.542 ▼[0m    [1m   21[0m      0.3k
+    20    [1m0.593 ▲[0m    [1m   21[0m      0.4k
+    23    [1mval[0m [1m2.805[0m    3.98s
+  [1msave[0m  0000023_adapters.safetensors
+    24    [1m0.661 ▲[0m    [1m   23[0m      0.4k
+    28    [1m0.508 ▼[0m    [1m   23[0m      0.5k
+    32    [1m1.185 ▲[0m    [1m   32[0m      0.6k
+    36    [1m0.586 ▼[0m    [1m   23[0m      0.7k
+    40    [1m0.645 ▲[0m    [1m   22[0m      0.8k
+    44    [1m0.495 ▼[0m    [1m   21[0m      0.9k
+    46    [1mval[0m [1m2.732[0m    3.97s
+    46    [1m1.055 ▲[0m    [1m   30[0m      0.9k
+  [1msave[0m  0000046_adapters.safetensors
+[1mtrain[0m ██████████████████████████████ [1m100%[0m · [1m   46[0m/46

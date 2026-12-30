@@ -1,0 +1,26 @@
+#!/bin/sh
+# Checks that need no model weights. Same steps locally and on GitHub Actions.
+set -eu
+cd "$(dirname "$0")"
+PY=${PYTHON:-python3}
+export PYTHONDONTWRITEBYTECODE=1
+A=outputs/Souluna
+T=$(mktemp -d);trap 'rm -rf "$T"' EXIT
+echo '== knowledge matches its sources'
+cp $A/src/classics.json "$T/classics.json"
+$PY $A/knowledge/build.py
+cmp $A/src/classics.json "$T/classics.json" || { echo 'classics.json was out of date. Commit the rebuilt file.';exit 1; }
+echo '== RAG library'
+(cd outputs/rag-v3 && $PY check.py)
+echo '== answer engine'
+(cd $A/model/synthesis && $PY test_bind.py && $PY test_engine.py)
+echo '== app logic'
+cd $A/src
+node test-new-topics.cjs
+node test-context.cjs
+echo '== page build'
+cp ../index.html "$T/index.html"
+node build.cjs
+cmp ../index.html "$T/index.html" || { echo 'index.html was out of date. Commit the rebuilt file.';exit 1; }
+[ "${SKIP_BROWSER:-}" ] || node test-offline.cjs
+echo 'ALL PASS'

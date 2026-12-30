@@ -1,0 +1,33 @@
+Counter({'astro': 8, 'bazi': 8, 'tarot': 8, 'pair': 8, 'timing': 8, 'cross': 8, 'correct': 8, 'follow': 8}) 48 16
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from outputs/Souluna/model/adapter/adapters.safetensors
+╭─ [1mmlx_lm.lora[0m ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           [1mwork/qwen4[0m                                                                                        │
+│    type            [1mlora · 8 layers · rank 8[0m                                                                          │
+│    dataset         [1moutputs/benchmark/data[0m                                                                            │
+│    optimizer       [1madam · lr 8.0e-06[0m                                                                                 │
+│    batch · iters   [1m2 · 32[0m                                                                                            │
+│    max seq         [1m384[0m                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.091% (3.670M/4022.468M)
+  [1miter   train_loss     tok/s     tokens[0m
+     1    [1mval[0m [1m3.215[0m    4.45s
+     4    [1m2.511 ▼[0m    [1m   75[0m      0.2k
+     8    [1mval[0m [1m3.006[0m    4.32s
+     8    [1m3.077 ▲[0m    [1m   77[0m      0.5k
+  [1msave[0m  0000008_adapters.safetensors
+    12    [1m2.027 ▼[0m    [1m   79[0m      0.7k
+    16    [1mval[0m [1m2.903[0m    4.32s
+    16    [1m2.940 ▲[0m    [1m   85[0m      1.0k
+  [1msave[0m  0000016_adapters.safetensors
+    20    [1m2.892 ▼[0m    [1m   88[0m      1.3k
+    24    [1mval[0m [1m2.848[0m    4.48s
+    24    [1m2.756 ▼[0m    [1m   95[0m      1.5k
+  [1msave[0m  0000024_adapters.safetensors
+    28    [1m2.696 ▼[0m    [1m   77[0m      1.8k
+    32    [1mval[0m [1m2.803[0m    4.40s
+    32    [1m2.743 ▲[0m    [1m  107[0m      2.2k
+  [1msave[0m  0000032_adapters.safetensors
+[1mtrain[0m ██████████████████████████████ [1m100%[0m · [1m   32[0m/32

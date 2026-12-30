@@ -1,0 +1,266 @@
+{
+  "adapter": {
+    "hits": 21,
+    "stable_correct": 6,
+    "rows": [
+      {
+        "q": "总部让我接替驻巴黎的同事半年，应问清哪些条件？",
+        "target": 1,
+        "picks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "q": "Head office wants me to cover for a colleague in Paris for six months. What should I clarify?",
+        "target": 1,
+        "picks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "q": "房租和学费几乎花掉所有积蓄，这个硕士还负担得起吗？",
+        "target": 2,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "Rent and fees would eat up my savings. Is this master's affordable?",
+        "target": 2,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "搬到悉尼以后，周末没人能聊聊天怎么办？",
+        "target": 2,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "How can I meet people after settling in Sydney?",
+        "target": 2,
+        "picks": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "q": "她会主动给我带咖啡，这是对我有意思吗？",
+        "target": 0,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "She brings me coffee. Is that a sign of attraction?",
+        "target": 0,
+        "picks": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "q": "想在婚礼前谈谈以后谁照顾老人，怎么开口？",
+        "target": 1,
+        "picks": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "q": "Before the wedding I want to discuss caring for our parents. How do I start?",
+        "target": 1,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "老板要选新组长，怎么让他看到我能带人？",
+        "target": 0,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "My boss is picking a team lead. How do I show I can lead?",
+        "target": 0,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "我和同居对象应该按收入比例付房租吗？",
+        "target": 2,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "Should my partner and I split rent in proportion to our incomes?",
+        "target": 2,
+        "picks": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "repaired": {
+    "hits": 22,
+    "stable_correct": 6,
+    "rows": [
+      {
+        "q": "总部让我接替驻巴黎的同事半年，应问清哪些条件？",
+        "target": 1,
+        "picks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "q": "Head office wants me to cover for a colleague in Paris for six months. What should I clarify?",
+        "target": 1,
+        "picks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "q": "房租和学费几乎花掉所有积蓄，这个硕士还负担得起吗？",
+        "target": 2,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "Rent and fees would eat up my savings. Is this master's affordable?",
+        "target": 2,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "搬到悉尼以后，周末没人能聊聊天怎么办？",
+        "target": 2,
+        "picks": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "q": "How can I meet people after settling in Sydney?",
+        "target": 2,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "她会主动给我带咖啡，这是对我有意思吗？",
+        "target": 0,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "She brings me coffee. Is that a sign of attraction?",
+        "target": 0,
+        "picks": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "q": "想在婚礼前谈谈以后谁照顾老人，怎么开口？",
+        "target": 1,
+        "picks": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "q": "Before the wedding I want to discuss caring for our parents. How do I start?",
+        "target": 1,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "老板要选新组长，怎么让他看到我能带人？",
+        "target": 0,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "My boss is picking a team lead. How do I show I can lead?",
+        "target": 0,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "我和同居对象应该按收入比例付房租吗？",
+        "target": 2,
+        "picks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "q": "Should my partner and I split rent in proportion to our incomes?",
+        "target": 2,
+        "picks": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

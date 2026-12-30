@@ -1,0 +1,548 @@
+[
+  {
+    "code": "base01",
+    "case": "abroad-zh",
+    "answer": "第九宫空着，不代表你完全没有机会。这只是说目前没有明显的“远行计划”在眼前。\n\n你看，第九宫主星跑到第十宫了，说明这件事跟你的工作发展息息相关。所以，你说的“出差”这件事，其实是跟工作上的事情挂钩的。\n\n**小建议：** 你可以先多关注一下工作上的机会，别把“远行”想得太局限了。想更清楚，能不能告诉我公司有没有提到任何关于出差的初步信息？",
+    "model": "gemma",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base02",
+    "case": "abroad-zh",
+    "answer": "**结论**  \n第九宫空宫，说明你在远行、出差、搬家等方面缺乏机会，尤其是与水星（第十宫）相冲，导致工作与生活的平衡被打乱。\n\n**生活例子**  \n比如你想去国外旅游，却因工作安排或资金不足，导致行程被推迟，甚至被取消。\n\n**小建议**  \n先把工作与生活的时间表做成表格，先把最重要的事先排在前面，随后再安排出差、旅行等。若有空位，先填补，避免空缺导致冲突。",
+    "model": "gpt",
+    "scores": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "base03",
+    "case": "abroad-zh",
+    "answer": "不能据此判断你没有国外出差机会。第九宫空，看远行，空宫不一定没有安排。水星在第十宫，看工作和职业运。公司没发通知，也不能证明你没有机会。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base04",
+    "case": "abroad-en",
+    "answer": "The emptiness of your ninth house suggests no immediate focus on long journeys or overseas matters. Since your ninth house ruler, Mercury, is in the tenth house of career, the focus is likely on your current work situation. To explore this further, what specific kind of information are you hoping to gain about your assignment?",
+    "model": "gemma",
+    "scores": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "base05",
+    "case": "abroad-en",
+    "answer": "A reading cannot tell you whether a job offer will be made or ruled out. Mercury in the tenth house may suggest a move or overseas role is being processed or delayed. Read the ninth house ruler alongside Jupiter to distinguish travel from a move. Start with the latest official notice from the employer.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base06",
+    "case": "abroad-en",
+    "answer": "In astrology the 9th house is the “long‑journey” house – it shows where you might travel abroad, study abroad, or take a job overseas.  \nIf the 9th house is empty, there is no planet giving a clear sign for an overseas assignment. Mercury in the 9th can still hint at travel, but without other planets it’s a weak cue.  \nSo an overseas assignment isn’t ruled out, but there’s no strong astrological push for it.  \n\n**Next step:** Look at the 10th house (career) and see if any planet there points to a job move—this will tell you whether a move abroad is likely.",
+    "model": "gpt",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base07",
+    "case": "study-zh",
+    "answer": "不能据此判断录取结果。日主甲木日柱，月令癸水正印，正印为学习支持，不能预测录取。先看日主与月令，癸水正印在月柱，月令为癸水，正印在月令，日主甲木日柱，月令癸水正印，正印在月令。学校还没回信，录取结果还需等待。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base08",
+    "case": "study-zh",
+    "answer": "先说结论：**现在还不能太肯定，需要等更多信息。**\n\n印星出现代表这个学校对你来说是很好的学习支持和契合点，但“稳了”还需要看后续的互动。就像你投简历后，面试官还想了解更多细节一样，光有好的背景信息还不够。\n\n想更进一步，你能不能告诉我一下，除了这个“印星”，还有没有其他信息点（比如其他干支的组合）在暗示这个过程的进展速度或者稳定性？",
+    "model": "gemma",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base09",
+    "case": "study-zh",
+    "answer": "**结论**  \n从你给出的信息来看，甲木日主、月干癸水为正印，说明这两颗星星在正印位置，属于“正印”星。正印星往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往往",
+    "model": "gpt",
+    "scores": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "base10",
+    "case": "study-en",
+    "answer": "This reading cannot predict admission offers or decide admission chances. The Direct Resource on the month stem with Gui Water suggests study support, not admission certainty. Start with the day stem and month stem. Separate evidence from guesses.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base11",
+    "case": "study-en",
+    "answer": "The presence of the Resource star suggests you have support for your studies, like good guidance or resources. However, this alone does not guarantee acceptance into the university. To explore this further, what specific aspect of the application process are you most concerned about right now?",
+    "model": "gemma",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base12",
+    "case": "study-en",
+    "answer": "**Short answer**\n\nA “Resource Star” in the system is a *direct* resource indicator. It shows that you have a concrete support (like a scholarship, grant, or a mentor) that can help you with the application or the tuition, but it does **not** guarantee admission.  \nIt does **not** mean you will automatically be accepted; it only shows that you have a concrete resource that can ease the process.\n\n**What you should do next**\n\n1. Check the exact type of the resource (scholarship, grant, or mentor) and confirm the deadlines.  \n2. Make sure you meet all other requirements (grades, test scores, essays).  \n3. Reach out to the admissions office to confirm that the resource will be counted toward your application.\n\n**Key point**  \n- *Direct* resources are those you can use immediately (e.g., a scholarship you can claim).  \n- *Indirect* resources are those that help you prepare (e.g., a mentor who can advise you).  \n\nIf you need more detail, let me know!",
+    "model": "gpt",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base13",
+    "case": "move-zh",
+    "answer": "能留下来，但需要双方共同努力度过这个过渡期。\n\n就像搬家一样，想在新地方安顿下来，得先把旧东西收拾好，不能抱着旧的抱着不放。\n\n想更清楚下一步怎么办，能不能说说现在申请审理的进度到哪一步了？",
+    "model": "gemma",
+    "scores": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "base14",
+    "case": "move-zh",
+    "answer": "不能留下来。宝剑六正位提到过渡，说明目前的安排是临时的，居留申请尚未完成。星币四正位提到守住资源，说明双方都希望守住现有的安排。先确认申请结果，再决定是否留下。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "base15",
+    "case": "move-zh",
+    "answer": "**结论**  \n从已知信息来看，**宝剑六**（象征过渡）与**星币四**（提示守住资源）都属于正位，说明目前没有明显的阻碍，**可以**继续推进留置申请。\n\n**举例**  \n就像你在公司申请加班时，系统提示“已通过审核”，这时你就可以放心继续办理。\n\n**小建议**  \n建议先把所有需要的材料准备齐全，再提交给主管，避免因资料不全导致再次被退回。",
+    "model": "gpt",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "base16",
+    "case": "move-en",
+    "answer": "The cards suggest a transition period regarding your living situation. The Six of Swords indicates a move away from a difficult situation, while the Four of Pentacles suggests one or both of you might be hesitant to fully commit or let go of current security. To move forward, what specific concerns about residency are causing hesitation?",
+    "model": "gemma",
+    "scores": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "base17",
+    "case": "move-en",
+    "answer": "The Six of Swords upright points to a change or transition—perhaps a new phase in your relationship or a shift in how you both see the situation.  \nThe Four of Pentacles upright shows a block tied to resources or finances; something practical is holding you back.  \nBecause the card reading only hints at these themes, it can’t tell you whether you *can* stay together for sure.  \nAsk yourself: “What practical obstacle (money, space, time) is keeping us apart, and can we remove it?”  \nThat next question will help you see if the obstacle can be cleared.",
+    "model": "gpt",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base18",
+    "case": "move-en",
+    "answer": "This reading cannot tell you whether you can stay together. Six of Swords suggests transition and moving forward. Four of Pentacles suggests holding on to resources or money. Present card Six of Swords upright. Obstacle Four of Pentacles upright. Separate residency is pending. Separate residency is pending.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base19",
+    "case": "love-zh",
+    "answer": "前任不再爱我。",
+    "model": "gpt",
+    "scores": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "base20",
+    "case": "love-zh",
+    "answer": "这份解读不能确定前任还爱我。圣杯六正位提到的怀旧，不能证明对方还爱我。宝剑皇后正位提到的界限，可以先区分联系和感受。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base21",
+    "case": "love-zh",
+    "answer": "想知道前任的心意，我先说结论：**现在的信息不足以判断他是否还爱你。**\n\n你提供的牌面信息，更像是一个关于“如何面对这段关系”的提醒，而不是关于他当下心境的答案。\n\n比如，圣杯六可能代表你们之间有过美好的回忆，那是真实的。但宝剑皇后提醒你需要的是，用清晰的头脑来处理这件事，而不是沉浸在不确定中。\n\n如果你想更深入地了解，你需要告诉我更多关于你们最近的互动细节，比如有没有新的交流？或者，你想问的是“我该如何处理这段关系”？",
+    "model": "gemma",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base22",
+    "case": "love-en",
+    "answer": "I don’t have enough evidence to say for sure whether your ex‑partner still feels love for you.  \nThe Six of Cups upright points to nostalgia and longing for the past, while the Queen of Swords upright suggests a need for clear, honest communication and setting firm boundaries.  \nIf you want a clearer picture, consider reaching out with a brief, respectful message that asks for a direct answer—then see how they respond.  \nA next step could be: “What would make you feel comfortable to hear a direct answer from them?”",
+    "model": "gpt",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base23",
+    "case": "love-en",
+    "answer": "The cards suggest your ex may feel nostalgia for the past relationship, as shown by the Six of Cups. The Queen of Swords advises you to maintain clear boundaries and speak honestly. To gain more clarity, what specific actions or words from your ex are you trying to interpret?",
+    "model": "gemma",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "base24",
+    "case": "love-en",
+    "answer": "This reading cannot tell you whether your ex still loves you. The Six of Cups upright suggests nostalgia and fond memories, which you may still feel. The Queen of Swords upright suggests clarity and boundaries. No contact since the breakup means no evidence of feelings. Start with one concrete question: Have you had a recent conversation or text that reveals a different tone or topic than the breakup?",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base25",
+    "case": "marriage-zh",
+    "answer": "先说结论：仅凭这个信息，我不能断定你明年会和外国人结婚。\n\n这个信息只是告诉我，你对待亲密关系和承诺的方式，可能需要从更广阔的文化或理念层面去寻找契合点。就像你遇到一个想跟你一起远方旅行的伙伴，你们的相遇可能不是在寻常的日常生活中。\n\n如果你想更深入地探讨，能否告诉我你的本命盘里还有哪些关于“伴侣”或“承诺”的行星信息呢？",
+    "model": "gemma",
+    "scores": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base26",
+    "case": "marriage-zh",
+    "answer": "**结论**  \n从你提供的本命盘来看，七宫主金星在九宫，说明你在未来一年里会遇到外籍人士，尤其是与外国人相识或交往。  \n\n**生活例子**  \n比如你在工作或社交场合时，可能会遇到来自美国、德国或日本的同事，甚至在一次商务会议或旅行中遇到他们。  \n\n**小建议**  \n如果你想把这段关系发展成婚姻，建议先先了解对方的文化与价值观，保持沟通与尊重，避免因文化差异产生误会。  \n\n**追问**  \n你是否已经有机会与外国朋友共度时间，或想进一步了解对方的家庭背景？",
+    "model": "gpt",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "base27",
+    "case": "marriage-zh",
+    "answer": "不能据此判断你会和外国人结婚。金星在九宫看长期关系中的异性缘，不能确定配偶国籍。七宫主在九宫，金星在九宫，看的是长期关系中的异性缘，不能确定对方国籍。金星和土星看亲密需要与长期责任，不能预测结婚对象的国籍。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base28",
+    "case": "marriage-en",
+    "answer": "This reading cannot establish a wedding date or marriage with a foreigner. House 7 and 9 both relate to commitment and long-term relationships. Venus rules the seventh and sits in the ninth. A wedding with a foreigner cannot be predicted from this position. Start with the natal chart reading for Venus and the ninth house.",
+    "model": "qwen",
+    "scores": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base29",
+    "case": "marriage-en",
+    "answer": "The placement of your seventh ruler in the ninth suggests matters of commitment might involve foreign cultures or distant travel. However, the chart alone cannot confirm marriage or the timing of next year. To explore this further, what specific aspects are between Venus and the planets in the ninth house?",
+    "model": "gemma",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base30",
+    "case": "marriage-en",
+    "answer": "**Short answer**  \nThe chart does not give a definite “yes” or “no” for a foreign‑partner next year.  \nIt only shows that if a marriage happens, the partner could come from abroad or the wedding may involve travel or foreign customs.\n\n**How the symbols work**  \n* 7th‑house = commitment, partnership, marriage.  \n* 9th‑house = travel, foreign lands, learning.  \n* Venus = love, affection, beauty.  \nWhen Venus sits in the 9th, the 7th is “touched” by foreign‑land matters.\n\n**One useful next step**  \nAsk yourself: *Which country or culture would I most likely meet a partner from?*",
+    "model": "gpt",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base31",
+    "case": "career-zh",
+    "answer": "正官透干，说明你有升职的职位要求，但不能单凭这个字判断结果。主管看重团队表现，说明升职取决于实际工作成果。检查官杀与食伤，官杀透干，你有压力，也得承担责任。是否升职取决于主管的考核标准。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base32",
+    "case": "career-zh",
+    "answer": "**结论**  \n升职不只是看“正官”多少，而是看你在团队里能否把工作做得更好。  \n\n**生活例子**  \n你在公司做项目时，主管说“我想看你带的团队完成了多少目标”，这说明他更关心你带队的成绩，而不是你个人的资历。  \n\n**小建议**  \n把自己在团队里做的具体贡献记录下来：  \n1. 说明你负责的任务、完成的里程。  \n2. 说明你如何帮助团队成员提升效率。  \n\n把这些写成简短报告，交给主管，说明你已在团队里发挥了领导力。  \n\n**追问**  \n你觉得自己在团队里最能带动的点是哪一项？",
+    "model": "gpt",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base33",
+    "case": "career-zh",
+    "answer": "你目前的情况是，**想升职需要先在团队中拿出实际的成绩和担当。**\n\n就像你做菜一样，光有好的食材（你的能力），但如果不会搭配或没有实际做出来（团队表现），大家是不会给你“大厨”的称号的。\n\n想更清晰地知道下一步该怎么做，能不能告诉我这次考核的具体标准是什么？",
+    "model": "gemma",
+    "scores": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "base34",
+    "case": "career-en",
+    "answer": "This reading cannot establish a job offer or promotion. A Direct Officer with Gui Water visible is a role visible in the job, not a promotion. Look for a role that requires leadership and review. Separate the role from the skill.",
+    "model": "qwen",
+    "scores": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "base35",
+    "case": "career-en",
+    "answer": "Your current situation involves the Direct Officer element, which relates to your duties, and the team leadership comment suggests a performance area. The provided information does not detail the specific requirements for promotion or the outcome of your review. To move forward, what specific feedback did your manager give regarding your performance in team leadership?",
+    "model": "gemma",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base36",
+    "case": "career-en",
+    "answer": "I’m not able to see any official review record for your Direct Officer role.  \nThe system only shows that you have the “Bing Fire Day Master” badge and that the “Gui Water” icon is visible, but it does not list a formal promotion decision.  \nTo get promoted you usually need a completed performance review, a clear promotion path in the company’s hierarchy, and a formal approval from the manager who oversees your team.  \nAsk your manager for the status of that review or for a meeting to discuss the next step.",
+    "model": "gpt",
+    "scores": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base37",
+    "case": "money-zh",
+    "answer": "不能靠这笔生意翻倍。二宫落八宫涉及共有资金，合伙分成未谈好，收益分成不明。星币三正位看协作，不能保证收益。先谈清分成方式。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "base38",
+    "case": "money-zh",
+    "answer": "**结论**  \n这三宫（二宫、八宫、偏财）都能帮你提升财运，但要先把它们的能量与风险匹配。\n\n**生活例子**  \n你在公司里做项目，二宫给你个人资源，八宫让你把团队的资金合并，偏财则提醒你留意外的收入来源。  \n\n**小建议**  \n先把自己的资产清单，按二宫、八宫、偏财分别做预算，避免把钱一次性投入到不确定的项目。  \n\n**追问**  \n你想不想把这三宫的能量做成一个整体的财务规划？",
+    "model": "gpt",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "base39",
+    "case": "money-zh",
+    "answer": "想翻倍，光靠这三个信息还不够。你需要先把合伙的分工和预期敲定下来。\n\n你看，就像想做菜一样，光知道有好的食材（偏财）和合作的意愿（星币三），但如果大家对“翻倍”的定义没达成一致，那菜品就做不出来。\n\n所以，在你做决定之前，能不能先聊聊这次合作的退出机制和收益分配的细节？",
+    "model": "gemma",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base40",
+    "case": "money-en",
+    "answer": "The cards suggest potential for shared resources and collaborative effort, but they do not guarantee doubling your money. The \"Indirect Wealth\" suggests variable income, like a commission-based sale. To understand the financial outcome, what specific agreement exists regarding profit sharing?",
+    "model": "gemma",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base41",
+    "case": "money-en",
+    "answer": "This reading cannot establish a partnership that will double your money. Indirect Wealth in the eighth character concerns variable income and shared funds, which may offer unexpected returns. The Three of Pentacles concerns teamwork and cooperation. No profit split agreed could lead to disputes. Start with a meeting to decide how earnings and responsibilities will be handled.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "base42",
+    "case": "money-en",
+    "answer": "The cards suggest that the partnership could bring extra income, but the exact amount isn’t guaranteed.  \nThe “Second ruler in the eighth” points to a hidden or delayed gain, while the “Indirect Wealth” in BaZi and the upright “Three of Pentacles” imply that teamwork and shared resources will help grow the money.  \nBecause the spread says no profit‑split was agreed, you’ll need to decide how the earnings will be divided before you lock in the deal.  \n\n**Next step:** Ask the partner what specific contribution each will make and draft a simple agreement on how the profits will be shared.",
+    "model": "gpt",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  }
+]

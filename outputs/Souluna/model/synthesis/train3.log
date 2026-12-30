@@ -1,0 +1,37 @@
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from outputs/Souluna/model/synthesis/adapter/adapters.safetensors
+╭─ [1mmlx_lm.lora[0m ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           [1mwork/gemma[0m                                                                                        │
+│    type            [1mlora · 6 layers · rank 8[0m                                                                          │
+│    dataset         [1moutputs/Souluna/model/synthesis/grounded[0m                                                          │
+│    optimizer       [1madam · lr 1.4e-05[0m                                                                                 │
+│    batch · iters   [1m2 · 30[0m                                                                                            │
+│    max seq         [1m384[0m                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.035% (2.589M/7463.013M)
+  [1miter   train_loss     tok/s     tokens[0m
+     1    [1mval[0m [1m3.389[0m    3.32s
+     2    [1m3.393 ▼[0m    [1m   80[0m      0.2k
+     4    [1m3.185 ▼[0m    [1m   76[0m      0.4k
+     6    [1m3.171 ▼[0m    [1m   84[0m      0.6k
+     8    [1m3.271 ▲[0m    [1m   88[0m      0.7k
+    10    [1mval[0m [1m3.158[0m    3.17s
+    10    [1m2.932 ▼[0m    [1m   82[0m      0.9k
+  [1msave[0m  0000010_adapters.safetensors
+    12    [1m2.914 ▼[0m    [1m   82[0m      1.1k
+    14    [1m2.871 ▼[0m    [1m   87[0m      1.3k
+    16    [1m2.773 ▼[0m    [1m   83[0m      1.5k
+    18    [1m3.078 ▲[0m    [1m   75[0m      1.7k
+    20    [1mval[0m [1m3.103[0m    3.19s
+    20    [1m2.898 ▼[0m    [1m   78[0m      1.8k
+  [1msave[0m  0000020_adapters.safetensors
+    22    [1m2.401 ▼[0m    [1m   84[0m      2.0k
+    24    [1m1.651 ▼[0m    [1m   83[0m      2.2k
+    26    [1m1.392 ▼[0m    [1m   78[0m      2.4k
+    28    [1m1.667 ▲[0m    [1m   84[0m      2.6k
+    30    [1mval[0m [1m3.667[0m    3.17s
+    30    [1m1.395 ▼[0m    [1m   81[0m      2.8k
+  [1msave[0m  0000030_adapters.safetensors
+[1mtrain[0m ██████████████████████████████ [1m100%[0m · [1m   30[0m/30

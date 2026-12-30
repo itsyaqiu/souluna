@@ -1,0 +1,36 @@
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from outputs/Souluna/model/synthesis/fourth/adapters.safetensors
+╭─ [1mmlx_lm.lora[0m ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           [1mwork/gemma[0m                                                                                        │
+│    type            [1mlora · 6 layers · rank 8[0m                                                                          │
+│    dataset         [1moutputs/Souluna/model/synthesis/seven[0m                                                             │
+│    optimizer       [1madam · lr 9.0e-06[0m                                                                                 │
+│    batch · iters   [1m2 · 24[0m                                                                                            │
+│    max seq         [1m896[0m                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.035% (2.589M/7463.013M)
+  [1miter   train_loss     tok/s     tokens[0m
+     1    [1mval[0m [1m2.775[0m    5.07s
+     2    [1m2.710 ▼[0m    [1m   65[0m      0.2k
+     4    [1m2.690 ▼[0m    [1m   65[0m      0.5k
+     6    [1mval[0m [1m2.655[0m    4.96s
+     6    [1m2.661 ▼[0m    [1m   65[0m      0.7k
+  [1msave[0m  0000006_adapters.safetensors
+     8    [1m2.760 ▲[0m    [1m   64[0m      0.9k
+    10    [1m2.570 ▼[0m    [1m   70[0m      1.2k
+    12    [1mval[0m [1m2.521[0m    4.94s
+    12    [1m2.756 ▲[0m    [1m   71[0m      1.4k
+  [1msave[0m  0000012_adapters.safetensors
+    14    [1m2.577 ▼[0m    [1m   63[0m      1.6k
+    16    [1m2.403 ▼[0m    [1m   64[0m      1.8k
+    18    [1mval[0m [1m2.438[0m    4.98s
+    18    [1m2.341 ▼[0m    [1m   67[0m      2.0k
+  [1msave[0m  0000018_adapters.safetensors
+    20    [1m2.193 ▼[0m    [1m   62[0m      2.3k
+    22    [1m2.595 ▲[0m    [1m   62[0m      2.4k
+    24    [1mval[0m [1m2.391[0m    4.99s
+    24    [1m2.119 ▼[0m    [1m   62[0m      2.7k
+  [1msave[0m  0000024_adapters.safetensors
+[1mtrain[0m ██████████████████████████████ [1m100%[0m · [1m   24[0m/24

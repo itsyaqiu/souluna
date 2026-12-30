@@ -1,0 +1,626 @@
+[
+ [
+  "愚人",
+  "Fool",
+  "怎样低成本试一次？",
+  "What small experiment feels safe?",
+  "短期试岗",
+  "a short job trial"
+ ],
+ [
+  "魔术师",
+  "Magician",
+  "手头哪项资源今天就能用？",
+  "Which tool can you use today?",
+  "作品演示",
+  "a portfolio demo"
+ ],
+ [
+  "女祭司",
+  "High Priestess",
+  "哪条信息还有待验证？",
+  "What still needs checking?",
+  "未写明的岗位期待",
+  "unwritten job expectations"
+ ],
+ [
+  "皇后",
+  "Empress",
+  "谁也能分担照料？",
+  "Who could share the care?",
+  "培养新人",
+  "mentoring a newcomer"
+ ],
+ [
+  "皇帝",
+  "Emperor",
+  "哪条规则保护了双方？",
+  "Which rule protects both sides?",
+  "决策权限",
+  "decision authority"
+ ],
+ [
+  "教皇",
+  "Hierophant",
+  "哪条惯例仍值得保留？",
+  "Which custom is worth keeping?",
+  "导师的建议",
+  "a mentor's advice"
+ ],
+ [
+  "恋人",
+  "Lovers",
+  "你最不愿牺牲什么？",
+  "Which value matters most?",
+  "岗位和价值观的匹配",
+  "fit between values and role"
+ ],
+ [
+  "战车",
+  "Chariot",
+  "怎样判断该加速还是停下？",
+  "When should you slow down?",
+  "项目里程碑",
+  "a project milestone"
+ ],
+ [
+  "力量",
+  "Strength",
+  "能否先说出感受再行动？",
+  "Can you name the feeling first?",
+  "压力下的回应",
+  "responses to pressure"
+ ],
+ [
+  "隐士",
+  "Hermit",
+  "独处结束后想找谁谈谈？",
+  "Who could you talk to afterwards?",
+  "独立研究时间",
+  "independent research time"
+ ],
+ [
+  "命运之轮",
+  "Wheel of Fortune",
+  "哪件事仍在你掌控中？",
+  "What can you still influence?",
+  "岗位变化周期",
+  "role changes"
+ ],
+ [
+  "正义",
+  "Justice",
+  "同一标准能否适用于双方？",
+  "Would the same rule work both ways?",
+  "考核标准",
+  "performance criteria"
+ ],
+ [
+  "倒吊人",
+  "Hanged Man",
+  "这段等待何时应结束？",
+  "When should the wait end?",
+  "延期项目",
+  "a delayed project"
+ ],
+ [
+  "死神",
+  "Death",
+  "哪个旧安排可以正式结束？",
+  "What arrangement has run its course?",
+  "岗位交接",
+  "a role handover"
+ ],
+ [
+  "节制",
+  "Temperance",
+  "哪个小调整能让节奏持续？",
+  "What adjustment would help?",
+  "跨团队协调",
+  "cross-team coordination"
+ ],
+ [
+  "恶魔",
+  "Devil",
+  "什么即时回报让你难以离开？",
+  "Which reward keeps you hooked?",
+  "加班文化",
+  "overtime culture"
+ ],
+ [
+  "高塔",
+  "Tower",
+  "哪个关键假设需要重查？",
+  "What premise needs checking?",
+  "组织变化",
+  "organizational change"
+ ],
+ [
+  "星星",
+  "Star",
+  "哪个进展值得记录？",
+  "What progress can you record?",
+  "职业信心",
+  "career confidence"
+ ],
+ [
+  "月亮",
+  "Moon",
+  "哪些是事实哪些是推测？",
+  "What is fact and what is inference?",
+  "模糊指令",
+  "unclear instructions"
+ ],
+ [
+  "太阳",
+  "Sun",
+  "哪个成果可以分享？",
+  "What achievement can you share?",
+  "可见的成果",
+  "visible achievements"
+ ],
+ [
+  "审判",
+  "Judgement",
+  "过去的经验支持什么改变？",
+  "What change does experience suggest?",
+  "复盘反馈",
+  "review feedback"
+ ],
+ [
+  "世界",
+  "World",
+  "怎样才算真正完成？",
+  "What would count as done?",
+  "项目收尾",
+  "project closure"
+ ],
+ [
+  "权杖一",
+  "Ace of Wands",
+  "最小的启动动作是什么？",
+  "What is the smallest first step?",
+  "新提案",
+  "a proposal"
+ ],
+ [
+  "权杖二",
+  "Two of Wands",
+  "两条路径各需要什么？",
+  "What does each path require?",
+  "发展路线",
+  "career paths"
+ ],
+ [
+  "权杖三",
+  "Three of Wands",
+  "哪个外部条件尚未就绪？",
+  "Which condition is missing?",
+  "外部机会",
+  "external opportunities"
+ ],
+ [
+  "权杖四",
+  "Four of Wands",
+  "谁值得一起庆祝？",
+  "Who could celebrate with you?",
+  "团队庆功",
+  "team recognition"
+ ],
+ [
+  "权杖五",
+  "Five of Wands",
+  "争论背后的共同目标是什么？",
+  "What goal do you share?",
+  "资源竞争",
+  "competing demands"
+ ],
+ [
+  "权杖六",
+  "Six of Wands",
+  "没有表扬时怎样衡量进步？",
+  "How do you measure progress privately?",
+  "绩效认可",
+  "performance recognition"
+ ],
+ [
+  "权杖七",
+  "Seven of Wands",
+  "哪条底线值得坚持？",
+  "Which boundary matters?",
+  "方案答辩",
+  "defending a plan"
+ ],
+ [
+  "权杖八",
+  "Eight of Wands",
+  "哪个消息需要先确认？",
+  "What needs confirmation?",
+  "交付节奏",
+  "delivery speed"
+ ],
+ [
+  "权杖九",
+  "Nine of Wands",
+  "怎样安排下一次休息？",
+  "When can you rest?",
+  "疲劳积累",
+  "accumulated fatigue"
+ ],
+ [
+  "权杖十",
+  "Ten of Wands",
+  "什么任务可以交出去？",
+  "What can you hand over?",
+  "工作量分配",
+  "workload allocation"
+ ],
+ [
+  "权杖侍从",
+  "Page of Wands",
+  "想先学哪项技能？",
+  "Which skill interests you?",
+  "探索新技能",
+  "exploring a skill"
+ ],
+ [
+  "权杖骑士",
+  "Knight of Wands",
+  "什么能帮助你坚持？",
+  "What would sustain your effort?",
+  "出差节奏",
+  "travel demands"
+ ],
+ [
+  "权杖王后",
+  "Queen of Wands",
+  "怎样表达自己的优势？",
+  "How can you express your strengths?",
+  "公开发言",
+  "public speaking"
+ ],
+ [
+  "权杖国王",
+  "King of Wands",
+  "谁的意见尚未听到？",
+  "Who has yet to speak?",
+  "授权范围",
+  "delegation"
+ ],
+ [
+  "圣杯一",
+  "Ace of Cups",
+  "什么感受需要表达？",
+  "What needs expression?",
+  "工作热情",
+  "work enthusiasm"
+ ],
+ [
+  "圣杯二",
+  "Two of Cups",
+  "双方分别付出了什么？",
+  "What does each side contribute?",
+  "搭档协作",
+  "working in pairs"
+ ],
+ [
+  "圣杯三",
+  "Three of Cups",
+  "谁能提供真诚反馈？",
+  "Who offers honest feedback?",
+  "团队归属",
+  "team belonging"
+ ],
+ [
+  "圣杯四",
+  "Four of Cups",
+  "哪个邀请值得重新考虑？",
+  "Which offer merits another look?",
+  "被忽略的机会",
+  "a missed opportunity"
+ ],
+ [
+  "圣杯五",
+  "Five of Cups",
+  "还保留着哪些支持？",
+  "What support remains?",
+  "受挫反馈",
+  "setback feedback"
+ ],
+ [
+  "圣杯六",
+  "Six of Cups",
+  "现在与当年有何不同？",
+  "What has changed?",
+  "过去的经验",
+  "prior experience"
+ ],
+ [
+  "圣杯七",
+  "Seven of Cups",
+  "哪个选项有现实依据？",
+  "Which option has evidence behind it?",
+  "岗位选择过多",
+  "too many options"
+ ],
+ [
+  "圣杯八",
+  "Eight of Cups",
+  "继续留下需要什么改变？",
+  "What would need to change for you to stay?",
+  "离职动机",
+  "motives for leaving"
+ ],
+ [
+  "圣杯九",
+  "Nine of Cups",
+  "你真正想体验什么？",
+  "What experience do you want?",
+  "满意度",
+  "job satisfaction"
+ ],
+ [
+  "圣杯十",
+  "Ten of Cups",
+  "大家怎样定义幸福？",
+  "How does each person define happiness?",
+  "团队价值",
+  "team values"
+ ],
+ [
+  "圣杯侍从",
+  "Page of Cups",
+  "怎样发出轻松的邀请？",
+  "How could you make a simple invitation?",
+  "创意草案",
+  "a creative draft"
+ ],
+ [
+  "圣杯骑士",
+  "Knight of Cups",
+  "哪个行动能兑现心意？",
+  "Which action would show care?",
+  "理想职位",
+  "an ideal role"
+ ],
+ [
+  "圣杯王后",
+  "Queen of Cups",
+  "哪些感受属于自己？",
+  "Which feelings are yours?",
+  "情绪劳动",
+  "emotional labor"
+ ],
+ [
+  "圣杯国王",
+  "King of Cups",
+  "如何既诚实又平和？",
+  "How can you be honest and calm?",
+  "团队情绪管理",
+  "team morale"
+ ],
+ [
+  "宝剑一",
+  "Ace of Swords",
+  "哪条证据最关键？",
+  "What evidence matters most?",
+  "决策依据",
+  "decision evidence"
+ ],
+ [
+  "宝剑二",
+  "Two of Swords",
+  "还缺什么信息？",
+  "What information is missing?",
+  "两难选择",
+  "a dilemma"
+ ],
+ [
+  "宝剑三",
+  "Three of Swords",
+  "怎样给难过留出空间？",
+  "How can you make space for sadness?",
+  "负面评语",
+  "negative feedback"
+ ],
+ [
+  "宝剑四",
+  "Four of Swords",
+  "哪项任务可以暂停，好给身体留出休息或恢复的空档？",
+  "Which task can pause to protect a real recovery break?",
+  "恢复时间",
+  "recovery time"
+ ],
+ [
+  "宝剑五",
+  "Five of Swords",
+  "赢下争论会损失什么？",
+  "What might winning cost?",
+  "竞争代价",
+  "competitive costs"
+ ],
+ [
+  "宝剑六",
+  "Six of Swords",
+  "什么能帮助过渡？",
+  "What would ease the transition?",
+  "转岗支持",
+  "transition support"
+ ],
+ [
+  "宝剑七",
+  "Seven of Swords",
+  "哪项约定需要透明？",
+  "Which agreement needs transparency?",
+  "保密职责",
+  "confidentiality"
+ ],
+ [
+  "宝剑八",
+  "Eight of Swords",
+  "哪条限制可以验证？",
+  "Which constraint can you test?",
+  "权限限制",
+  "access limits"
+ ],
+ [
+  "宝剑九",
+  "Nine of Swords",
+  "哪个担忧能拆成小任务？",
+  "What concern can become a small task?",
+  "工作反刍",
+  "work rumination"
+ ],
+ [
+  "宝剑十",
+  "Ten of Swords",
+  "什么事情可以停止重复？",
+  "What can you stop repeating?",
+  "项目终止",
+  "project termination"
+ ],
+ [
+  "宝剑侍从",
+  "Page of Swords",
+  "信息源可靠吗？",
+  "Is the source reliable?",
+  "调查方法",
+  "research methods"
+ ],
+ [
+  "宝剑骑士",
+  "Knight of Swords",
+  "说出口前需要核对什么？",
+  "What should you verify first?",
+  "紧急任务",
+  "urgent tasks"
+ ],
+ [
+  "宝剑王后",
+  "Queen of Swords",
+  "如何清晰表达拒绝？",
+  "How can you say no clearly?",
+  "书面边界",
+  "written boundaries"
+ ],
+ [
+  "宝剑国王",
+  "King of Swords",
+  "什么证据会让你改主意？",
+  "What would change your mind?",
+  "审查流程",
+  "review processes"
+ ],
+ [
+  "星币一",
+  "Ace of Pentacles",
+  "哪个条件需要落实？",
+  "What condition needs securing?",
+  "新工作条件",
+  "new job terms"
+ ],
+ [
+  "星币二",
+  "Two of Pentacles",
+  "哪件事优先？",
+  "What comes first?",
+  "并行任务",
+  "parallel tasks"
+ ],
+ [
+  "星币三",
+  "Three of Pentacles",
+  "谁负责验收？",
+  "Who checks the result?",
+  "技能互补",
+  "complementary skills"
+ ],
+ [
+  "星币四",
+  "Four of Pentacles",
+  "需要多少储备才安心？",
+  "What reserve feels sufficient?",
+  "资源保留",
+  "resource retention"
+ ],
+ [
+  "星币五",
+  "Five of Pentacles",
+  "哪些费用、工具或物资超出个人承受范围？哪里能借用或获得补助？",
+  "Which costs or missing supplies could be covered by shared equipment or a subsidy?",
+  "可获得的支持",
+  "available support"
+ ],
+ [
+  "星币六",
+  "Six of Pentacles",
+  "交换条件清楚吗？",
+  "Are expectations clear?",
+  "报酬公平",
+  "fair compensation"
+ ],
+ [
+  "星币七",
+  "Seven of Pentacles",
+  "何时复盘投入？",
+  "When will you review progress?",
+  "项目评估",
+  "project evaluation"
+ ],
+ [
+  "星币八",
+  "Eight of Pentacles",
+  "怎样取得具体反馈？",
+  "How can you get specific feedback?",
+  "专业训练",
+  "skill training"
+ ],
+ [
+  "星币九",
+  "Nine of Pentacles",
+  "哪项独立能力最珍贵？",
+  "Which skill supports independence?",
+  "独立工作能力",
+  "independent work"
+ ],
+ [
+  "星币十",
+  "Ten of Pentacles",
+  "长期目标是否一致？",
+  "Do long-term goals align?",
+  "组织传承",
+  "institutional continuity"
+ ],
+ [
+  "星币侍从",
+  "Page of Pentacles",
+  "今天能完成哪项练习？",
+  "What can you practice today?",
+  "实习机会",
+  "an internship"
+ ],
+ [
+  "星币骑士",
+  "Knight of Pentacles",
+  "哪个流程值得简化？",
+  "Which process could be simpler?",
+  "例行任务",
+  "routine work"
+ ],
+ [
+  "星币王后",
+  "Queen of Pentacles",
+  "如何给自己留出时间？",
+  "How can you make time for yourself?",
+  "工作生活安排",
+  "work-life arrangements"
+ ],
+ [
+  "星币国王",
+  "King of Pentacles",
+  "除了数字还重视什么？",
+  "What else do you value?",
+  "管理责任",
+  "management duties"
+ ]
+]

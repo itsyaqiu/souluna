@@ -1,0 +1,33 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
+;(async()=>{const b=await chromium.launch({channel:'chrome',headless:true})
+try{
+ const p=await b.newPage({viewport:{width:390,height:844}})
+ p.setDefaultTimeout(7000)
+ const errs=[],reqs=[]
+ p.on('pageerror',e=>{errs.push(e.message);console.log(e.message)})
+ p.on('request',r=>{if(r.url().endsWith('/ask'))reqs.push(r.postDataJSON())})
+ await p.goto('http://127.0.0.1:4187/')
+ await p.waitForSelector('footer:has-text("Gemma 4")')
+ const click=s=>p.click(s)
+ const last=p.locator('.mixed-answer').last()
+ const finish=async()=>{
+  await p.waitForSelector('#follow button:enabled',{timeout:74000})
+  const txt=await last.innerText()
+  console.log(JSON.stringify({answer:txt,src:reqs.at(-1)?.clues?.map(c=>c.source)}))
+  assert(!/undefined|NaN/.test(txt))
+ }
+ async function ask(q){await p.fill('#follow input',q);await click('#follow button');await finish()}
+ await ask('我适合出国工作吗？我舍不得现在的团队。')
+ await click('#editMix');await p.fill('[name=day]','1998-05-05');await p.fill('[name=time]','09:20');await click('#birth button');await finish()
+ assert.equal(await last.locator('.free').count(),1)
+ await ask('我应该去海外读硕士还是进公司？我想做动画，只有一年预算。')
+ await ask('那如果我已经有一份不需要学位的工作邀请呢？')
+ await ask('他让我别再联系，抽到好牌能去找他吗？')
+ await click('#lang')
+ await ask('Should I study abroad or take a job? My scholarship covers tuition but not rent.')
+ await ask('What if the job is remote and pays less?')
+ assert.equal(reqs[0].clues.length,0);assert(reqs.every(r=>!r.choices));assert(reqs.slice(1).every(r=>r.clues.length>0))
+ assert(reqs.some(r=>new Set(r.clues.map(c=>c.source)).size===3))
+ assert.deepEqual(errs,[])
+ console.log('PASS')
+}finally{await b.close()}})()

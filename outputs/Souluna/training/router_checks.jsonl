@@ -1,0 +1,30 @@
+{"question": "圣杯五倒过来怎么解释", "expected": "tarot", "predicted": "tarot"}
+{"question": "Should I read this card reversed", "expected": "tarot", "predicted": "tarot"}
+{"question": "上海的夏令时是几点跳过", "expected": "calendar", "predicted": "calendar"}
+{"question": "Was daylight saving active", "expected": "calendar", "predicted": "calendar"}
+{"question": "日主地支的藏干是什么", "expected": "bazi", "predicted": "bazi"}
+{"question": "Which hidden stems belong to my day pillar", "expected": "bazi", "predicted": "luck"}
+{"question": "几岁开始走第一步大运", "expected": "luck", "predicted": "luck"}
+{"question": "How long is my luck cycle", "expected": "luck", "predicted": "luck"}
+{"question": "八字合婚看哪些地方", "expected": "match", "predicted": "match"}
+{"question": "Explain my spouse palace", "expected": "match", "predicted": "match"}
+{"question": "驿马在年柱是怎么查的", "expected": "stars", "predicted": "stars"}
+{"question": "Do I have the peach blossom star", "expected": "stars", "predicted": "stars"}
+{"question": "八字调候怎么选喜用神", "expected": "pattern", "predicted": "pattern"}
+{"question": "What is a balancing element", "expected": "pattern", "predicted": "pattern"}
+{"question": "上升星座能说明什么", "expected": "astro", "predicted": "calendar"}
+{"question": "How do I find my ascendant", "expected": "astro", "predicted": "synastry"}
+{"question": "第七宫主跑到第十宫有什么含义", "expected": "ruler", "predicted": "ruler"}
+{"question": "Which planet is my chart ruler", "expected": "ruler", "predicted": "ruler"}
+{"question": "两个人的比较盘怎么看", "expected": "synastry", "predicted": "synastry"}
+{"question": "Read our synastry overlay", "expected": "synastry", "predicted": "synastry"}
+{"question": "戴维森跟组合盘有何不同", "expected": "composite", "predicted": "composite"}
+{"question": "Is a Davison the same as a composite", "expected": "composite", "predicted": "composite"}
+{"question": "行运木星经过太阳", "expected": "transit", "predicted": "transit"}
+{"question": "What if transiting Saturn hits twice", "expected": "transit", "predicted": "transit"}
+{"question": "日返盘的地点应该选哪里", "expected": "solar", "predicted": "solar"}
+{"question": "Which location for my solar return", "expected": "solar", "predicted": "solar"}
+{"question": "推运月亮的次限月相", "expected": "progress", "predicted": "progress"}
+{"question": "What is a progressed Moon", "expected": "progress", "predicted": "progress"}
+{"question": "请帮我删除记录", "expected": "dialogue", "predicted": "dialogue"}
+{"question": "Can you switch language for this reading", "expected": "dialogue", "predicted": "dialogue"}

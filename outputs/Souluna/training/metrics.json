@@ -1,0 +1,12 @@
+{
+  "examples": {
+    "train": 2620,
+    "validation": 340,
+    "test": 300
+  },
+  "blind": 1502,
+  "router_train_rows": 5384,
+  "router_unique": 4795,
+  "correct": 27,
+  "checks": 30
+}

@@ -1,0 +1,17 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert')
+;(async()=>{const b=await chromium.launch({channel:'chrome',headless:true})
+try{let p=await b.newPage();p.setDefaultTimeout(6000)
+await p.goto('file://'+process.cwd()+'/outputs/Souluna/index.html')
+await p.fill('textarea','定居');await p.click('#draw')
+async function ask(q,expected){
+ await p.fill('#follow input',q);await p.click('#follow button')
+ const row=p.locator('#chat > :last-child')
+ assert((await row.textContent()).includes('topic.'+expected+'.tarot'),q)
+}
+await ask('我们居留还在等审批','move');await ask('那我们能留下来吗？','move')
+await p.click('#lang')
+await ask('Our residency is pending','move');await ask('So can we stay there together?','move')
+await ask('Will this partnership double my money?','money')
+assert(await p.locator('#chat > :last-child').evaluate(el=>!el.textContent.includes('topic.love.')))
+console.log('follow test OK')
+}finally{await b.close()}})()

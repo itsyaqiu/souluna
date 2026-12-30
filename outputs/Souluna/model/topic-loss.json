@@ -1,0 +1,12 @@
+{
+  "previous": {
+    "questions": 14,
+    "tokens": 294,
+    "loss": 3.0403850970625066
+  },
+  "adapter": {
+    "questions": 14,
+    "tokens": 294,
+    "loss": 3.1354706952361022
+  }
+}

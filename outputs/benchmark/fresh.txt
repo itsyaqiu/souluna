@@ -1,0 +1,7 @@
+abroad|1|总部让我接替驻巴黎的同事半年，应问清哪些条件？|Head office wants me to cover for a colleague in Paris for six months. What should I clarify?
+study|2|房租和学费几乎花掉所有积蓄，这个硕士还负担得起吗？|Rent and fees would eat up my savings. Is this master's affordable?
+move|2|搬到悉尼以后，周末没人能聊聊天怎么办？|How can I meet people after settling in Sydney?
+love|0|她会主动给我带咖啡，这是对我有意思吗？|She brings me coffee. Is that a sign of attraction?
+marriage|1|想在婚礼前谈谈以后谁照顾老人，怎么开口？|Before the wedding I want to discuss caring for our parents. How do I start?
+career|0|老板要选新组长，怎么让他看到我能带人？|My boss is picking a team lead. How do I show I can lead?
+money|2|我和同居对象应该按收入比例付房租吗？|Should my partner and I split rent in proportion to our incomes?

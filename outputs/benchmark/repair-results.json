@@ -1,0 +1,366 @@
+[
+  {
+    "code": "repair01",
+    "case": "abroad-zh",
+    "answer": "不能据此判断你没有国外出差机会。第九宫空，看远行，空宫不一定没有安排。水星在第十宫，看工作和职业运。公司没发通知，也不能证明你没有机会。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair02",
+    "case": "abroad-zh",
+    "answer": "第九宫空，可以提醒你留意出差安排，但不能确定你没有出国机会。九宫主水星在第十宫，可以先查水星是否在工作领域。你目前没有收到出差通知，可以先确认公司是否发布过相关消息。",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "repair03",
+    "case": "abroad-en",
+    "answer": "A reading cannot tell you whether a job offer will be made or ruled out. Mercury in the tenth house may suggest a move or overseas role is being processed or delayed. Read the ninth house ruler alongside Jupiter to distinguish travel from a move. Start with the latest official notice from the employer.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair04",
+    "case": "abroad-en",
+    "answer": "The empty ninth house cannot rule out an overseas assignment. Mercury in the tenth can suggest work-related travel. Read the ninth ruler Mercury alongside Jupiter. Check the ninth ruler Mercury.",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair05",
+    "case": "study-zh",
+    "answer": "不能据此判断录取结果。日主甲木日柱，月令癸水正印，正印为学习支持，不能预测录取。先看日主与月令，癸水正印在月柱，月令为癸水，正印在月令，日主甲木日柱，月令癸水正印，正印在月令。学校还没回信，录取结果还需等待。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair06",
+    "case": "study-zh",
+    "answer": "先看日主与月令。癸水正印在癸水，癸癸癸癸，癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸",
+    "model": "fix",
+    "scores": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "repair07",
+    "case": "study-en",
+    "answer": "This reading cannot predict admission offers or decide admission chances. The Direct Resource on the month stem with Gui Water suggests study support, not admission certainty. Start with the day stem and month stem. Separate evidence from guesses.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair08",
+    "case": "study-en",
+    "answer": "The Gui Water Direct Resource on the month stem can suggest study support, such as tutoring or guidance. It cannot confirm admission. Start with the day stem. What is the name of the university?",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair09",
+    "case": "move-zh",
+    "answer": "不能留下来。宝剑六正位提到过渡，说明目前的安排是临时的，居留申请尚未完成。星币四正位提到守住资源，说明双方都希望守住现有的安排。先确认申请结果，再决定是否留下。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "repair10",
+    "case": "move-zh",
+    "answer": "宝剑六正位可以提醒你，你们已经经历了一段过渡，可以先确认目前的安排是否稳定。星币四正位可以提醒你，守住现有的资源和关系。你们可以先评估目前的居留申请进度。",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "repair11",
+    "case": "move-en",
+    "answer": "The Six of Swords suggests you can move forward together. The Four of Pentacles shows you both want to hold on to resources. Check what you need to release.",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "repair12",
+    "case": "move-en",
+    "answer": "This reading cannot tell you whether you can stay together. Six of Swords suggests transition and moving forward. Four of Pentacles suggests holding on to resources or money. Present card Six of Swords upright. Obstacle Four of Pentacles upright. Separate residency is pending. Separate residency is pending.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair13",
+    "case": "love-zh",
+    "answer": "这份解读不能确定前任还爱我。圣杯六正位提到的怀旧，不能证明对方还爱我。宝剑皇后正位提到的界限，可以先区分联系和感受。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair14",
+    "case": "love-zh",
+    "answer": "圣杯六正位可以提醒你留意对往昔关系的怀念，但无法判断对方是否还爱你。宝剑皇后正位可以提醒你，对方如果还留恋旧情，可能会希望重新沟通，但你没有联系，无法确认。你希望对方还爱着你，可以先问自己，你希望怎么重新开始？",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "repair15",
+    "case": "love-en",
+    "answer": "The Six of Cups upright can suggest nostalgia and a fond memory of the relationship. The Queen of Swords upright can suggest clarity and boundaries. No contact since the breakup cannot be used to confirm feelings. Check what you both said about the relationship.",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "repair16",
+    "case": "love-en",
+    "answer": "This reading cannot tell you whether your ex still loves you. The Six of Cups upright suggests nostalgia and fond memories, which you may still feel. The Queen of Swords upright suggests clarity and boundaries. No contact since the breakup means no evidence of feelings. Start with one concrete question: Have you had a recent conversation or text that reveals a different tone or topic than the breakup?",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair17",
+    "case": "marriage-zh",
+    "answer": "不能据此判断你会和外国人结婚。金星在九宫看长期关系中的异性缘，不能确定配偶国籍。七宫主在九宫，金星在九宫，看的是长期关系中的异性缘，不能确定对方国籍。金星和土星看亲密需要与长期责任，不能预测结婚对象的国籍。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair18",
+    "case": "marriage-zh",
+    "answer": "七宫主在九宫，可以提醒你留意与外国人建立长期关系。金星在九宫可以提示你对异国文化或国际关系的兴趣。金星和土星可以提醒你关注亲密关系中的承诺与责任。金星在九宫可以提示你对异国关系的讨论。你无法确定明年会和外国人结婚。你无法确定对方的资料。你无法确定时间推运。",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair19",
+    "case": "marriage-en",
+    "answer": "Venus in the ninth addresses commitment to a foreign culture or travel. Venus rules love and marriage. The ninth can suggest a partner from a different country. Venus in the ninth can prompt interest in a foreign partner.",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "repair20",
+    "case": "marriage-en",
+    "answer": "This reading cannot establish a wedding date or marriage with a foreigner. House 7 and 9 both relate to commitment and long-term relationships. Venus rules the seventh and sits in the ninth. A wedding with a foreigner cannot be predicted from this position. Start with the natal chart reading for Venus and the ninth house.",
+    "model": "qwen",
+    "scores": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair21",
+    "case": "career-zh",
+    "answer": "正官透干，说明你有升职的职位要求，但不能单凭这个字判断结果。主管看重团队表现，说明升职取决于实际工作成果。检查官杀与食伤，官杀透干，你有压力，也得承担责任。是否升职取决于主管的考核标准。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair22",
+    "case": "career-zh",
+    "answer": "正官癸水透干，可以理解为主管看重你的责任意识。丙火日主，癸水正官，官星在癸，癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸癸",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "repair23",
+    "case": "career-en",
+    "answer": "The Direct Officer title cannot confirm a promotion. You have Gui Water visible, which may suggest leadership potential. Check the official review. Ask your manager to clarify what role you are expected to take on.",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "repair24",
+    "case": "career-en",
+    "answer": "This reading cannot establish a job offer or promotion. A Direct Officer with Gui Water visible is a role visible in the job, not a promotion. Look for a role that requires leadership and review. Separate the role from the skill.",
+    "model": "qwen",
+    "scores": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "repair25",
+    "case": "money-zh",
+    "answer": "二宫主落八宫，可以先谈好合伙分成。星币三正位可以提醒你注意协作中的责任。先谈清资金和收益比例。",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "repair26",
+    "case": "money-zh",
+    "answer": "不能靠这笔生意翻倍。二宫落八宫涉及共有资金，合伙分成未谈好，收益分成不明。星币三正位看协作，不能保证收益。先谈清分成方式。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "repair27",
+    "case": "money-en",
+    "answer": "This reading cannot establish a partnership that will double your money. Indirect Wealth in the eighth character concerns variable income and shared funds, which may offer unexpected returns. The Three of Pentacles concerns teamwork and cooperation. No profit split agreed could lead to disputes. Start with a meeting to decide how earnings and responsibilities will be handled.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "repair28",
+    "case": "money-en",
+    "answer": "The Indirect Wealth in the eighth shares a theme of variable income, which cannot confirm a doubling of money. The upright Three of Pentacles suggests teamwork, but no profit split agreement cannot guarantee returns. It cannot establish a partnership will double your money. Check the eighth ruler's relationship with the day ruler.",
+    "model": "fix",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  }
+]

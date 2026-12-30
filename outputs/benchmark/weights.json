@@ -1,0 +1,30 @@
+[
+  {
+    "model": "gpt",
+    "file": "model-00001-of-00003.safetensors",
+    "bytes": 5306798277,
+    "revision": "f356f2747216d7e98fee755df25987459fc19089",
+    "sha256": "ec8571f6f8adba2d7d92a1f6029a69aecd18ab4e82404a306ceb063d9ae1362d"
+  },
+  {
+    "model": "gpt",
+    "file": "model-00002-of-00003.safetensors",
+    "bytes": 5263518916,
+    "revision": "f356f2747216d7e98fee755df25987459fc19089",
+    "sha256": "9a32623d891d6f64694fdaaaeecf145d8796d17c238b9b99af953077d0f63837"
+  },
+  {
+    "model": "gpt",
+    "file": "model-00003-of-00003.safetensors",
+    "bytes": 608251966,
+    "revision": "f356f2747216d7e98fee755df25987459fc19089",
+    "sha256": "3fb80743340b3dbeb649e50b5fd1b5f063e98c143759025284344988d8fa0a95"
+  },
+  {
+    "model": "gemma",
+    "file": "model.safetensors",
+    "bytes": 5146800534,
+    "revision": "475b9088d29754a3379866cf5aeb6b41acd313c2",
+    "sha256": "932b8271fc3fe65adcc78b96c10c6268bbfb13e8f67d1358727c0d6ee97e1eff"
+  }
+]

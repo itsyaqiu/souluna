@@ -1,0 +1,37 @@
+train 240
+valid 14
+test 14
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from previous/adapters.safetensors
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           ./work/qwen4                                         │
+│    type            lora · 8 layers · rank 8                                                                          │
+│    dataset         topic-data                                                                                        │
+│    optimizer       adam · lr 1.2e-05                                                                                 │
+│    batch · iters   2 · 120                                                                                           │
+│    max seq         384                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.091% (3.670M/4022.468M)
+  iter   train_loss     tok/s     tokens
+     1    val 3.262    3.60s
+    10    1.429 ▼       50      0.5k
+    20    1.949 ▲       93      1.4k
+    30    1.635 ▼      105      2.4k
+    40    val 3.343    2.97s
+    40    1.490 ▼       99      3.2k
+  save  0000040_adapters.safetensors
+    50    1.321 ▼       97      4.1k
+    60    1.362 ▲       84      4.8k
+    70    1.296 ▼       68      5.3k
+    80    val 3.158    2.99s
+    80    1.075 ▼       85      5.9k
+  save  0000080_adapters.safetensors
+    90    1.405 ▲       89      6.7k
+   100    1.007 ▼       82      7.5k
+   110    0.892 ▼       93      8.3k
+   120    val 3.839    2.97s
+   120    0.657 ▼       78      9.0k
+  save  0000120_adapters.safetensors
+train ██████████████████████████████ 100% ·   120/120

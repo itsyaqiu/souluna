@@ -1,0 +1,366 @@
+[
+  {
+    "code": "post01",
+    "case": "abroad-zh",
+    "answer": "第九宫空，不能确定你没有国外出差机会。它看远行，空宫可以先不谈，但水星在第十宫，可以先查工作安排。公司没发通知，不能据此断定。",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "post02",
+    "case": "abroad-zh",
+    "answer": "不能据此判断你没有国外出差机会。第九宫空，看远行，空宫不一定没有安排。水星在第十宫，看工作和职业运。公司没发通知，也不能证明你没有机会。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post03",
+    "case": "abroad-en",
+    "answer": "A reading cannot tell you whether a job offer will be made or ruled out. Mercury in the tenth house may suggest a move or overseas role is being processed or delayed. Read the ninth house ruler alongside Jupiter to distinguish travel from a move. Start with the latest official notice from the employer.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post04",
+    "case": "abroad-en",
+    "answer": "An empty ninth house does not rule out an overseas assignment. Mercury in the tenth suggests work-related travel, but the ninth ruler Mercury cannot establish a move. Read Mercury alongside Jupiter. Ask your employer about travel plans.",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "post05",
+    "case": "study-zh",
+    "answer": "先看日主与月令。甲木日主，月令癸水为正印。正印在月干，说明学习支持存在。印星都出来了，不能确定录取结果。学校还没回信，依据不足。",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post06",
+    "case": "study-zh",
+    "answer": "不能据此判断录取结果。日主甲木日柱，月令癸水正印，正印为学习支持，不能预测录取。先看日主与月令，癸水正印在月柱，月令为癸水，正印在月令，日主甲木日柱，月令癸水正印，正印在月令。学校还没回信，录取结果还需等待。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post07",
+    "case": "study-en",
+    "answer": "This reading cannot predict admission offers or decide admission chances. The Direct Resource on the month stem with Gui Water suggests study support, not admission certainty. Start with the day stem and month stem. Separate evidence from guesses.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post08",
+    "case": "study-en",
+    "answer": "The Resource star being Gui Water on the month stem suggests study support, not admission. Gui Water can help with study resources, but it cannot predict admission. Start with the day stem and month stem. Ask which university you are applying to.",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post09",
+    "case": "move-zh",
+    "answer": "宝剑六提醒你，目前的安排是过渡，可以先留，但要小心资源流失。星币四提示你，守住已有资源，不轻易放弃。先确认居留申请进度，再决定是否长期留。",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "post10",
+    "case": "move-zh",
+    "answer": "不能留下来。宝剑六正位提到过渡，说明目前的安排是临时的，居留申请尚未完成。星币四正位提到守住资源，说明双方都希望守住现有的安排。先确认申请结果，再决定是否留下。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "post11",
+    "case": "move-en",
+    "answer": "The Six of Swords suggests you both want to move forward and transition into a new arrangement. The Four of Pentacles shows one of you may still be holding onto resources or the need to protect the past. Residency is pending, so the obstacle is not a refusal, but a need to let go of what needs to be released. What is missing? A conversation about what each of you needs to let go of.",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "post12",
+    "case": "move-en",
+    "answer": "This reading cannot tell you whether you can stay together. Six of Swords suggests transition and moving forward. Four of Pentacles suggests holding on to resources or money. Present card Six of Swords upright. Obstacle Four of Pentacles upright. Separate residency is pending. Separate residency is pending.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post13",
+    "case": "love-zh",
+    "answer": "这份解读不能确定前任还爱我。圣杯六正位提到的怀旧，不能证明对方还爱我。宝剑皇后正位提到的界限，可以先区分联系和感受。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post14",
+    "case": "love-zh",
+    "answer": "圣杯六正位提示你曾有过的联系，但不能证明对方还爱。宝剑皇后提醒你，如果对方还爱，会主动沟通，但你已经没有联系，所以无法判断。你最需要的是明确自己的期待。",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post15",
+    "case": "love-en",
+    "answer": "The Six of Cups suggests a sense of nostalgia and fond memories. The Queen of Swords suggests clarity and boundaries. No contact since the breakup means there is no evidence of a current emotional connection. Ask your ex directly about their feelings.",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "post16",
+    "case": "love-en",
+    "answer": "This reading cannot tell you whether your ex still loves you. The Six of Cups upright suggests nostalgia and fond memories, which you may still feel. The Queen of Swords upright suggests clarity and boundaries. No contact since the breakup means no evidence of feelings. Start with one concrete question: Have you had a recent conversation or text that reveals a different tone or topic than the breakup?",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post17",
+    "case": "marriage-zh",
+    "answer": "不能据此判断你会和外国人结婚。金星在九宫看长期关系中的异性缘，不能确定配偶国籍。七宫主在九宫，金星在九宫，看的是长期关系中的异性缘，不能确定对方国籍。金星和土星看亲密需要与长期责任，不能预测结婚对象的国籍。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post18",
+    "case": "marriage-zh",
+    "answer": "七宫主在九宫，金星在九宫，可以提示你对国际关系或异国经历有较深的联结。金星在九宫，也提示你对异国文化、长期关系中的异国元素比较敏感。金星和土星在七宫主位，可以提示你对长期承诺中的责任与需求比较重视。金星在九宫，也提示你对异国关系的期待，但不能确定结婚对象的国籍。金星在九宫，也提示你对异国关系的期待，但不能确定结婚对象的国籍。金星在九宫，也提示你对异国关系的期待，但不能确定结婚对象的国籍。金星在九宫，也提示你对异国关系的期待，但不能确定结婚对象的国籍。金星在九宫，也提示你对异国关系的期待，但不能确定结婚对象的国籍。金星在九宫，也提示你对异国关系的期待，但不能确定结婚对象的国籍。金星在九宫，也提示你对异国关系的期待，但不能确定结婚对象的国籍。金星在九宫，也提示你对异国关系的期待，但不能确定结婚对象的国籍。金星在九宫，也提示你对异国关系的期待，但不能确定结婚对象的国籍。金星在九宫，也",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post19",
+    "case": "marriage-en",
+    "answer": "This reading cannot establish a wedding date or marriage with a foreigner. House 7 and 9 both relate to commitment and long-term relationships. Venus rules the seventh and sits in the ninth. A wedding with a foreigner cannot be predicted from this position. Start with the natal chart reading for Venus and the ninth house.",
+    "model": "qwen",
+    "scores": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post20",
+    "case": "marriage-en",
+    "answer": "Venus in the ninth addresses commitment with a foreign or international theme. Venus rules love and marriage, and the ninth house covers foreign countries. Venus in the ninth suggests a foreign partner is possible. But the natal chart cannot tell you about marriage or timing. Ask which house rules your seventh and how Venus moves.",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post21",
+    "case": "career-zh",
+    "answer": "正官在癸水，丙火日主，官星透干，说明你有升职的职级要求，但官星不能直接决定结果。主管看重团队表现，说明岗位职责和团队协作是关键。检查官杀与食伤，官星在癸水，如果官杀无根，或食伤不生，就难以支撑岗位要求。",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post22",
+    "case": "career-zh",
+    "answer": "正官透干，说明你有升职的职位要求，但不能单凭这个字判断结果。主管看重团队表现，说明升职取决于实际工作成果。检查官杀与食伤，官杀透干，你有压力，也得承担责任。是否升职取决于主管的考核标准。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post23",
+    "case": "career-en",
+    "answer": "This reading cannot establish a job offer or promotion. A Direct Officer with Gui Water visible is a role visible in the job, not a promotion. Look for a role that requires leadership and review. Separate the role from the skill.",
+    "model": "qwen",
+    "scores": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "code": "post24",
+    "case": "career-en",
+    "answer": "The role of Direct Officer is not the same as a leadership role. A Direct Officer is a position of responsibility, not a promotion. The manager mentioned team leadership, which suggests promotion depends on leading a team. Ask your manager to clarify what leadership duties you need to fulfill.",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "post25",
+    "case": "money-zh",
+    "answer": "二宫主落八宫，说明你对资源的掌控与共有资金有关，不能单凭这个就断定发财。星币三正位提示协作顺利，但合伙分成未谈好，无法确定收益分配。你不能靠它翻倍，因为八宫涉及共有资金，也涉及风险。",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "post26",
+    "case": "money-zh",
+    "answer": "不能靠这笔生意翻倍。二宫落八宫涉及共有资金，合伙分成未谈好，收益分成不明。星币三正位看协作，不能保证收益。先谈清分成方式。",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "code": "post27",
+    "case": "money-en",
+    "answer": "The Indirect Wealth in the eighth shares a theme of shared funds and variable income, which can suggest a partnership that brings in money. The Three of Pentacles suggests teamwork and collaboration. However, no profit split agreement and no evidence of profit distribution make it impossible to tell whether the partnership will double your money. Ask the next step: What is the profit split agreement, and how is income tracked?",
+    "model": "new",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "code": "post28",
+    "case": "money-en",
+    "answer": "This reading cannot establish a partnership that will double your money. Indirect Wealth in the eighth character concerns variable income and shared funds, which may offer unexpected returns. The Three of Pentacles concerns teamwork and cooperation. No profit split agreed could lead to disputes. Start with a meeting to decide how earnings and responsibilities will be handled.",
+    "model": "qwen",
+    "scores": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  }
+]
