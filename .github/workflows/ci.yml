@@ -25,3 +25,24 @@ jobs:
       - run: npm ci
         working-directory: outputs/Souluna/src
       - run: ./ci.sh
+  # Publishes the page without the AI. Only a version that passed the checks goes online.
+  site:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir site && cp outputs/Souluna/index.html site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: publish
+        uses: actions/deploy-pages@v5

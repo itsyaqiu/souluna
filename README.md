@@ -2,7 +2,9 @@
 
 Souluna is a bilingual web app for exploring BaZi (Four Pillars), Western astrology and Tarot. Ask a question in Chinese or English and it answers in plain, conversational language, with references.
 
-**Status:** in development. It currently runs on one Mac, with the language model on the same machine and no outside AI service. An online version is planned.
+**Try it:** https://itsyaqiu.github.io/souluna/ (charts, cards, the five-year outlook and the library, without AI-written answers)
+
+**Status:** in development. AI-written answers currently work only on one Mac, with the language model on the same machine and no outside AI service. Adding them to the online version is planned.
 
 **Start here** · [App folder](outputs/Souluna/) · [中文说明](outputs/Souluna/README.md) · [Sources](outputs/Souluna/sources.md) · [Evaluation reports](reports/index.html) · [File inventory](FILES.tsv)
 

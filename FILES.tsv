@@ -1,10 +1,10 @@
 Relative path	Bytes
-.github/workflows/ci.yml	610
+.github/workflows/ci.yml	1229
 .gitignore	231
-README.md	11023
+README.md	11192
 ci.sh	1004
 outputs/Souluna/README.en.md	1059
-outputs/Souluna/README.md	3505
+outputs/Souluna/README.md	3672
 outputs/Souluna/boundary.jsonl	1743003
 outputs/Souluna/home.jpg	111847
 outputs/Souluna/index.html	9349761
