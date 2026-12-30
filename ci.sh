@@ -14,6 +14,7 @@ echo '== RAG library'
 (cd outputs/rag-v3 && $PY check.py)
 echo '== answer engine'
 (cd $A/model/synthesis && $PY test_bind.py && $PY test_engine.py)
+$PY $A/model/test_ratings.py
 echo '== app logic'
 cd $A/src
 node test-new-topics.cjs

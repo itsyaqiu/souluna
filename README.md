@@ -40,6 +40,8 @@ Opening [index.html](outputs/Souluna/index.html) directly gives access to the bu
 
 Guest access is available. Local account records stay in the current browser. Reloading ends the session and clears chats. Birth details stay in the browser only if you tick the box to remember them, and the birth form can delete them. Save any answers you want to keep before refreshing. The app does not automatically train on conversations.
 
+The 👍 and 👎 buttons under each AI answer save a rating to `work/ratings/ratings.jsonl` on the same computer. Each entry holds the question, the answer, related earlier messages, the chart facts used and any reason you add. The birth date, time and place from the form are not included. The file stays out of Git, and **My ratings** at the bottom of the page can delete one entry or all of them.
+
 ## Checks
 
 `./ci.sh` runs every check that needs no model weights: source quotations, the RAG library, the answer engine, app logic, the page build and an offline browser test. [GitHub Actions](.github/workflows/ci.yml) runs the same script on pull requests and on pushes to `main`.

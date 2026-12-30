@@ -9,6 +9,7 @@ from prompts import prompt
 from selection import select
 from synthesis.engine import synthesize
 from synthesis.translate import translate
+import ratings
 rules={r['topic']:r for r in map(json.loads,(Path(__file__).parent/'topics.jsonl').read_text().splitlines()) if r['domain']=='astro'}
 root=Path(__file__).resolve().parent
 base=sys.argv[1] if len(sys.argv)>1 else str(root.parents[2]/'work/qwen4')
@@ -19,7 +20,7 @@ model,tok=worker.submit(load,base,adapter_path=str(adapter)).result()
 if creative:
     for _,module in model.named_modules():
         if hasattr(module,"lora_a"):module.scale *= 0.4
-CODE=[root/f for f in ('serve.py','prompts.py','selection.py')]+[root/'synthesis'/f'{n}.py' for n in ('engine','reading','translate','align','focus','ground','history','retrieve')]
+CODE=[root/f for f in ('serve.py','prompts.py','selection.py','ratings.py')]+[root/'synthesis'/f'{n}.py' for n in ('engine','reading','translate','align','focus','ground','history','retrieve')]
 stamp=lambda:max(f.stat().st_mtime for f in CODE if f.exists())
 STARTED=stamp()
 port=int(os.environ.get('PORT',4187))
@@ -65,14 +66,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get('Host')!=host:return self.reply({},403)
         if self.path in ('/','/index.html'):return self.reply((root.parent/'index.html').read_bytes())
-        if self.path=='/status':return self.reply(dict(model=True,local=True,synthesis=creative,version=4 if creative else 1,reading=creative,stale=stamp()>STARTED))
+        if self.path=='/status':return self.reply(dict(model=True,local=True,synthesis=creative,version=4 if creative else 1,reading=creative,ratings=True,stale=stamp()>STARTED))
+        if self.path=='/ratings':return self.reply(ratings.listing())
         self.reply({},404)
     def do_POST(self):
-        if self.path!='/ask' or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('Content-Type')!='application/json':return self.reply({},403)
+        if self.path not in ('/ask','/rate') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('Content-Type')!='application/json':return self.reply({},403)
         try:
             n=int(self.headers['Content-Length'])
             if not 0<n<=65536:return self.reply({},413)
             data=json.loads(self.rfile.read(n))
+            if self.path=='/rate':return self.reply(ratings.handle(data))
             if 'translate' in data:
                 if not creative:return self.reply({},409)
                 return self.reply(worker.submit(translate,model,tok,data).result(timeout=65))

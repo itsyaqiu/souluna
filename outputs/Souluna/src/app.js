@@ -2,10 +2,10 @@ import {findings,showFindings,starQuestion} from './findings.js'
 import {forecast,showForecast,timing,serious} from './forecast.js'
 import {greeting,account,label,userName,pickHeadline,headline} from './account.js'
 import {compose,convert,generated} from './synthesis.js'
-let creative=false,outdated=false
+let creative=false,outdated=false,canRate=false
 import {combine,plan,topicsFor,requested,wantsDraw,bareDraw,wantsChart,drawCount} from './mix.js'
 import {isReply,shownQ} from './context.js'
-import {feedback} from './feedback.js'
+import {rate,ratingList} from './feedback.js'
 import baseDB from './db.json'
 import classics from './classics.json'
 import plain from './plain.json'
@@ -58,9 +58,9 @@ function art(i,id=i){
 function head(){
  document.title=en?'Souluna · 灵犀':'灵犀 · Souluna';document.body.className=en?'en':'';document.documentElement.lang=en?'en':'zh'
  $('header').innerHTML=`<div class="brand">${logo}<b>灵犀</b><small>Souluna</small></div><div class="right"><button id="hist">${icon('clock')}${t('历史记录','History')}</button><i></i><button id="lang">${icon('globe')}${t('EN','中文')}</button><button id="account">${label(t)}</button></div>`
- $('footer').innerHTML=`<button id="library">${t('✧ 知识库','✧ Library')}</button><span>${t('仅供娱乐与自我探索','For reflection and entertainment')}</span><span>●　${creative?t('本机 AI · Gemma 4','Local AI · Gemma 4'):localModel?t('本机 AI','Local AI'):model?'AI + RAG':t('本地解读','Local reading')}</span>`
+ $('footer').innerHTML=`<button id="library">${t('✧ 知识库','✧ Library')}</button>${canRate?'<button id="ratings">'+t('我的评价','My ratings')+'</button>':''}<span>${t('仅供娱乐与自我探索','For reflection and entertainment')}</span><span>●　${creative?t('本机 AI · Gemma 4','Local AI · Gemma 4'):localModel?t('本机 AI','Local AI'):model?'AI + RAG':t('本地解读','Local reading')}</span>`
  $('#account').onclick=()=>account(t,logo,()=>{saveForm();render()})
- $('#lang').onclick=()=>{saveForm();en=!en;for(const m of mix?.chat||[]){m.want=en;m.stuck=false;if(m.said?.[+en]?.done){m.en=en;m.turning=false;m.generated=m.said[+en].generated}}render()};$('#hist').onclick=hist;$('#library').onclick=library
+ $('#lang').onclick=()=>{saveForm();en=!en;for(const m of mix?.chat||[]){m.want=en;m.stuck=false;if(m.said?.[+en]?.done){m.en=en;m.turning=false;m.generated=m.said[+en].generated}}render()};$('#hist').onclick=hist;$('#library').onclick=library;if(canRate)$('#ratings').onclick=()=>ratingList(pop,{t,esc})
 }
 const names=()=>t(['塔罗占卜','八字命盘','西洋星盘','问灵犀'],['Tarot','BaZi','Astrology','Ask Souluna'])
 let context=[]
@@ -317,6 +317,7 @@ function mixPage(){
  const currentKey=()=>state.chat.slice().reverse().find(x=>x.keys.length)?.keys||state.previous||detect(d?.q||'')
  
  const envNow=()=>({t,en,by,esc,proof,names:names(),labels:topicLabels(),keys:topicList})
+ const rated=m=>canRate&&m.generated&&!m.waiting&&!m.loading&&!m.turning
  function transcript(){
   const shown=[]
   $('#chat').innerHTML=state.chat.map(m=>inLang(m.en,()=>{
@@ -332,19 +333,19 @@ function mixPage(){
    const dealt=selected[0]&&!m.waiting&&!m.wellness&&(m.drawn||!shown.includes(m.deck))?spreadHTML(selected[0],shown.length+'-'+state.chat.indexOf(m)):''
    if(selected[0])shown.push(m.deck)
    const text=m.factOnly&&facts?proof({facts:[],refs:m.factRefs}):m.waiting?'<p role="status">'+t('等你填好出生资料，就开始解读…','Waiting for your birth details…')+'</p>':generated(m,env)||(m.wellness?localReflection(m,env):'<small>'+t('本地参考 · 未使用自由生成','General guidance · Not written by AI')+'</small>'+combine(m,selected,env))
-   return '<div class="bubble usr">'+esc(shownQ(m))+'</div>'+(m.asking?'<p class="hint turning" role="status">'+(m.want?'Translating into English…':'正在翻译成中文…')+'</p>':'')+'<div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+dealt+(m.factOnly?facts+text:((facts||dealt||ahead)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+'</div>'
+   return '<div class="bubble usr">'+esc(shownQ(m))+'</div>'+(m.asking?'<p class="hint turning" role="status">'+(m.want?'Translating into English…':'正在翻译成中文…')+'</p>':'')+'<div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+dealt+(m.factOnly?facts+text:((facts||dealt||ahead)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+(rated(m)?'<div class="rate"></div>':'')+'</div>'
   })).join('')
   // Remember what the reader opened, because the chat is drawn again after every message.
   const groups=[...document.querySelectorAll('#chat .mixed-answer')]
   groups.forEach((g,i)=>{
    const m=state.chat[i];if(!m)return
+   const bar=g.querySelector('.rate');if(bar)rate(bar,m,state,()=>ratingList(pop,{t,esc}))
    g.querySelectorAll('[data-fold]').forEach(d=>d.ontoggle=()=>{(m.open??={})[d.dataset.fold]=d.open})
    g.querySelectorAll('[data-cite]').forEach(b=>b.onclick=()=>{
     const box=g.querySelector('.refs'),row=box.querySelectorAll('li')[b.dataset.cite]
     box.open=true;row.scrollIntoView({block:'center'});box.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));row.classList.add('on')
    })
   })
-  feedback(state,en)
  }
  const home=!state.chat.length
  main.innerHTML=`<article class="report combined ${home?'landing':'conversation'}">
@@ -355,7 +356,7 @@ function mixPage(){
  <p>${t(...greeting)}</p></div>
  <aside class="moon-path" aria-hidden="true">${moonPath}</aside>`:''}
  <div class="follow">
- <div id="chat" aria-live="polite"></div><details id="review"></details>
+ <div id="chat" aria-live="polite"></div>
  <div class="composer"><form id="follow" class="row"><input aria-label="${t('提问','Question')}" name="q" required maxlength="500" value="${esc(state.draft)}" placeholder="${t('写下你想问的事…','Ask your question here…')}"><button class="primary" aria-label="Send">${icon('arrow')}</button></form>
  <div class="attachments"><button id="editMix" type="button" class="pill" aria-expanded="${editing}"><span aria-hidden="true">${editing?'−':'＋'}</span>${editing?t('收起资料','Close form'):b?t('修改出生资料','Edit birth details'):t('添加出生资料','Add birth details')}</button>
  <div class="draw-tool"><select id="spread" aria-label="${t('牌阵','Spread')}">${SPREADS.map(([k,,z,e])=>'<option value="'+k+'" '+(spread===k?'selected':'')+'>'+t(z,e)+'</option>').join('')}</select><button id="mixDraw" class="pill">${icon('cards')}${d?t('重新抽牌','Redraw'):t('抽牌','Draw')}</button></div></div>
@@ -505,4 +506,4 @@ function mixPage(){
 
 function render(){head();mixPage()}
 openMix()
-if(location.protocol==='http:'&&location.hostname==='127.0.0.1')fetch('/status').then(r=>r.json()).then(r=>{model=r.model===true;localModel=r.local===true;creative=localModel&&r.synthesis===true;outdated=creative&&(r.reading!==true||r.stale===true);if(model){saveForm();render()}}).catch(()=>{})
+if(location.protocol==='http:'&&location.hostname==='127.0.0.1')fetch('/status').then(r=>r.json()).then(r=>{model=r.model===true;localModel=r.local===true;creative=localModel&&r.synthesis===true;canRate=r.ratings===true;outdated=creative&&(r.reading!==true||r.stale===true);if(model){saveForm();render()}}).catch(()=>{})

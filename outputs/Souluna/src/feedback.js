@@ -1,35 +1,72 @@
-// Session only. Never store prompts, birth data, generated text, or free-form notes.
-const tags=['helpful','mismatch','evidence','jargon','repetition','calculation']
-const records=new Map()
-export function feedback(stage,en){
- const box=document.querySelector('#review')
- const last=stage.chat.at(-1)
- if(!box)return
- box.replaceChildren()
- if(!last||last.a==='…')return
- const t=(a,b)=>en?b:a
- const labels=t(['符合情况','与实际不符','依据不足','看不懂','内容重复','排盘有误'],['Fits my situation','Does not fit','Missing evidence','Too technical','Repetitive','Chart error'])
- const existing=records.get(last)
- box.innerHTML='<summary>'+t('评价上一条回答','Rate the last answer')+(existing?' ✓':'')+'</summary><p class="hint">'+t('仅在本页暂存体系、主题、界面语言和标签。刷新即清空，不含出生信息、问题和回答。不会上传或自动训练。','Only the system, topic, interface language and tag stay in this tab until refresh. No birth details, questions or answers. No upload or automatic training.')+'</p><div class="topics">'+labels.map((v,i)=>'<button type="button" data-rating="'+i+'" aria-pressed="'+(existing?.tag===tags[i])+'">'+v+'</button>').join('')+'</div><label><input type="checkbox" id="permit"> '+t('同意将本条匿名标签用于人工审核及后续改进','Allow this anonymous tag to be reviewed for improvements')+'</label><div class="topics"><button type="button" id="record" disabled>'+t('保存到本页','Save in tab')+'</button><button type="button" id="exportRatings">'+t('导出本页反馈','Export feedback')+' ('+records.size+')</button><button type="button" id="eraseRatings">'+t('清空反馈','Clear feedback')+'</button></div><span role="status"></span>'
- let tag=existing?.tag
- const save=box.querySelector('#record'),check=box.querySelector('#permit')
- const sync=()=>{save.disabled=!tag||!check.checked}
- check.onchange=sync
- for(const b of box.querySelectorAll('[data-rating]'))b.onclick=()=>{
-  tag=tags[b.dataset.rating];for(const x of box.querySelectorAll('[data-rating]'))x.setAttribute('aria-pressed',String(b===x));sync()
+// 👍 and 👎 under each AI answer. The local server keeps them in one file on this computer.
+// Birth date, time and place are never sent. The question, answer and chart facts are.
+import {historyFor,shownQ} from './context.js'
+const reasons=[['off','没答到我的问题','Missed my question'],['vague','空话太多','Too vague'],['wrong','和我的情况不符','Does not fit me'],['chart','命盘或牌说错了','Chart or card is wrong'],['hard','看不懂','Hard to understand'],['stiff','语气生硬','Sounds robotic']]
+const where='work/ratings/ratings.jsonl'
+// One rating per written answer, so the Chinese and English versions are rated separately.
+const kept=new WeakMap(),live=new Map()
+let total=null,queue=Promise.resolve()
+const post=job=>queue=queue.catch(()=>{}).then(async()=>{
+ const r=await fetch('/rate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(job),signal:AbortSignal.timeout(8000)})
+ if(!r.ok)throw Error('not saved')
+ return total=await r.json()
+})
+export function rate(box,m,state,openList){
+ const v=m.generated,en=!!m.en,t=(a,b)=>en?b:a
+ if(!kept.has(v)){const r={id:crypto.randomUUID(),rating:null,reasons:[],better:'',draft:'',open:false,note:''};kept.set(v,r);live.set(r.id,r)}
+ const r=kept.get(v)
+ r.box=box
+ box.innerHTML='<div class="thumbs"><button type="button" data-rate="good" aria-label="'+t('这条回答好','Good answer')+'">👍</button><button type="button" data-rate="bad" aria-label="'+t('这条回答不好','Bad answer')+'">👎</button><span role="status"></span><button type="button" class="kept"></button></div><form class="why"><p>'+t('哪里不好？可以多选。','What went wrong? Pick any that apply.')+'</p><div class="topics">'+reasons.map(([k,zh,e])=>'<button type="button" data-why="'+k+'">'+t(zh,e)+'</button>').join('')+'</div><label>'+t('它应该怎么说？（可不填）','What should it have said? (optional)')+'<textarea maxlength="2000" rows="3"></textarea></label><button class="save">'+t('保存','Save')+'</button></form>'
+ const find=s=>box.querySelector(s),area=find('textarea'),form=find('form')
+ area.value=r.draft
+ const sync=()=>{
+  if(r.box!==box)return
+  box.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rate===r.rating)))
+  box.querySelectorAll('[data-why]').forEach(b=>b.setAttribute('aria-pressed',String(r.reasons.includes(b.dataset.why))))
+  form.hidden=!(r.open&&r.rating==='bad')
+  find('[role=status]').textContent=r.note==='error'?t('没存上，请再点一次。','Not saved. Please try again.'):r.note==='busy'?t('正在保存…','Saving…'):r.rating?t('已存到这台电脑','Saved on this computer'):t('这条回答怎么样？只存在这台电脑。','How was this answer? Saved on this computer only.')
+  const n=total&&total.good+total.bad
+  find('.kept').hidden=!n;find('.kept').textContent=n?t('共 '+n+' 条',n+' in total'):''
  }
- const redraw=msg=>{feedback(stage,en);box.querySelector('[role=status]').textContent=msg}
- save.onclick=()=>{
-  if(!tag||!check.checked)return
-  records.set(last,{system:['tarot','bazi','astro','combined'][stage.mode],topics:last.keys||[],ui:en?'en':'zh',tag,consent:true,review:'pending',training:false})
-  redraw(t('已暂存，导出后可供审核。','Saved locally for export and review.'))
+ r.sync=sync
+ const store=change=>{
+  const before={rating:r.rating,reasons:r.reasons,better:r.better}
+  Object.assign(r,change,{note:'busy'});r.sync()
+  const facts=(v.facts||v.clues||[]).map(({source,text,card})=>({source,text,...(card?{card}:{})}))
+  const job=r.rating?{save:{id:r.id,rating:r.rating,reasons:r.reasons,better:r.better,question:shownQ(m),answer:v.answer,history:historyFor(state.chat,m),facts,topics:m.keys,language:en?'en':'zh',engine:v.engine||'',translated:!!v.translated}}:{remove:r.id}
+  const turn=r.turn=(r.turn||0)+1
+  return post(job).then(()=>{if(r.turn===turn)r.note=''},()=>{if(r.turn===turn)Object.assign(r,before,{note:'error'})}).then(()=>live.forEach(x=>x.sync?.()))
  }
- const exp=box.querySelector('#exportRatings')
- exp.disabled=!records.size
- exp.onclick=()=>{
-  const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([...records.values()].map(x=>JSON.stringify(x)+'\n'),{type:'application/x-ndjson'}))
-  a.download='souluna-feedback.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ box.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{
+  const next=b.dataset.rate===r.rating?null:b.dataset.rate
+  r.open=next==='bad'
+  store({rating:next,reasons:[],better:''})
+ })
+ box.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>{const k=b.dataset.why;store({reasons:r.reasons.includes(k)?r.reasons.filter(x=>x!==k):[...r.reasons,k]})})
+ area.oninput=()=>r.draft=area.value
+ form.onsubmit=e=>{e.preventDefault();store({better:area.value.trim()}).then(()=>{if(r.note!=='error'){r.open=false;r.sync()}})}
+ find('.kept').onclick=openList
+ sync()
+}
+// Everything saved so far, with a way to delete one rating or all of them.
+export async function ratingList(pop,{t,esc}){
+ const root=()=>document.querySelector('#rated')
+ pop(t('我的评价','My ratings'),'<div id="rated"><p role="status">'+t('正在读取…','Loading…')+'</p></div>')
+ const show=async()=>{
+  let rows
+  try{await queue.catch(()=>{});const r=await fetch('/ratings');if(!r.ok)throw 0;rows=(await r.json()).rows}
+  catch{if(root())root().innerHTML='<p role="status">'+t('读取失败，请确认本机 AI 还开着。','Could not load. Check that the local AI is still running.')+'</p>';return}
+  if(!root())return
+  const good=rows.filter(x=>x.rating==='good').length
+  total={good,bad:rows.length-good};live.forEach(x=>x.sync?.())
+  root().innerHTML='<p>'+t('存在这台电脑的 ','Stored on this computer in ')+'<code>'+where+'</code>'+t('，不会上传，也不会自动训练。里面有问题、回答、相关上文和用到的命盘线索，没有你填的出生日期、时间和地点。','. Nothing is uploaded or used for training automatically. Each entry holds the question, the answer, related earlier messages and the chart facts used, not the birth date, time or place you entered.')+'</p><p role="status">👍 '+good+'　👎 '+(rows.length-good)+'</p>'+rows.map((x,i)=>'<details class="entry"><summary><span>'+(x.rating==='good'?'👍 ':'👎 ')+esc(x.question)+'</span><small>'+esc(x.time)+'</small></summary>'+(x.reasons.length?'<p><b>'+x.reasons.map(k=>esc(t(...reasons.find(r=>r[0]===k)?.slice(1)||[k,k]))).join(t('、',', '))+'</b></p>':'')+(x.better?'<p>'+t('应该这样说：','Should have said: ')+esc(x.better)+'</p>':'')+x.answer.split(/\n+/).map(s=>'<p>'+esc(s)+'</p>').join('')+'<button type="button" data-drop="'+i+'">'+t('删除这条','Delete this')+'</button></details>').join('')+(rows.length?'<button type="button" id="dropAll" class="pill">'+t('全部删除','Delete all')+'</button>':'')
+  const gone=(job,ids)=>post(job).then(()=>{for(const id of ids){const r=live.get(id);if(r)Object.assign(r,{rating:null,reasons:[],better:'',draft:'',open:false,note:''})}return show()},()=>{const s=root()?.querySelector('[role=status]');if(s)s.textContent=t('没删掉，请再试一次。','Not deleted. Please try again.')})
+  root().querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>gone({remove:rows[b.dataset.drop].id},[rows[b.dataset.drop].id]))
+  const all=root().querySelector('#dropAll')
+  if(all)all.onclick=()=>{
+   if(!all.dataset.sure){all.dataset.sure=1;all.textContent=t('再点一次，删除全部 '+rows.length+' 条','Press again to delete all '+rows.length);return}
+   gone({clear:true},[...live.keys()])
+  }
  }
- box.querySelector('#eraseRatings').onclick=()=>{records.clear();redraw(t('已清空。','Feedback cleared.'))}
+ await show()
 }

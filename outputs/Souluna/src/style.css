@@ -79,7 +79,6 @@ main>*{animation:appear .42s ease both} @keyframes appear{from{opacity:0;transla
 .proof details small{display:inline;opacity:.85}
 .topic-answer{padding:12px 0 0}.topic-answer .step{border-left:2px solid #e1bd7d;padding:3px 0 3px 12px;color:#ffdfa8}
 @media(max-width:600px){.topics button{font-size:13px;padding:5px 10px}.proof{padding:10px}.proof li{overflow-wrap:anywhere}}
-#review:empty{display:none}#review{margin:1em 0;color:#e8defc;font-size:.9rem}#review summary{cursor:pointer;color:#f7d699}#review input{width:auto;accent-color:#b599f5}#review [aria-pressed=true]{background:#f7d699;color:#211735}#review button:disabled{opacity:.5}#review [role=status]{color:#f7d699}
 nav{gap:clamp(6px,1.7vw,28px)}
 .combined h2{display:flex;align-items:center;gap:8px}
 .combined .hint,.combined small{line-height:1.6;overflow-wrap:anywhere;color:#c4bbda;font-size:14px}

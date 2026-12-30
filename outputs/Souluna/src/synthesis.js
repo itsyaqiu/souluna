@@ -172,7 +172,7 @@ export async function convert(msg,charts,env){
   const answer=await ask({question:msg.q,answer:v.answer.replace(/\s*\[\d+\]/g,''),names})
   // Same paragraphs and same facts, so the reference numbers carry over.
   const marks=facts&&facts.length===v.facts.length?v.marks||marksOf(v,!env.en):undefined,same=marks&&marks.length===answer.split(/\n+/).length
-  return {...v,answer,clues,facts,marks:same?marks:undefined,engine:v.facts?v.engine.replace(/ · .*/,env.en?' · Full reading':' · 细批'):v.engine}
+  return {...v,translated:true,answer,clues,facts,marks:same?marks:undefined,engine:v.facts?v.engine.replace(/ · .*/,env.en?' · Full reading':' · 细批'):v.engine}
  }}
 }
 export async function compose(state,msg,charts,env){

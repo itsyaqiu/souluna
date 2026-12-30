@@ -55,6 +55,23 @@ try{
  const n=jobs.length;await q.click('#lang');await has('比较稳');assert.equal(await q.locator('.usr').textContent(),'我的事业怎么样？');await q.click('#lang');await has('looks steady');assert.equal(jobs.length,n,'both versions are kept')
  await q.click('#lang');await q.fill('#follow input','我的财运怎么样？');await q.click('#follow button');await q.waitForFunction(()=>document.querySelectorAll('.usr').length===2&&!/细看/.test(document.querySelector('#chat').textContent))
  await q.click('#lang');await q.click('#lang');await q.waitForTimeout(900);assert(!/looks steady|How is/.test(await chat()),'a quick double press mixed languages');await q.close()}
+ // 👍 and 👎 save the answer with its question, never the birth details, and can be changed, explained and deleted.
+ {const q=await b.newPage({viewport:{width:390,height:844}}),saved=new Map(),bodies=[];let down=false;q.setDefaultTimeout(8000);q.on('pageerror',e=>errs.push(e.message));const html=require('node:fs').readFileSync(path.resolve(__dirname,'../index.html'))
+ const sum=()=>{const k=[...saved.values()].map(x=>x.rating);return {good:k.filter(x=>x==='good').length,bad:k.filter(x=>x==='bad').length}}
+ await q.route('http://127.0.0.1:4999/**',r=>{const u=r.request().url();if(u.endsWith('/status'))return r.fulfill({json:{model:true,local:true,synthesis:true,reading:true,ratings:true,stale:false}})
+  if(u.endsWith('/ratings'))return r.fulfill({json:{rows:[...saved.values()].reverse()}})
+  if(u.endsWith('/rate')){if(down)return r.fulfill({status:422,json:{}});const d=r.request().postDataJSON();bodies.push(r.request().postData());if(d.save)saved.set(d.save.id,{...d.save,time:'2026-12-30 09:00'});else if(d.clear)saved.clear();else saved.delete(d.remove);return r.fulfill({json:sum()})}
+  if(u.endsWith('/ask'))return r.fulfill({json:{answer:'你的事业比较稳。\n\n等到 2028 年再动。',citations:[],reading:true,engine:'Gemma · 细批'}})
+  return r.fulfill({contentType:'text/html',body:html})})
+ await q.goto('http://127.0.0.1:4999/');await q.waitForSelector('#ratings');await q.fill('#follow input','我的事业怎么样？');await q.click('#follow button');await q.fill('dialog [name=day]','1990-06-15');await q.fill('dialog [name=time]','08:30');await q.click('dialog #birth .primary')
+ const has=s=>q.waitForFunction(s=>document.querySelector('.rate')?.innerText.includes(s),s),on=s=>q.getAttribute(s,'aria-pressed'),only=()=>[...saved.values()][0]
+ await q.click('[data-rate=good]');await has('已存到这台电脑');assert.equal(only().question,'我的事业怎么样？');assert(only().facts.length>3);assert.equal(bodies.join('').match(/1990|08:30|06-15|"(lat|lon|city|birth|day|time|ts)":/)?.[0],undefined,'birth details were sent with a rating')
+ await q.click('[data-rate=bad]');await q.click('[data-why=vague]');await q.fill('.why textarea','先说<b>大方向');await q.click('.why .save');await q.waitForFunction(()=>document.querySelector('.why').hidden)
+ assert.equal(saved.size,1,'a changed mind must not count twice');assert.deepEqual([only().rating,only().reasons,only().better],['bad',['vague'],'先说<b>大方向'])
+ down=true;await q.click('[data-rate=good]');await has('没存上');assert.equal(await on('[data-rate=bad]'),'true','a failed save must not look saved');down=false
+ assert(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'rating bar overflows')
+ await q.click('#ratings');await q.click('#rated summary');assert.match(await q.textContent('#rated'),/空话太多[\s\S]*先说<b>大方向/);await q.click('#dropAll');assert.equal(saved.size,1,'one press must not delete everything');await q.click('#dropAll');await q.waitForFunction(()=>!document.querySelector('#rated details'));assert.equal(saved.size,0)
+ await q.click('#close');assert.equal(await on('[data-rate=bad]'),'false','a deleted rating still looks saved');await q.click('[data-rate=good]');await has('已存');await q.click('[data-rate=good]');await has('怎么样');assert.equal(saved.size,0,'a second press takes the rating back');await q.close()}
  // The headline changes between visits and greets a remembered name as plain text.
  await p.evaluate(()=>localStorage.setItem('souluna.birth',JSON.stringify({...JSON.parse(localStorage.getItem('souluna.birth')),nick:'<b>小秋'})))
  const seen=new Set();for(let i=0;i<6;i++){await p.reload();const h=await p.textContent('.welcome h1');assert.match(h,/^(你好|嗨|早上好|下午好|晚上好)，<b>小秋/);assert(!/[{}]|undefined/.test(h),h);seen.add(h.split('小秋')[1])}
