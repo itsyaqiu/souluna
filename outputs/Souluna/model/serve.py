@@ -8,6 +8,7 @@ from mlx_lm.sample_utils import make_sampler
 from prompts import prompt
 from selection import select
 from synthesis.engine import synthesize
+from synthesis.translate import translate
 rules={r['topic']:r for r in map(json.loads,(Path(__file__).parent/'topics.jsonl').read_text().splitlines()) if r['domain']=='astro'}
 root=Path(__file__).resolve().parent
 base=sys.argv[1] if len(sys.argv)>1 else str(root.parents[2]/'work/qwen4')
@@ -18,7 +19,7 @@ model,tok=worker.submit(load,base,adapter_path=str(adapter)).result()
 if creative:
     for _,module in model.named_modules():
         if hasattr(module,"lora_a"):module.scale *= 0.4
-CODE=[root/f for f in ('serve.py','prompts.py','selection.py')]+[root/'synthesis'/f'{n}.py' for n in ('engine','reading','align','focus','ground','history','retrieve')]
+CODE=[root/f for f in ('serve.py','prompts.py','selection.py')]+[root/'synthesis'/f'{n}.py' for n in ('engine','reading','translate','align','focus','ground','history','retrieve')]
 stamp=lambda:max(f.stat().st_mtime for f in CODE if f.exists())
 STARTED=stamp()
 port=int(os.environ.get('PORT',4187))
@@ -72,6 +73,9 @@ class Handler(BaseHTTPRequestHandler):
             n=int(self.headers['Content-Length'])
             if not 0<n<=65536:return self.reply({},413)
             data=json.loads(self.rfile.read(n))
+            if 'translate' in data:
+                if not creative:return self.reply({},409)
+                return self.reply(worker.submit(translate,model,tok,data).result(timeout=65))
             if 'clues' in data:
                 if not creative:return self.reply({},409)
                 return self.reply(worker.submit(synthesize,model,tok,data).result(timeout=65))

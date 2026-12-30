@@ -100,6 +100,7 @@ export function cite(clues,charts,by){
  return clues
 }
 export function generated(m,{esc,t,proof,by,en}){
+ if(m.turning)return '<p role="status">'+t('正在翻译成中文…','Translating into English…')+'</p>'
  if(m.loading)return '<p role="status">'+t('正在细看你的资料，大约需要十几秒…','Taking a close look. This takes about 15 seconds…')+'</p>'
  if(!m.generated)return ''
  const v=m.generated
@@ -119,9 +120,10 @@ export function generated(m,{esc,t,proof,by,en}){
  const answer=esc(v.answer).replace(/\s*\[\d+\]/g,'')
  const notes=!v.facts&&used.length?'<div class="notes"><b>'+t('这段话参考了','What this draws on')+'</b><ul>'+used.map(x=>'<li>'+esc(x.text)+'</li>').join('')+'</ul></div>':''
  // Numbers show which chart facts a paragraph draws on. They are matched by the program, not written by the model.
- const paragraphs=answer.split(/\n+/),marks=v.facts?mark(v.answer.replace(/\s*\[\d+\]/g,'').split(/\n+/),v.facts,en):[],order=[...new Set(marks.flat())]
+ const paragraphs=answer.split(/\n+/),marks=v.facts?v.marks||marksOf(v,en):[],order=[...new Set(marks.flat())]
  const listed=order.length?'<details class="refs" data-fold="refs"'+(m.open?.refs?' open':'')+'><summary><b>'+t('参考来源','References')+'</b><span>'+t(order.length+' 条',String(order.length))+'</span></summary><ol>'+order.map(i=>'<li><b>'+esc(v.facts[i].label)+'</b>'+(v.facts[i].note?'<span>'+esc(v.facts[i].note)+'</span>':'')+(sourceLine(v.facts[i].src,{t,en})||(v.facts[i].note?'':'<span>'+t('由本项目按常见传统说法撰写。','Written for this app from common tradition.')+'</span>'))+'</li>').join('')+'</ol><small>'+t('编号由程序对照得出，说明这段话用到了哪条资料。有来源不代表说得准。','The app matches these numbers to show what each paragraph draws on. A source does not make a reading accurate.')+'</small></details>':''
- return '<article class="free"><small>'+esc(v.engine)+t(' · 本机生成',' · On device')+'</small>'+paragraphs.map((s,i)=>'<p class="answer">'+s+(marks[i]||[]).slice().sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(x=>'<button type="button" class="cite" data-cite="'+order.indexOf(x)+'" aria-label="'+t('参考来源 ','Reference ')+(order.indexOf(x)+1)+'">'+(order.indexOf(x)+1)+'</button>').join('')+'</p>').join('')+notes+listed+
+ const stuck=m.stuck?'<p class="hint">'+t('这条没能翻译，先显示原文。点两下语言按钮可以重试。','This answer could not be translated, so the original is shown. Press the language button twice to retry.')+'</p>':''
+ return stuck+'<article class="free"><small>'+esc(v.engine)+t(' · 本机生成',' · On device')+'</small>'+paragraphs.map((s,i)=>'<p class="answer">'+s+(marks[i]||[]).slice().sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(x=>'<button type="button" class="cite" data-cite="'+order.indexOf(x)+'" aria-label="'+t('参考来源 ','Reference ')+(order.indexOf(x)+1)+'">'+(order.indexOf(x)+1)+'</button>').join('')+'</p>').join('')+notes+listed+
  (m.pending?'<p class="hint">'+t('尚未使用出生资料，补充后会重新解读。','No birth chart was used. Add your birth details for a fuller reading.')+'</p>':'')+
  (m.birth&&v.near?'<p class="hint">'+t('出生接近交节，未使用八字。','You were born close to a solar-term change, so BaZi was left out.')+'</p>':'')+
  proof({facts,refs,caution,why})+'</article>'
@@ -154,6 +156,24 @@ export function evidence(m,charts,env){
   }
  }
  return facts
+}
+const marksOf=(v,en)=>mark(v.answer.replace(/\s*\[\d+\]/g,'').split(/\n+/),v.facts,en)
+// Put a finished answer into the language of `env`. Chart facts are worked out again, only the prose is translated.
+export async function convert(msg,charts,env){
+ const ask=async job=>{
+  const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({translate:job,language:env.en?'English':'中文'}),signal:AbortSignal.timeout(70000)})
+  const answer=r.ok&&(await r.json()).answer
+  if(!answer)throw Error('translation')
+  return answer
+ }
+ return {question:()=>ask({question:msg.q}),answer:async v=>{
+  const clues=cite(collect(msg,charts,env),charts,env.by),facts=v.facts&&evidence(msg,charts,env)
+  const old=(v.facts||[]).filter(x=>x.card),now=(facts||[]).filter(x=>x.card),names=old.length===now.length?old.map((x,i)=>[x.card,now[i].card]):[]
+  const answer=await ask({question:msg.q,answer:v.answer.replace(/\s*\[\d+\]/g,''),names})
+  // Same paragraphs and same facts, so the reference numbers carry over.
+  const marks=facts&&facts.length===v.facts.length?v.marks||marksOf(v,!env.en):undefined,same=marks&&marks.length===answer.split(/\n+/).length
+  return {...v,answer,clues,facts,marks:same?marks:undefined,engine:v.facts?v.engine.replace(/ · .*/,env.en?' · Full reading':' · 细批'):v.engine}
+ }}
 }
 export async function compose(state,msg,charts,env){
  const clues=cite(collect(msg,charts,env),charts,env.by),facts=evidence(msg,charts,env)

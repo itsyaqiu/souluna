@@ -1,10 +1,10 @@
 import {findings,showFindings,starQuestion} from './findings.js'
 import {forecast,showForecast,timing,serious} from './forecast.js'
 import {greeting,account,label,userName,pickHeadline,headline} from './account.js'
-import {compose,generated} from './synthesis.js'
+import {compose,convert,generated} from './synthesis.js'
 let creative=false,outdated=false
 import {combine,plan,topicsFor,requested,wantsDraw,bareDraw,wantsChart,drawCount} from './mix.js'
-import {isReply} from './context.js'
+import {isReply,shownQ} from './context.js'
 import {feedback} from './feedback.js'
 import baseDB from './db.json'
 import classics from './classics.json'
@@ -60,7 +60,7 @@ function head(){
  $('header').innerHTML=`<div class="brand">${logo}<b>灵犀</b><small>Souluna</small></div><div class="right"><button id="hist">${icon('clock')}${t('历史记录','History')}</button><i></i><button id="lang">${icon('globe')}${t('EN','中文')}</button><button id="account">${label(t)}</button></div>`
  $('footer').innerHTML=`<button id="library">${t('✧ 知识库','✧ Library')}</button><span>${t('仅供娱乐与自我探索','For reflection and entertainment')}</span><span>●　${creative?t('本机 AI · Gemma 4','Local AI · Gemma 4'):localModel?t('本机 AI','Local AI'):model?'AI + RAG':t('本地解读','Local reading')}</span>`
  $('#account').onclick=()=>account(t,logo,()=>{saveForm();render()})
- $('#lang').onclick=()=>{saveForm();en=!en;render()};$('#hist').onclick=hist;$('#library').onclick=library
+ $('#lang').onclick=()=>{saveForm();en=!en;for(const m of mix?.chat||[]){m.want=en;m.stuck=false;if(m.said?.[+en]?.done){m.en=en;m.turning=false;m.generated=m.said[+en].generated}}render()};$('#hist').onclick=hist;$('#library').onclick=library
 }
 const names=()=>t(['塔罗占卜','八字命盘','西洋星盘','问灵犀'],['Tarot','BaZi','Astrology','Ask Souluna'])
 let context=[]
@@ -218,7 +218,7 @@ function find(q,domain,source=db,k=8){
 }
 function pop(title,content){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button id="close" aria-label="Close">✕</button></div>'+content;$('#close').onclick=()=>modal.close();if(!modal.open)modal.showModal()}
 function hist(){
- pop(t('历史记录','History'),'<p class="hint">'+t('仅本次页面会话保留，刷新即清除。','Kept until you reload the page.')+'</p>'+history.map((x,i)=>`<button data-history="${i}" class="history">${names()[x.mode]} · ${esc(x.chat?.at(-1)?.q||x.birth?.day||t('抽牌','Card draw'))}<br><small>${x.date}</small></button>`).join('')+(history.length?'<button class="pill" id="clear">'+t('清空记录','Clear history')+'</button>':''))
+ pop(t('历史记录','History'),'<p class="hint">'+t('仅本次页面会话保留，刷新即清除。','Kept until you reload the page.')+'</p>'+history.map((x,i)=>`<button data-history="${i}" class="history">${names()[x.mode]} · ${esc(x.chat?.length&&shownQ(x.chat.at(-1))||x.birth?.day||t('抽牌','Card draw'))}<br><small>${x.date}</small></button>`).join('')+(history.length?'<button class="pill" id="clear">'+t('清空记录','Clear history')+'</button>':''))
  document.querySelectorAll('[data-history]').forEach(x=>x.onclick=()=>{stage=history[+x.dataset.history];mode=stage.mode;if(mode===3){mix=stage;stage=null;editing=false}section=0;modal.close();render()})
  if($('#clear'))$('#clear').onclick=()=>{history=[];stage=null;mix=null;editing=false;profile={};modal.close();openMix()}
 }
@@ -332,7 +332,7 @@ function mixPage(){
    const dealt=selected[0]&&!m.waiting&&!m.wellness&&(m.drawn||!shown.includes(m.deck))?spreadHTML(selected[0],shown.length+'-'+state.chat.indexOf(m)):''
    if(selected[0])shown.push(m.deck)
    const text=m.factOnly&&facts?proof({facts:[],refs:m.factRefs}):m.waiting?'<p role="status">'+t('等你填好出生资料，就开始解读…','Waiting for your birth details…')+'</p>':generated(m,env)||(m.wellness?localReflection(m,env):'<small>'+t('本地参考 · 未使用自由生成','General guidance · Not written by AI')+'</small>'+combine(m,selected,env))
-   return '<div class="bubble usr">'+esc(m.q)+'</div><div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+dealt+(m.factOnly?facts+text:((facts||dealt||ahead)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+'</div>'
+   return '<div class="bubble usr">'+esc(shownQ(m))+'</div>'+(m.asking?'<p class="hint turning" role="status">'+(m.want?'Translating into English…':'正在翻译成中文…')+'</p>':'')+'<div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+dealt+(m.factOnly?facts+text:((facts||dealt||ahead)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+'</div>'
   })).join('')
   // Remember what the reader opened, because the chat is drawn again after every message.
   const groups=[...document.querySelectorAll('#chat .mixed-answer')]
@@ -384,7 +384,7 @@ function mixPage(){
   if(state.busy)return
   if(editing)saveForm()
   // Cards answer a question: the one being typed, the last one asked, or one we ask for now.
-  const typed=form.q.value.trim(),q=(bareDraw(typed)?'':typed)||(state.chat.at(-1)?.waiting?'':state.chat.at(-1)?.q)
+  const typed=form.q.value.trim(),q=(bareDraw(typed)?'':typed)||(!state.chat.length||state.chat.at(-1).waiting?'':shownQ(state.chat.at(-1)))
   if(q){submit(q,true);return}
   pop(t('你想问什么？','What would you like to ask?'),'<p>'+t('牌要对着一个问题看。写下你想问的事，抽完会直接为你解读。','Cards work best with a question in mind. Type yours, then draw for a reading.')+'</p><form id="drawAsk"><input name="q" required maxlength="500" aria-label="'+t('你的问题','Your question')+'" placeholder="'+t('比如：我该不该换工作？','For example: should I change jobs?')+'"><button class="primary">'+t('抽牌并解读','Draw my cards')+'</button></form><button type="button" id="drawToday" class="pill">'+t('没有具体问题，看看今天的提示','No question? Draw a card for today')+'</button>')
   $('#drawAsk').onsubmit=e=>{e.preventDefault();const v=e.target.q.value.trim();if(!v)return;modal.close();submit(v,true)}
@@ -418,6 +418,30 @@ function mixPage(){
  }
  if(state.busy)$('#editMix').disabled=$('#mixDraw').disabled=true
  transcript()
+ state.redraw=transcript
+ turnAll()
+ // After the language button: put earlier questions and answers into the new language, newest first, and keep both versions.
+ async function turnAll(){
+  if(!creative||state.turning)return
+  state.turning=true
+  const redraw=()=>{if(mix===state)state.redraw()}
+  try{
+   for(let m;m=state.chat.slice().reverse().find(m=>m.want!=null&&m.want!==m.en&&!m.stuck&&!m.loading&&!m.redo);){
+    const from=m.en,to=m.want,said=m.said??={},v=m.generated
+    said[+from]={q:said[+from]?.q||m.q,generated:v,done:true}
+    if(said[+to]?.done){m.en=to;m.generated=said[+to].generated;redraw();continue}
+    try{
+     const job=await inLang(to,()=>convert(m,charts(m.birth,m.deck).map((x,i)=>m.ids.includes(i)?x:null),envNow()))
+     const q=said[+to]?.q||(m.asking=true,redraw(),await job.question());said[+to]={q};m.asking=false
+     if(m.want!==to)continue
+     m.en=to;m.turning=!!v;redraw()
+     const answer=v&&await inLang(to,()=>job.answer(v))
+     said[+to]={q,generated:answer,done:true};if(m.en===to)m.generated=answer
+    }catch{if(m.want===to)m.stuck=true}
+    finally{m.turning=m.asking=false;redraw()}
+   }
+  }finally{state.turning=false}
+ }
  const retry=state.chat.at(-1)
  if(retry?.redo&&!state.busy){retry.redo=false;run(retry)}
  form.onsubmit=e=>{e.preventDefault();submit(form.q.value.trim())}

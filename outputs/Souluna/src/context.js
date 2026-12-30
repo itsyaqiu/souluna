@@ -9,6 +9,8 @@ export function isReply(q,last,own){
  if(own.length)return own.some(k=>last.keys.includes(k))||!asks.test(q)
  return !asks.test(q)||refers.test(q)
 }
+// The question as shown, which may be a translation of what was typed.
+export const shownQ=m=>m.said?.[+!!m.en]?.q||m.q
 export function historyFor(chat,msg){
  const earlier=chat.slice(0,chat.indexOf(msg))
  if(!msg.reply)return []
@@ -16,7 +18,8 @@ export function historyFor(chat,msg){
  for(let i=earlier.length-1;i>=0&&rows.length<3;i--){
   const x=earlier[i]
   if(msg.wellness?x.wellness!=='reflect':x.wellness)break
-  rows.unshift({q:x.q.slice(0,240),a:(x.generated?.answer||'').replace(/\[\d+\]/g,'').slice(-260)})
+  const said=x.said?.[+!!msg.en]
+  rows.unshift({q:(said?.q||x.q).slice(0,240),a:((said?.generated||x.generated)?.answer||'').replace(/\[\d+\]/g,'').slice(-260)})
   if(!x.reply)break
  }
  return rows

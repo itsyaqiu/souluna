@@ -44,6 +44,17 @@ try{
  assert.equal(await last.locator('.forecast li').count(),5);assert.match(await last.locator('.forecast').textContent(),/2028 年（戊申）/)
  for(const [q,want] of [['老公昨晚打了我，怎么办？',/110[\s\S]*12338/],['我不想活了',/12356/],['My husband hit me',null]]){await p.fill('#follow input',q);await p.click('#mixDraw');const s=await last.textContent();if(want)assert.match(s,want);assert(/先保证安全|先陪着你|safe/i.test(s),q);assert(!await last.locator('.spread,.findings').count(),q)}
  await send('他打我电话我没接到，我们还有机会吗？');assert(!/先保证安全/.test(await last.textContent()),'a phone call is not violence')
+ // The language button also turns questions and answers already on the page. The model is faked here.
+ {const q=await b.newPage(),jobs=[];q.setDefaultTimeout(8000);const html=require('node:fs').readFileSync(path.resolve(__dirname,'../index.html'))
+ await q.route('http://127.0.0.1:4999/**',async r=>{const u=r.request().url();if(u.endsWith('/status'))return r.fulfill({json:{model:true,local:true,synthesis:true,reading:true,stale:false}});if(!u.endsWith('/ask'))return r.fulfill({contentType:'text/html',body:html})
+  const d=r.request().postDataJSON(),t=d.translate;if(t){jobs.push(t);await new Promise(f=>setTimeout(f,150));return r.fulfill({json:{answer:t.answer?'Your career looks steady.\n\nWait until 2028 to move.':'How is my career?'}})}
+  return r.fulfill({json:{answer:'你的事业比较稳。\n\n等到 2028 年再动。',citations:[],reading:true,engine:'Gemma · 细批'}})})
+ await q.goto('http://127.0.0.1:4999/');await q.waitForTimeout(300);await q.fill('#follow input','我的事业怎么样？');await q.click('#follow button');await q.fill('dialog [name=day]','1990-06-15');await q.fill('dialog [name=time]','08:30');await q.click('dialog #birth .primary')
+ const has=s=>q.waitForFunction(s=>document.querySelector('#chat').textContent.includes(s),s),chat=()=>q.locator('#chat').textContent()
+ await has('比较稳');await q.click('#lang');await has('looks steady');assert.equal(await q.locator('.usr').textContent(),'How is my career?');assert.equal(await q.locator('[data-cite]').count(),1,'references carry over');assert(!/[一-鿿]{3}/.test((await chat()).replace(/\([一-鿿]+\)/g,'')),'Chinese left after switching')
+ const n=jobs.length;await q.click('#lang');await has('比较稳');assert.equal(await q.locator('.usr').textContent(),'我的事业怎么样？');await q.click('#lang');await has('looks steady');assert.equal(jobs.length,n,'both versions are kept')
+ await q.click('#lang');await q.fill('#follow input','我的财运怎么样？');await q.click('#follow button');await q.waitForFunction(()=>document.querySelectorAll('.usr').length===2&&!/细看/.test(document.querySelector('#chat').textContent))
+ await q.click('#lang');await q.click('#lang');await q.waitForTimeout(900);assert(!/looks steady|How is/.test(await chat()),'a quick double press mixed languages');await q.close()}
  // The headline changes between visits and greets a remembered name as plain text.
  await p.evaluate(()=>localStorage.setItem('souluna.birth',JSON.stringify({...JSON.parse(localStorage.getItem('souluna.birth')),nick:'<b>小秋'})))
  const seen=new Set();for(let i=0;i<6;i++){await p.reload();const h=await p.textContent('.welcome h1');assert.match(h,/^(你好|嗨|早上好|下午好|晚上好)，<b>小秋/);assert(!/[{}]|undefined/.test(h),h);seen.add(h.split('小秋')[1])}

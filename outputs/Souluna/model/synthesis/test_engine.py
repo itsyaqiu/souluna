@@ -90,4 +90,14 @@ assert box.part.scale==8
 # When sources disagree the prompt asks for both sides, and only then.
 for en,x,y in((False,'好的一面：顺。另一面：分开。','两面都要讲到'),(True,'The good side: luck. The other side: distance.','tell them both')):
  assert y in reading.prompt('x',[dict(source='astro',text=x)],en)[0]['content'] and y not in reading.prompt('x',[dict(source='astro',text='z')],en)[0]['content']
+# Switching language keeps the reading: same years, same cards, same paragraphs, nothing left in the old language.
+import translate as tr
+zh='有机会，但要自己推。\n\n2028 年机会多，权杖八说的是进展快。';ok='There is a chance, but you have to push for it yourself.\n\n2028 opens more doors, and the Eight of Wands is about things moving fast.'
+turn=lambda *replies,**job:(fake(*replies),tr.translate(None,None,dict(language=job.pop('language','English'),translate=dict(question='我能出国吗？',**job))))[1]['answer']
+card=[['权杖八','Eight of Wands']]
+assert turn(ok,answer=zh,names=card)==ok and turn('Can I go abroad?')=='Can I go abroad?'
+for wrong in (ok.replace('2028','2029'),ok.replace('Eight of Wands','the card'),ok+' 加油',ok[:20]):assert turn(wrong,ok,answer=zh,names=card)==ok,wrong
+assert turn('x','x','x','x','x','x','x','x',answer=zh,names=card)=='','a bad translation is never shown'
+one,two=ok.split('\n\n');assert turn(one+' '+two,one,two,answer=zh,names=card)==ok,'paragraphs are kept'
+fake(ok);v=tr.translate(None,None,dict(language='English',translate=dict(question='我的签证能下来吗？',answer=reading.limit('我的签证能下来吗？',False)+'\n\n'+zh,names=card)))['answer'];assert v.startswith('A reading cannot tell whether a visa'),v
 print('PASS engine')
