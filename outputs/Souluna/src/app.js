@@ -100,7 +100,6 @@ function saveForm(){if($('#birth'))profile=Object.fromEntries(new FormData($('#b
 function birth(host='#birthHost'){
  const bz=mode===1,brief=host!=='#birthHost',own=mode===3&&savedBirth()
  $(host).innerHTML=`<form id="birth" class="form"><div class="fields">
- ${mode===3?'<label class="wide">'+t('怎么称呼你（选填）','What should we call you? (optional)')+'<input name="nick" maxlength="12" autocomplete="nickname"></label>':''}
  <label>${t('出生日期 · 公历','Date of birth')}<input required type="date" min="1901-01-02" max="2099-12-31" name="day"></label>
  <label>${t('出生时间 · 当地钟表','Time of birth (local time)')}<input required type="time" name="time"></label>
  <label class="wide">${t('出生城市','City of birth')}<select name="city">${cities.map(([a,b],i)=>'<option value="'+i+'">'+t(a,b)+'</option>').join('')}</select></label>
@@ -352,7 +351,7 @@ function mixPage(){
  ${outdated?'<p class="outdated" role="status">'+t('灵犀更新了，但还在用旧程序回答。请双击“打开灵犀.command”换上新版，再刷新网页。','Souluna has been updated, but the old version is still answering. Double-click “打开灵犀.command” to switch, then refresh this page.')+'</p>':''}
  ${home?'':'<div class="chat-heading"><h1>'+t('与你的对话','Your conversation')+'</h1><button id="fresh" type="button">＋ '+t('新对话','New chat')+'</button></div>'}
  ${home?`<div class="welcome"><i>Ask Souluna</i>
- <h1>${headline(state.hello,userName()||savedBirth()?.nick||'',en,esc)}</h1>
+ <h1>${headline(state.hello,userName(),en,esc)}</h1>
  <p>${t(...greeting)}</p></div>
  <aside class="moon-path" aria-hidden="true">${moonPath}</aside>`:''}
  <div class="follow">

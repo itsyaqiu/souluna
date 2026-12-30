@@ -7,7 +7,7 @@ outputs/Souluna/README.en.md	1059
 outputs/Souluna/README.md	3672
 outputs/Souluna/boundary.jsonl	1743003
 outputs/Souluna/home.jpg	111847
-outputs/Souluna/index.html	9349761
+outputs/Souluna/index.html	9349568
 outputs/Souluna/knowledge/build.py	9151
 outputs/Souluna/knowledge/climate.txt	976
 outputs/Souluna/knowledge/concepts.txt	16352
@@ -252,7 +252,7 @@ outputs/Souluna/screens/lunaChat.jpg	72334
 outputs/Souluna/server.mjs	2374
 outputs/Souluna/sources.md	12367
 outputs/Souluna/src/account.js	7308
-outputs/Souluna/src/app.js	50861
+outputs/Souluna/src/app.js	50658
 outputs/Souluna/src/build.cjs	926
 outputs/Souluna/src/cites.js	4227
 outputs/Souluna/src/classics.json	339720
@@ -290,7 +290,7 @@ outputs/Souluna/src/test-gold.cjs	2401
 outputs/Souluna/src/test-live-topics.cjs	1185
 outputs/Souluna/src/test-mix.cjs	2881
 outputs/Souluna/src/test-new-topics.cjs	1168
-outputs/Souluna/src/test-offline.cjs	14690
+outputs/Souluna/src/test-offline.cjs	15077
 outputs/Souluna/src/test-reading.mjs	2257
 outputs/Souluna/src/test-single.cjs	1679
 outputs/Souluna/src/test-topics.cjs	3419

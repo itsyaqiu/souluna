@@ -72,10 +72,12 @@ try{
  assert(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'rating bar overflows')
  await q.click('#ratings');await q.click('#rated summary');assert.match(await q.textContent('#rated'),/空话太多[\s\S]*先说<b>大方向/);await q.click('#dropAll');assert.equal(saved.size,1,'one press must not delete everything');await q.click('#dropAll');await q.waitForFunction(()=>!document.querySelector('#rated details'));assert.equal(saved.size,0)
  await q.click('#close');assert.equal(await on('[data-rate=bad]'),'false','a deleted rating still looks saved');await q.click('[data-rate=good]');await has('已存');await q.click('[data-rate=good]');await has('怎么样');assert.equal(saved.size,0,'a second press takes the rating back');await q.close()}
- // The headline changes between visits and greets a remembered name as plain text.
+ // The headline changes between visits. It greets whoever is signed in, never a name saved with birth details.
  await p.evaluate(()=>localStorage.setItem('souluna.birth',JSON.stringify({...JSON.parse(localStorage.getItem('souluna.birth')),nick:'<b>小秋'})))
- const seen=new Set();for(let i=0;i<6;i++){await p.reload();const h=await p.textContent('.welcome h1');assert.match(h,/^(你好|嗨|早上好|下午好|晚上好)，<b>小秋/);assert(!/[{}]|undefined/.test(h),h);seen.add(h.split('小秋')[1])}
+ const seen=new Set();for(let i=0;i<6;i++){await p.reload();const h=await p.textContent('.welcome h1');assert(!/小秋|[{}]|undefined/.test(h),h);seen.add(h)}
  assert(seen.size>1,'headline never changes')
+ await p.click('#account');await p.click('.switchAuth');await p.fill('.accountBox [name=username]','<i>Rachel');await p.fill('.accountBox [name=password]','test-only-pass');await p.click('.accountBox .authSubmit');await p.waitForFunction(()=>!document.querySelector('.accountBox'))
+ {const h=await p.textContent('.welcome h1');assert.match(h,/^(你好|嗨|早上好|下午好|晚上好)，<i>Rachel/);assert(!/小秋|[{}]|undefined/.test(h),h)}
  await p.click('#editMix');await p.click('#forgetBirth');assert.equal(await day(),undefined);await p.click('#editMix')
  await p.reload();await p.evaluate(()=>localStorage.setItem('souluna.birth','{"day":"bad","city":"0"}'));await p.reload();assert(!await p.locator('.sessionData').count(),'bad saved data must be ignored');assert(!/小秋/.test(await p.textContent('.welcome h1')))
  await send('要不要联系他');assert(await p.locator('dialog #birth').isVisible(),'a question is read from the charts, so ask for birth details')
