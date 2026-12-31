@@ -4,11 +4,11 @@
  "compatibility_date": "2026-12-01",
  "workers_dev": true,
  "preview_urls": false,
- // No logs: questions and chart facts must not be stored.
+ // No logs: questions and chart facts must not be stored. Ratings are, see ratings.js.
  "observability": {"enabled": false},
  "vars": {"ORIGINS": "https://itsyaqiu.github.io"},
  "ai": {"binding": "AI"},
  "ratelimits": [{"name": "BURST", "namespace_id": "1001", "simple": {"limit": 12, "period": 60}}],
- "durable_objects": {"bindings": [{"name": "COUNTER", "class_name": "Counter"}]},
- "migrations": [{"tag": "v1", "new_sqlite_classes": ["Counter"]}]
+ "durable_objects": {"bindings": [{"name": "COUNTER", "class_name": "Counter"}, {"name": "RATINGS", "class_name": "Ratings"}]},
+ "migrations": [{"tag": "v1", "new_sqlite_classes": ["Counter"]}, {"tag": "v2", "new_sqlite_classes": ["Ratings"]}]
 }

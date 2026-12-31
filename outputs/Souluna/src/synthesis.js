@@ -187,6 +187,8 @@ export async function convert(msg,charts,env){
 export async function compose(state,msg,charts,env){
  const clues=cite(collect(msg,charts,env),charts,env.by),facts=evidence(msg,charts,env)
 
+ // The online AI only explains charts and cards. With neither there is nothing to send, which is not a failed answer.
+ if(site&&!facts.length)throw Error('nothing')
  const history=historyFor(state.chat,msg)
  const topics=msg.keys.filter(k=>['academics','family','friends','growth'].includes(k))
  const angles=topics.slice(0,2).map(k=>{

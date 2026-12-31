@@ -2,8 +2,8 @@ import {findings,showFindings,starQuestion} from './findings.js'
 import {forecast,showForecast,timing,serious} from './forecast.js'
 import {greeting,account,label,userName,pickHeadline,headline} from './account.js'
 import {compose,convert,generated} from './synthesis.js'
-let creative=false,outdated=false,canRate=false
-import {combine,plan,topicsFor,requested,wantsDraw,bareDraw,wantsChart,drawCount} from './mix.js'
+let creative=false,unreachable=false,outdated=false,canRate=false
+import {combine,plan,topicsFor,anyTopic,smallTalk,requested,wantsDraw,bareDraw,wantsChart,drawCount} from './mix.js'
 import {isReply,shownQ} from './context.js'
 import {rate,ratingList} from './feedback.js'
 import {local,site,api,hasAI} from './service.js'
@@ -60,9 +60,9 @@ function art(i,id=i){
 function head(){
  document.title=en?'Souluna · 灵犀':'灵犀 · Souluna';document.body.className=en?'en':'';document.documentElement.lang=en?'en':'zh'
  $('header').innerHTML=`<div class="brand">${logo}<b>灵犀</b><small>Souluna</small></div><div class="right"><button id="hist">${icon('clock')}${t('历史记录','History')}</button><i></i><button id="lang">${icon('globe')}${t('EN','中文')}</button><button id="account">${label(t)}</button></div>`
- $('footer').innerHTML=`<button id="library">${t('✧ 知识库','✧ Library')}</button>${canRate?'<button id="ratings">'+t('我的评价','My ratings')+'</button>':''}<span>${t('仅供娱乐与自我探索','For reflection and entertainment')}</span><span>●　${creative&&site?t('线上 AI · Gemma 4','Online AI · Gemma 4'):creative?t('本机 AI · Gemma 4','Local AI · Gemma 4'):localModel?t('本机 AI','Local AI'):model?'AI + RAG':t('本地解读','Local reading')}</span>`
+ $('footer').innerHTML=`<button id="library">${t('✧ 知识库','✧ Library')}</button>${canRate&&local?'<button id="ratings">'+t('我的评价','My ratings')+'</button>':''}<span>${t('仅供娱乐与自我探索','For reflection and entertainment')}</span><span>●　${creative&&site?t('线上 AI · Gemma 4','Online AI · Gemma 4'):creative?t('本机 AI · Gemma 4','Local AI · Gemma 4'):localModel?t('本机 AI','Local AI'):model?'AI + RAG':t('本地解读','Local reading')}</span>`
  $('#account').onclick=()=>account(t,logo,()=>{saveForm();render()})
- $('#lang').onclick=()=>{saveForm();en=!en;for(const m of mix?.chat||[]){m.want=en;m.stuck=false;if(m.said?.[+en]?.done){m.en=en;m.turning=false;m.generated=m.said[+en].generated}}render()};$('#hist').onclick=hist;$('#library').onclick=library;if(canRate)$('#ratings').onclick=()=>ratingList(pop,{t,esc})
+ $('#lang').onclick=()=>{saveForm();en=!en;for(const m of mix?.chat||[]){m.want=en;m.stuck=false;if(m.said?.[+en]?.done){m.en=en;m.turning=false;m.generated=m.said[+en].generated}}render()};$('#hist').onclick=hist;$('#library').onclick=library;if(canRate&&local)$('#ratings').onclick=()=>ratingList(pop,{t,esc})
 }
 const names=()=>t(['塔罗占卜','八字命盘','西洋星盘','问灵犀'],['Tarot','BaZi','Astrology','Ask Souluna'])
 let context=[]
@@ -318,7 +318,9 @@ function mixPage(){
  const currentKey=()=>state.chat.slice().reverse().find(x=>x.keys.length)?.keys||state.previous||detect(d?.q||'')
  
  // Why there is no AI answer on the public site, in words a visitor can use.
- const noAI=m=>!site||!m.why?'':{visitor:t('你今天的免费 AI 次数用完了，明天可以再来。先看看命盘里算出来的内容。','You have used today’s free AI answers. Come back tomorrow. Here is what your chart shows meanwhile.'),daily:t('今天全站的免费 AI 次数用完了，明天会恢复。先看看命盘里算出来的内容。','Today’s free AI answers for the whole site are used up and return tomorrow. Here is what your chart shows meanwhile.'),busy:t('问得有点快，等一分钟再试。','That was a little fast. Try again in a minute.')}[m.why]||t('AI 这次没能写出合格的回答，可以换个说法再问一次。','The AI could not write a sound answer this time. Try asking it another way.')
+ const noAI=m=>!site||!m.why||m.why==='nothing'?'':{visitor:t('你今天的免费 AI 次数用完了，明天可以再来。先看看命盘里算出来的内容。','You have used today’s free AI answers. Come back tomorrow. Here is what your chart shows meanwhile.'),daily:t('今天全站的免费 AI 次数用完了，明天会恢复。先看看命盘里算出来的内容。','Today’s free AI answers for the whole site are used up and return tomorrow. Here is what your chart shows meanwhile.'),busy:t('问得有点快，等一分钟再试。','That was a little fast. Try again in a minute.'),network:t('没连上线上 AI，可能是网络不稳定。先看看命盘里算出来的内容。','Could not reach the online AI. Your connection may be unstable. Here is what your chart shows meanwhile.')}[m.why]||t('AI 这次没能写出合格的回答，可以换个说法再问一次。','The AI could not write a sound answer this time. Try asking it another way.')
+ // Without a chart or cards the online AI has nothing to read, so offer both.
+ const needsData=m=>site&&m.why==='nothing'&&!m.birth&&!m.wellness&&!smallTalk(m.q)&&m===state.chat.at(-1)?'<div class="standing first"><p>'+t('AI 要看着命盘或牌才能解读。选一样，就接着回答这个问题。','The AI reads from your chart or from cards. Pick one and it will answer this question.')+'</p><button type="button" data-fill>'+t('填出生资料','Add birth details')+'</button><button type="button" data-deal>'+t('抽牌来看','Draw cards')+'</button></div>':''
  const envNow=()=>({t,en,by,esc,proof,names:names(),labels:topicLabels(),keys:topicList})
  const written=m=>m.generated&&!m.waiting&&!m.loading&&!m.turning
  function transcript(){
@@ -335,7 +337,7 @@ function mixPage(){
    const ahead=!m.waiting&&!m.wellness&&!m.factOnly&&selected.some((c,i)=>i&&c)&&(facts||timing(m.q))?showForecast(forecast(m,selected,env),m,env):''
    const dealt=selected[0]&&!m.waiting&&!m.wellness&&(m.drawn||!shown.includes(m.deck))?spreadHTML(selected[0],shown.length+'-'+state.chat.indexOf(m)):''
    if(selected[0])shown.push(m.deck)
-   const text=m.holding?'<div class="standing first"><p>'+(m.about==='marriage'?t('先问一句：你现在结婚了吗？盘里看不出来，说清楚了才能讲到点子上。','One quick question first: are you married? The chart cannot show it, and the reading depends on it.'):t('先问一句：你现在人在哪？盘里看不出来，说清楚了才能讲到点子上。','One quick question first: where are you now? The chart cannot show it, and the reading depends on it.'))+'</p>'+choices(m.about,t).map(([k,v])=>'<button type="button" data-now="'+k+'">'+v+'</button>').join('')+'<button type="button" class="skip" data-now="ask">'+t('先不说，都讲讲','Skip, cover both')+'</button></div>':m.factOnly&&facts?proof({facts:[],refs:m.factRefs}):m.waiting?'<p role="status">'+t('等你填好出生资料，就开始解读…','Waiting for your birth details…')+'</p>':generated(m,env)||(noAI(m)?'<p class="hint">'+noAI(m)+'</p>':'')+(m.wellness?localReflection(m,env):'<small>'+t('本地参考 · 未使用自由生成','General guidance · Not written by AI')+'</small>'+combine(m,selected,env))
+   const text=m.holding?'<div class="standing first"><p>'+(m.about==='marriage'?t('先问一句：你现在结婚了吗？盘里看不出来，说清楚了才能讲到点子上。','One quick question first: are you married? The chart cannot show it, and the reading depends on it.'):t('先问一句：你现在人在哪？盘里看不出来，说清楚了才能讲到点子上。','One quick question first: where are you now? The chart cannot show it, and the reading depends on it.'))+'</p>'+choices(m.about,t).map(([k,v])=>'<button type="button" data-now="'+k+'">'+v+'</button>').join('')+'<button type="button" class="skip" data-now="ask">'+t('先不说，都讲讲','Skip, cover both')+'</button></div>':m.factOnly&&facts?proof({facts:[],refs:m.factRefs}):m.waiting?'<p role="status">'+t('等你填好出生资料，就开始解读…','Waiting for your birth details…')+'</p>':generated(m,env)||(noAI(m)?'<p class="hint">'+noAI(m)+'</p>'+(m===state.chat.at(-1)&&!['visitor','daily'].includes(m.why)?'<div class="standing"><button type="button" data-again>'+t('再试一次','Try again')+'</button></div>':''):'')+needsData(m)+(m.wellness?localReflection(m,env):'<small>'+(site?t('基础解读 · 预先写好的文字，不是 AI 写的','Basic reading · Prewritten, not by AI'):t('本地参考 · 未使用自由生成','General guidance · Not written by AI'))+'</small>'+combine(m,selected,env))
    return '<div class="bubble usr">'+esc(shownQ(m))+'</div>'+(m.asking?'<p class="hint turning" role="status">'+(m.want?'Translating into English…':'正在翻译成中文…')+'</p>':'')+'<div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+(m.about&&written(m)?'<div class="standing"><span>'+t('你现在的情况：','Where you are now:')+'</span>'+choices(m.about,t).map(([k,v])=>'<button type="button" data-now="'+k+'" aria-pressed="'+(m.now===k)+'">'+v+'</button>').join('')+(m.now==='ask'?'<small>'+t('选一下，会按你的情况重讲。','Pick one for a reading that fits.')+'</small>':'')+'</div>':'')+dealt+(m.factOnly?facts+text:((facts||dealt||ahead)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+(canRate&&written(m)?'<div class="rate"></div>':'')+'</div>'
   })).join('')
   // Remember what the reader opened, because the chat is drawn again after every message.
@@ -349,6 +351,10 @@ function mixPage(){
     if(m.said)for(const k of Object.keys(m.said))m.said[k]={q:m.said[k].q}
     m.generated=null;run(m)
    })
+   const on=(s,f)=>{const x=g.querySelector(s);if(x)x.onclick=()=>{if(!state.busy)f()}}
+   on('[data-again]',()=>{m.why='';run(m)})
+   on('[data-fill]',()=>{m.why='';m.waiting=m.pending=true;transcript();askBirth(m)})
+   on('[data-deal]',()=>submit(shownQ(m),true))
    const bar=g.querySelector('.rate');if(bar)rate(bar,m,state,()=>ratingList(pop,{t,esc}))
    g.querySelectorAll('[data-fold]').forEach(d=>d.ontoggle=()=>{(m.open??={})[d.dataset.fold]=d.open})
    g.querySelectorAll('[data-cite]').forEach(b=>b.onclick=()=>{
@@ -371,7 +377,7 @@ function mixPage(){
  <div class="attachments"><button id="editMix" type="button" class="pill" aria-expanded="${editing}"><span aria-hidden="true">${editing?'−':'＋'}</span>${editing?t('收起资料','Close form'):b?t('修改出生资料','Edit birth details'):t('添加出生资料','Add birth details')}</button>
  <div class="draw-tool"><select id="spread" aria-label="${t('牌阵','Spread')}">${SPREADS.map(([k,,z,e])=>'<option value="'+k+'" '+(spread===k?'selected':'')+'>'+t(z,e)+'</option>').join('')}</select><button id="mixDraw" class="pill">${icon('cards')}${d?t('重新抽牌','Redraw'):t('抽牌','Draw')}</button></div></div>
  </div>
- ${site?'<p class="hint notice">'+(creative?t('回答由线上 AI 书写。你的问题、上文和用到的命盘线索会发给 Cloudflare 的 AI，不含出生日期、时间和地点，灵犀不保存。请不要写姓名、证件号等隐私。','Answers are written by an online AI. Your question, earlier messages and the chart facts used are sent to Cloudflare’s AI, without your birth date, time or place. Souluna does not store them. Please leave out names, ID numbers and other private details.'):t('线上版暂时没有 AI，回答是预先写好的文字。命盘、往回看和往后五年都是按你的资料算的。','The online version has no AI for now, so answers use prewritten text. Charts, past years and the next five years are calculated from your details.'))+'</p>':''}
+ ${site?'<p class="hint notice">'+(creative?t('回答由线上 AI 书写。你的问题、上文和用到的命盘线索会发给 Cloudflare 的 AI，不含出生日期、时间和地点。灵犀不保存问答，除非你评价时勾选分享。请不要写姓名、证件号等隐私。','Answers are written by an online AI. Your question, earlier messages and the chart facts used are sent to Cloudflare’s AI, without your birth date, time or place. Souluna does not store them unless you choose to share one when you rate it. Please leave out names, ID numbers and other private details.'):unreachable?t('没连上线上 AI，可能是网络不稳定，刷新可以再试。现在的回答是预先写好的文字，命盘是按你的资料算的。','Could not reach the online AI. Your connection may be unstable, so refresh to try again. For now, answers use prewritten text, and charts are calculated from your details.'):t('线上版暂时没有 AI，回答是预先写好的文字。命盘、往回看和往后五年都是按你的资料算的。','The online version has no AI for now, so answers use prewritten text. Charts, past years and the next five years are calculated from your details.'))+'</p>':''}
  <div class="topics shortcuts">${topicOrder.map(i=>'<button data-mix-topic="'+i+'">'+topicLabels()[i]+'</button>').join('')}</div>
  </div><div class="more"><div id="birthHost"></div>
  ${b||d?`<details class="sessionData"><summary><b>${t('命盘与牌面','Charts and cards')}</b><span>${esc([b&&b.day+' · '+b.time+' · '+cities[b.city][+en],d&&d.pick.length+t(' 张牌',' cards')].filter(Boolean).join('　'))}</span></summary>
@@ -417,7 +423,7 @@ function mixPage(){
   $('#editMix').disabled=$('#mixDraw').disabled=true
   transcript()
   try{await inLang(msg.en,()=>compose(state,msg,charts(msg.birth,msg.deck).map((v,i)=>msg.ids.includes(i)?v:null),envNow()))}
-  catch(e){msg.generated=null;msg.why=e?.message}
+  catch(e){msg.generated=null;msg.why=['TypeError','TimeoutError','AbortError'].includes(e?.name)?'network':e?.message}
   finally{
    msg.loading=false;state.busy=false
    if(mix===state){
@@ -478,7 +484,8 @@ function mixPage(){
   const reply=!drawn&&isReply(q,last,own)&&!!wellness===!!last.wellness
   // A reply without its own topic keeps the chart evidence of the turn it answers.
   const inherit=reply&&!wellness&&!own.length&&!requested(q).length&&last.keys.length>0
-  const keys=wellness||starQuestion(q).length&&!own.length?[]:inherit?last.keys:topicsFor(q,currentKey())
+  let keys=wellness||starQuestion(q).length&&!own.length?[]:inherit?last.keys:topicsFor(q,currentKey())
+  if(creative&&!keys.length&&!wellness&&!drawn&&!starQuestion(q).length)keys=anyTopic(q)
   const method=wellness?{ids:[],kind:'wellbeing',specific:true,draw:false}:inherit?{ids:last.ids,kind:last.kind,specific:last.specific,draw:false}:plan(q,keys,last,d)
   if(creative&&!method.ids.length&&!method.specific){
    if(last&&(reply||/^(那|再|如果|what if|then|so |and )/i.test(q)))method.ids=last.ids
@@ -522,4 +529,4 @@ function mixPage(){
 
 function render(){head();mixPage()}
 openMix()
-if(hasAI)fetch(api+'/status').then(r=>r.json()).then(r=>{model=r.model===true;localModel=r.local===true;creative=(localModel||site&&r.online===true)&&r.synthesis===true;canRate=local&&r.ratings===true;outdated=local&&creative&&(r.reading!==true||r.stale===true);if(model){saveForm();render()}}).catch(()=>{})
+if(hasAI)fetch(api+'/status').then(r=>r.json()).then(r=>{model=r.model===true;localModel=r.local===true;creative=(localModel||site&&r.online===true)&&r.synthesis===true;canRate=(local||site)&&r.ratings===true;outdated=local&&creative&&(r.reading!==true||r.stale===true);if(model){saveForm();render()}}).catch(()=>{if(site){unreachable=true;saveForm();render()}})

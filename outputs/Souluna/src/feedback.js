@@ -1,22 +1,24 @@
-// 👍 and 👎 under each AI answer. The local server keeps them in one file on this computer.
-// Birth date, time and place are never sent. The question, answer and chart facts are.
+// 👍 and 👎 under each AI answer. Birth date, time and place are never sent.
+// On this computer the local server keeps them in one file, with the question, answer and chart facts.
+// The public page sends only the rating, reasons, topics and language, plus the question and answer if the visitor ticks the box.
 import {historyFor,shownQ} from './context.js'
+import {api,site} from './service.js'
 const reasons=[['off','没答到我的问题','Missed my question'],['vague','空话太多','Too vague'],['wrong','和我的情况不符','Does not fit me'],['chart','命盘或牌说错了','Chart or card is wrong'],['hard','看不懂','Hard to understand'],['stiff','语气生硬','Sounds robotic']]
 const where='work/ratings/ratings.jsonl'
 // One rating per written answer, so the Chinese and English versions are rated separately.
 const kept=new WeakMap(),live=new Map()
 let total=null,queue=Promise.resolve()
 const post=job=>queue=queue.catch(()=>{}).then(async()=>{
- const r=await fetch('/rate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(job),signal:AbortSignal.timeout(8000)})
+ const r=await fetch(api+'/rate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(job),signal:AbortSignal.timeout(8000)})
  if(!r.ok)throw Error('not saved')
- return total=await r.json()
+ const sum=await r.json();return total=site?null:sum
 })
 export function rate(box,m,state,openList){
  const v=m.generated,en=!!m.en,t=(a,b)=>en?b:a
- if(!kept.has(v)){const r={id:crypto.randomUUID(),rating:null,reasons:[],better:'',draft:'',open:false,note:''};kept.set(v,r);live.set(r.id,r)}
+ if(!kept.has(v)){const r={id:crypto.randomUUID(),rating:null,reasons:[],better:'',draft:'',open:false,share:false,note:''};kept.set(v,r);live.set(r.id,r)}
  const r=kept.get(v)
  r.box=box
- box.innerHTML='<div class="thumbs"><button type="button" data-rate="good" aria-label="'+t('这条回答好','Good answer')+'">👍</button><button type="button" data-rate="bad" aria-label="'+t('这条回答不好','Bad answer')+'">👎</button><span role="status"></span><button type="button" class="kept"></button></div><form class="why"><p>'+t('哪里不好？可以多选。','What went wrong? Pick any that apply.')+'</p><div class="topics">'+reasons.map(([k,zh,e])=>'<button type="button" data-why="'+k+'">'+t(zh,e)+'</button>').join('')+'</div><label>'+t('它应该怎么说？（可不填）','What should it have said? (optional)')+'<textarea maxlength="2000" rows="3"></textarea></label><button class="save">'+t('保存','Save')+'</button></form>'
+ box.innerHTML='<div class="thumbs"><button type="button" data-rate="good" aria-label="'+t('这条回答好','Good answer')+'">👍</button><button type="button" data-rate="bad" aria-label="'+t('这条回答不好','Bad answer')+'">👎</button><span role="status"></span><button type="button" class="kept"></button></div><form class="why"><p>'+t('哪里不好？可以多选。','What went wrong? Pick any that apply.')+'</p><div class="topics">'+reasons.map(([k,zh,e])=>'<button type="button" data-why="'+k+'">'+t(zh,e)+'</button>').join('')+'</div><label class="say">'+t('它应该怎么说？（可不填）','What should it have said? (optional)')+'<textarea maxlength="2000" rows="3"></textarea></label><button class="save">'+t('保存','Save')+'</button></form>'+(site?'<label class="share"><input type="checkbox">'+t('把这条问题和回答也发给灵犀，帮助改进。勾选前请确认里面没有隐私。','Also share this question and answer to help improve Souluna. Check first that they hold nothing private.')+'</label>':'')
  const find=s=>box.querySelector(s),area=find('textarea'),form=find('form')
  area.value=r.draft
  const sync=()=>{
@@ -24,27 +26,30 @@ export function rate(box,m,state,openList){
   box.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rate===r.rating)))
   box.querySelectorAll('[data-why]').forEach(b=>b.setAttribute('aria-pressed',String(r.reasons.includes(b.dataset.why))))
   form.hidden=!(r.open&&r.rating==='bad')
-  find('[role=status]').textContent=r.note==='error'?t('没存上，请再点一次。','Not saved. Please try again.'):r.note==='busy'?t('正在保存…','Saving…'):r.rating?t('已存到这台电脑','Saved on this computer'):t('这条回答怎么样？只存在这台电脑。','How was this answer? Saved on this computer only.')
+  // On the public page typed text is sent only together with the shared question and answer.
+  if(site){const s=find('.share');s.hidden=!r.rating;s.firstChild.checked=r.share;find('.say').hidden=!r.share}
+  find('[role=status]').textContent=r.note==='error'?t('没存上，请再点一次。','Not saved. Please try again.'):r.note==='busy'?t('正在保存…','Saving…'):site?r.rating?r.share?t('谢谢，已连同问答一起发送','Thank you. Sent with the question and answer'):t('谢谢，已记下','Thank you, noted'):t('这条回答怎么样？','How was this answer?'):r.rating?t('已存到这台电脑','Saved on this computer'):t('这条回答怎么样？只存在这台电脑。','How was this answer? Saved on this computer only.')
   const n=total&&total.good+total.bad
   find('.kept').hidden=!n;find('.kept').textContent=n?t('共 '+n+' 条',n+' in total'):''
  }
  r.sync=sync
  const store=change=>{
-  const before={rating:r.rating,reasons:r.reasons,better:r.better}
+  const before={rating:r.rating,reasons:r.reasons,better:r.better,share:r.share}
   Object.assign(r,change,{note:'busy'});r.sync()
   const facts=(v.facts||v.clues||[]).map(({source,text,card})=>({source,text,...(card?{card}:{})}))
-  const job=r.rating?{save:{id:r.id,rating:r.rating,reasons:r.reasons,better:r.better,question:shownQ(m),answer:v.answer,history:historyFor(state.chat,m),facts,topics:m.keys,language:en?'en':'zh',engine:v.engine||'',translated:!!v.translated}}:{remove:r.id}
+  const job=site?{id:r.id,rating:r.rating,reasons:r.reasons,topics:m.keys,language:en?'en':'zh',...(r.rating&&r.share?{share:{question:shownQ(m),answer:v.answer,better:r.better}}:{})}:r.rating?{save:{id:r.id,rating:r.rating,reasons:r.reasons,better:r.better,question:shownQ(m),answer:v.answer,history:historyFor(state.chat,m),facts,topics:m.keys,language:en?'en':'zh',engine:v.engine||'',translated:!!v.translated}}:{remove:r.id}
   const turn=r.turn=(r.turn||0)+1
   return post(job).then(()=>{if(r.turn===turn)r.note=''},()=>{if(r.turn===turn)Object.assign(r,before,{note:'error'})}).then(()=>live.forEach(x=>x.sync?.()))
  }
  box.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{
   const next=b.dataset.rate===r.rating?null:b.dataset.rate
   r.open=next==='bad'
-  store({rating:next,reasons:[],better:''})
+  store({rating:next,reasons:[],better:'',...(next?{}:{share:false})})
  })
+ if(site)find('.share input').onchange=e=>store({share:e.target.checked,better:''})
  box.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>{const k=b.dataset.why;store({reasons:r.reasons.includes(k)?r.reasons.filter(x=>x!==k):[...r.reasons,k]})})
  area.oninput=()=>r.draft=area.value
- form.onsubmit=e=>{e.preventDefault();store({better:area.value.trim()}).then(()=>{if(r.note!=='error'){r.open=false;r.sync()}})}
+ form.onsubmit=e=>{e.preventDefault();store({better:site&&!r.share?'':area.value.trim()}).then(()=>{if(r.note!=='error'){r.open=false;r.sync()}})}
  find('.kept').onclick=openList
  sync()
 }

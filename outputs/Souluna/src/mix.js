@@ -23,8 +23,18 @@ export function scope(q,active){
  if(/只看|单看|仅看|only|alone/i.test(q)||ids.length>1)return ids
  return /加上|再看|加进|也看|加入|结合|一起|add|include|also|with/i.test(q)?[...new Set([...active,...ids])]:ids
 }
+// Research grants, academic titles and public posts are work. A home purchase is money.
+const WORK=/青基|优青|杰青|国自然|国社科|自科|社科基金|自然科学基金|面上项目|基金(?:项目|申请|评审)|科研|课题|本子|职称|副?教授|副高|正高|讲师|博后|博士后|评上|公务员|考公|国考|省考|编制|考编|上岸|事业单位|项目|客户|老板|领导|\b(?:grants?|funding|fellowship|tenured?|professor(?:ship)?|postdoc|research|civil service|boss|clients?)\b/i
+const HOME=/[买卖]房|[买卖]车|房贷|首付|\bmortgage\b|\b(?:buy|sell)(?:ing)? (?:a |my |the )?(?:house|home|flat|apartment|car)\b/i
+// Greetings and thanks need no reading.
+export const smallTalk=q=>/^(?:你好|您好|哈喽|哈啰|嗨|在吗|在么|早上好|晚上好|谢谢|多谢|好的?|嗯+|测试|试试|hi|hello|hey|thanks?|thank you|ok(?:ay)?|test(?:ing)?)[啊呀吗哦你\s\p{P}]*$/iu.test(q.trim())||!/\p{L}/u.test(q)
+// With an AI to answer, any real question gets a reading. One without a known subject is read from the person's own chart.
+export const anyTopic=q=>smallTalk(q)||/宫主|house ruler|日主|日干|day master|day stem|第[一二三四五1-5]张|(?:first|second|third|fourth|fifth) card/i.test(q)?[]:['growth']
 export function topicsFor(q,prev){
  let ids=detect(q,prev)
+ const own=detect(q,[]).length>0
+ if(!own&&WORK.test(q))ids=['career']
+ else if(!own&&HOME.test(q))ids=['money']
  if(/进公司|入职|企业|\bfor work\b|\boffer\b|工作机会|海外任职|职业选择|换公司|岗位|轮岗|getting a job/i.test(q)&&!ids.includes('career'))ids=[...ids,'career']
  if((/^(那|如果|再|what about|how about|and |what if)/i.test(q))&&prev.some(k=>['abroad','move','study'].includes(k))&&ids.some(k=>['love','marriage','career'].includes(k)))ids=[...new Set([...prev,...ids])]
  if(/只看|仅看|only/i.test(q)&&requested(q).length&&!detect(q).length&&prev.length&&!/日主|宫主|第.张|day master|house ruler/i.test(q))return prev
