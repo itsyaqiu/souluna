@@ -6,6 +6,7 @@ let creative=false,outdated=false,canRate=false
 import {combine,plan,topicsFor,requested,wantsDraw,bareDraw,wantsChart,drawCount} from './mix.js'
 import {isReply,shownQ} from './context.js'
 import {rate,ratingList} from './feedback.js'
+import {situationOf,said as saidSo,choices} from './situation.js'
 import baseDB from './db.json'
 import classics from './classics.json'
 import plain from './plain.json'
@@ -332,12 +333,19 @@ function mixPage(){
    const dealt=selected[0]&&!m.waiting&&!m.wellness&&(m.drawn||!shown.includes(m.deck))?spreadHTML(selected[0],shown.length+'-'+state.chat.indexOf(m)):''
    if(selected[0])shown.push(m.deck)
    const text=m.factOnly&&facts?proof({facts:[],refs:m.factRefs}):m.waiting?'<p role="status">'+t('等你填好出生资料，就开始解读…','Waiting for your birth details…')+'</p>':generated(m,env)||(m.wellness?localReflection(m,env):'<small>'+t('本地参考 · 未使用自由生成','General guidance · Not written by AI')+'</small>'+combine(m,selected,env))
-   return '<div class="bubble usr">'+esc(shownQ(m))+'</div>'+(m.asking?'<p class="hint turning" role="status">'+(m.want?'Translating into English…':'正在翻译成中文…')+'</p>':'')+'<div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+dealt+(m.factOnly?facts+text:((facts||dealt||ahead)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+(rated(m)?'<div class="rate"></div>':'')+'</div>'
+   return '<div class="bubble usr">'+esc(shownQ(m))+'</div>'+(m.asking?'<p class="hint turning" role="status">'+(m.want?'Translating into English…':'正在翻译成中文…')+'</p>':'')+'<div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+(m.about&&rated(m)?'<div class="standing"><span>'+t('你现在的情况：','Where you are now:')+'</span>'+choices(m.about,t).map(([k,v])=>'<button type="button" data-now="'+k+'" aria-pressed="'+(m.now===k)+'">'+v+'</button>').join('')+(m.now==='ask'?'<small>'+t('盘里看不出来。选一下，会按你的情况重讲。','The chart cannot show this. Pick one for a reading that fits.')+'</small>':'')+'</div>':'')+dealt+(m.factOnly?facts+text:((facts||dealt||ahead)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+(rated(m)?'<div class="rate"></div>':'')+'</div>'
   })).join('')
   // Remember what the reader opened, because the chat is drawn again after every message.
   const groups=[...document.querySelectorAll('#chat .mixed-answer')]
   groups.forEach((g,i)=>{
    const m=state.chat[i];if(!m)return
+   g.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{
+    if(state.busy||state.turning||m.now===b.dataset.now)return
+    m.now=(state.now??={})[m.about]=b.dataset.now
+    // The old answer goes, the question keeps both languages.
+    if(m.said)for(const k of Object.keys(m.said))m.said[k]={q:m.said[k].q}
+    m.generated=null;run(m)
+   })
    const bar=g.querySelector('.rate');if(bar)rate(bar,m,state,()=>ratingList(pop,{t,esc}))
    g.querySelectorAll('[data-fold]').forEach(d=>d.ontoggle=()=>{(m.open??={})[d.dataset.fold]=d.open})
    g.querySelectorAll('[data-cite]').forEach(b=>b.onclick=()=>{
@@ -476,7 +484,7 @@ function mixPage(){
    Object.assign(method,{ids:[0,...(/命盘/.test(q)?[2,1]:requested(q).filter(i=>i))],specific:true,draw:false})
   }else if(wantsChart(q)&&!wellness&&!requested(q).length){
    Object.assign(method,{ids:[2,1],specific:false,draw:false})
-  }else if(b&&keys.length&&!wellness&&!requested(q).length&&(!method.specific||timing(q)))method.ids=[...new Set([...method.ids,2,1])]// Use both charts whenever they are known.
+  }else if((b||method.ids.some(i=>i))&&keys.length&&!wellness&&!requested(q).length&&(!method.specific||timing(q)))method.ids=[...new Set([...method.ids,2,1])]// Use both charts, also when the birth details are only about to be asked for.
   const {ids}=method
   const auto=method.draw&&(keys.length>0||/用.{0,3}塔罗|塔罗.{0,4}[看算占测]|(?:use|with|by) (?:the )?tarot|tarot reading/i.test(q))&&!/第[一二三四五1-5]张|(?:first|second|third|fourth|fifth) card/i.test(q)
   if(auto){
@@ -489,6 +497,9 @@ function mixPage(){
   const context=last&&/^(那|再|and |what about|how about|when|next year)/i.test(q)&&keys.some(k=>last.keys.includes(k))?last.q+' '+q:q
   const defaults=keys.map(k=>topicIndex(k,q)||(!detect(q).length&&last?.keys.includes(k)?last.defaults[last.keys.indexOf(k)]:0))
   const msg={q,context,keys,wellness,reply,...method,draw:auto,birth:b,deck:state.deck,pending,defaults,picks:[],a:'answer',drawn,en:/[一-鿿]/.test(q)?false:/[a-z]{2}/i.test(q)?true:en}
+  // Whether they are already abroad or married is not in the chart. Remember what they said, and offer a choice if they have not.
+  const about=wellness?undefined:situationOf(keys)
+  if(about){state.now??={};const now=saidSo(q,about);if(now)state.now[about]=now;msg.about=about;msg.now=state.now[about]||'ask'}
   state.chat.push(msg);state.draft=form.q.value=''
   if(!history.includes(state))history.unshift(state)
   if(editing)saveForm()

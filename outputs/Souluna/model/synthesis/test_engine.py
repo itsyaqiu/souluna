@@ -90,6 +90,19 @@ assert box.part.scale==8
 # When sources disagree the prompt asks for both sides, and only then.
 for en,x,y in((False,'好的一面：顺。另一面：分开。','两面都要讲到'),(True,'The good side: luck. The other side: distance.','tell them both')):
  assert y in reading.prompt('x',[dict(source='astro',text=x)],en)[0]['content'] and y not in reading.prompt('x',[dict(source='astro',text='z')],en)[0]['content']
+# Nobody is assumed to be still at home or unmarried. The chart cannot show it.
+for en,zh in ((False,'不要当成还没出去'),(True,'do not assume they have not left')):assert zh in reading.prompt('x',[dict(source='astro',text='z')],en,now=('abroad','ask'))[-1]['content']
+F=[dict(source='astro',text='z')];stay='你在外面已经站稳了，接下来多半是安顿和换城市的事。'*14;early='那得等到大后年才适合出国。'
+assert reading.check(stay+early,F,'','x',False,now=('abroad','done'))[0]==stay,'an answer must not tell someone abroad to wait to leave'
+assert early in reading.check(stay+early,F,'','x',False)[0]
+assert reading.check(stay+'你已经走出来了，这一点盘里是能看到的。',F,'','x',False,now=('abroad','done'))[0]==stay
+assert reading.check(early*30,F,'','x',False,now=('abroad','ask'))[1]=='now' and reading.standing(dict(now=dict(about='x',is_='y'))) is None and reading.standing(dict(now=[1])) is None
+# The past is told first and as a guess, this year may be mentioned once it has a fact, and an answer that skips the past is redone.
+H=[dict(source='time',text='以前，2020 年（阻力较多）：竞争和花销容易变多'),dict(source='time',text='眼下，2026 年（略有助力）：正式的职位比较容易谈成'),dict(source='time',text='2028 年（略有助力）：贵人帮忙')]
+u=reading.prompt('我以前事业如何',H,False,today='2026-12-30');assert '对方问的是以前' in u[-1]['content'] and '不要再说今年' not in u[-1]['content'] and '往回看' in u[0]['content']
+assert '往回看，资料里' not in reading.prompt('x',H[2:],False,today='2026-12-30')[0]['content']
+only='2028 年有人愿意帮你，手上的活可以往前赶一赶。'*20;assert reading.check(only,H,'','x',False)[1]=='past' and reading.check(only+'往回看，2020 年多半比较累。',H,'','x',False)[1]!='past'
+assert reading.check(stay+'不过，你也说过，你不服输。',F,'','x',False)[0]==stay,'words must not be put in their mouth'
 # Switching language keeps the reading: same years, same cards, same paragraphs, nothing left in the old language.
 import translate as tr
 zh='有机会，但要自己推。\n\n2028 年机会多，权杖八说的是进展快。';ok='There is a chance, but you have to push for it yourself.\n\n2028 opens more doors, and the Eight of Wands is about things moving fast.'

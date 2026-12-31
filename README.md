@@ -13,7 +13,8 @@ Souluna is a bilingual web app for exploring BaZi (Four Pillars), Western astrol
 - **Charts by default.** Questions are read from the BaZi and birth charts. Cards are drawn only when you press Draw or ask for them, for example “draw three cards” or 抽牌.
 - **Calculated facts, written by AI.** The page works out the charts, cards and years. The model only puts them into words, and code checks card names, houses and years before an answer is shown.
 - **References.** Small numbers in an answer open a list of what each paragraph draws on, with links. Most chart lines link to their own sources.
-- **Next five years.** An outlook based on year pillars and Jupiter and Saturn transits, using rules written for this project.
+- **Past, present and future.** Up to ten past years, this year and the next five, based on year pillars and Jupiter and Saturn transits, using rules written for this project. Past years are the same rules run backwards, so readers can compare them with what happened.
+- **No assumptions about you.** A chart cannot show whether you already live abroad or are married. The app offers a choice above the answer and remembers it for that chat.
 - **Folded sections.** BaZi, birth chart and the outlook stay closed until clicked.
 - **Two languages.** The language button also translates the questions and answers already on the page.
 

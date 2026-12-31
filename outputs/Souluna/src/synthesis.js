@@ -1,7 +1,7 @@
 import {readTopic} from './reading.js'
-import {historyFor} from './context.js'
+import {historyFor,shownQ} from './context.js'
 import {findings} from './findings.js'
-import {forecast,serious,levels} from './forecast.js'
+import {forecast,serious,levels,looksBack} from './forecast.js'
 import {cap} from './names.js'
 import {mark,cite as sourceLine,fromBooks} from './cites.js'
 const pad=x=>String(x).padStart(3,'0')
@@ -150,6 +150,14 @@ export function evidence(m,charts,env){
    add(s,(r.base?t('说的是你自己：','About you: '):'')+(r.ok===false?r.head+t('。','. ')+r.text:r.text.replace(/[。.]$/,'')+t('（',' (')+r.head+t('）',')')),undefined,{label:r.head,tag:r.tag,src:r.src})
   const f=forecast(m,charts,env)
   if(f){
+   // What was and what is, then what may come. A follow-up only looks back when it asks to.
+   const line=(r,lead)=>add('time',lead+r.y+t(' 年（'+levels[r.level][0]+'）：',' ('+levels[r.level][1]+'): ')+(r.plain.map(x=>cap(x)).join(t('；','. '))||t('平平稳稳，没什么特别的','nothing stands out')),undefined,{label:r.y+t(' 年：',': ')+t(...levels[r.level]),note:t('用同一套规则倒着推的，可以和你的真实经历对一对。','The same rules run backwards, so you can compare it with what really happened.')})
+   if(!m.reply||looksBack(m.q)){
+    const named=f.past.filter(r=>m.q.includes(r.y)),seen=new Set([...f.good,...f.hard,...named])
+    for(const r of f.past)if(seen.has(r)&&r.y!==f.thisYear)line(r,t('以前，','Past: '))
+    if(f.before)add('time',t('以前，'+f.before.from+'–'+f.before.to+' 年那十年的大方向：','Past: those ten years, '+f.before.from+'–'+f.before.to+', as a whole: ')+f.before.text)
+    const now=f.past.find(r=>r.y===f.thisYear);if(now)line(now,t('眼下，','Now: '))
+   }
    add('time',f.sum.replace('倾向：','大方向：'))
    for(const r of m.reply?f.rows.slice(0,3):f.rows)add('time',r.y+t(' 年（'+levels[r.level][0]+'）：',' ('+levels[r.level][1]+'): ')+(r.plain.map(x=>cap(x)).join(t('；','. '))||t('平平稳稳，没什么特别的','nothing stands out')),undefined,{label:r.y+t(' 年：',': ')+t(...levels[r.level]),note:t('由程序按流年、木星和土星的位置推算，规则由本项目拟定。','Calculated from year pillars and the positions of Jupiter and Saturn, using rules written for this app.')})
    if(f.theme)add('time',f.theme)
@@ -184,9 +192,9 @@ export async function compose(state,msg,charts,env){
   const topic=env.by['topic.'+k+'.astro']
   return topic.missing[+env.en]+' '+topic.limit[+env.en]
  })
- const question=angles.length?msg.q+'\n'+env.t('参考角度（非个人事实）：','Reflection prompts (not personal facts): ')+angles.join(' '):msg.q
+ const asked=shownQ(msg),question=angles.length?asked+'\n'+env.t('参考角度（非个人事实）：','Reflection prompts (not personal facts): ')+angles.join(' '):asked
  const response=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-  question,asked:msg.q,facts:facts.map(({source,text,card})=>({source,text,...(card?{card}:{})})),today:new Date().toLocaleDateString('en-CA'),history,language:env.en?'English':'中文',clues:clues.map(({text,source})=>({text,source}))
+  question,asked,...(msg.about?{now:{about:msg.about,is:msg.now}}:{}),facts:facts.map(({source,text,card})=>({source,text,...(card?{card}:{})})),today:new Date().toLocaleDateString('en-CA'),history,language:env.en?'English':'中文',clues:clues.map(({text,source})=>({text,source}))
  }),signal:AbortSignal.timeout(70000)})
  if(!response.ok)throw Error('unavailable')
  const result=await response.json()

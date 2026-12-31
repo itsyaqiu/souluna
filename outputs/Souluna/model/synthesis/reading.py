@@ -11,8 +11,8 @@ CARD=r'(?:权杖|圣杯|宝剑|星币)(?:[一二三四五六七八九十]|侍从
 OUTSIDE=re.compile(r'签证|抽签|\bh-?1b\b|身份(?:问题|转换|变动|调整|申请|办)|获批|绿卡|官司|诉讼|判决|彩票|中奖|号码|股票|基金|币圈|比特币|怀孕|visa|permit|green card|lawsuit|court|lottery|stock|crypto|bitcoin|pregnan',re.I)
 MIND=re.compile(r'(?:他|她|对方)(?:现在|目前|最近)?(?:可能|应该|其实|也许|或许)?(?:还|也|是)?(?:在用|在「|觉得|心里|内心|想要|不想|认为|害怕|犹豫|固执|放不下|有点想|对你)|\b(?:he|she|they)(?: is| are|’s|\'s)? (?:may |might |probably |likely |still )*(?:feel|think|want|afraid|confused|torn|stubborn|thinking|feeling)\w*',re.I)
 ASKMIND=re.compile(r'(?:他|她|对方|前任|前男友|前女友).{0,6}(?:心里|内心|爱不爱|爱我|喜欢我|喜不喜欢|想我|想没想|在乎|怎么想|想什么|后悔|放下我)|\b(?:he|she|they|my ex)\b.{0,16}\b(?:love|like|miss|care|think|feel|regret|over me)',re.I)
-VAGUE=re.compile(r'能量|气场|磁场|宇宙|命运(?:的)?轨迹|\b(?:cosmic|vibes?|vibrations?)\b|the universe|\benerg(?:y|ies) (?:of|field|around|shift)',re.I)
-GUESS=re.compile(r'你(?:其实|心里|应该|大概|肯定)*(?:早就|已经)?.{0,4}(?:盘算|纠结|考虑|犹豫|挣扎)(?:了)?(?:很久|好久|挺久|许久|半天)|(?:感觉|感受|看)(?:得)?(?:到|出)?你(?:现在|目前)的?心情|(?:感受|感觉|体会|理解)(?:得)?到你|你心里(?:头)?的(?:纠结|焦虑|不安)|you(?:’ve|\'ve| have) (?:clearly |probably |already )?been (?:thinking|wrestling|struggling|agonizing)',re.I)
+VAGUE=re.compile(r'能量|气场|磁[场場]|宇宙|命运(?:的)?轨迹|\b(?:cosmic|vibes?|vibrations?)\b|the universe|\benerg(?:y|ies) (?:of|field|around|shift)',re.I)
+GUESS=re.compile(r'你(?:也|自己|刚才|之前)*(?:说过|提过|提到过)|你(?:其实|心里|应该|大概|肯定)*(?:早就|已经)?.{0,4}(?:盘算|纠结|考虑|犹豫|挣扎)(?:了)?(?:很久|好久|挺久|许久|半天)|(?:感觉|感受|看)(?:得)?(?:到|出)?你(?:现在|目前)的?心情|(?:感受|感觉|体会|理解)(?:得)?到你|你心里(?:头)?的(?:纠结|焦虑|不安)|you(?:’ve|\'ve| have) (?:clearly |probably |already )?been (?:thinking|wrestling|struggling|agonizing)',re.I)
 OVER=re.compile(r'(?:很大|非常大|极大)的?(?:机会|希望|把握|概率)|(?:机会|希望|把握|概率)(?:很|非常|特别)大|\b(?:great|excellent|very good|really good) (?:chance|shot|odds)',re.I)
 # Said by the program, so it is always there and always first.
 def limit(q,en):
@@ -52,6 +52,8 @@ CHART=(('''问题：我适合养猫吗？
 资料：
 - 像刀剑，果断、讲义气，不怕硬碰硬（日主是庚金，代表你自己的那个字）
 - 家里需要安静，下班后要有独处的时间（4宫的宫主星月亮落在12宫）
+- 以前，2024 年（阻力较多）：家里的事容易耗精力
+- 眼下，2026 年（平稳）：没有特别的线索
 - 大方向：近两年比较平，适合先准备。
 - 2027 年（平稳）：没有特别的线索
 - 2028 年（阻力较多）：花销容易变多''',
@@ -60,6 +62,8 @@ CHART=(('''问题：我适合养猫吗？
 先说我为什么觉得你行。八字里有一个字是专门看你自己的，你这个字是庚金，老话说像一把刀，做事干脆，认下来的事会管到底。养猫最怕一开始新鲜，过两个月嫌麻烦，你不太像这种人。猫半夜吐了，你大概会骂骂咧咧爬起来，然后还是把它带去医院。
 
 要当心的是另一头。你盘里管家的那颗星躲在12宫，那是个喜欢清静、不爱被打扰的地方，所以下班回来那一两个小时，最好谁都别找你。小猫可不管这些，凌晨四点在你脸上跑酷，把杯子一个一个推下桌，头两个月够你受的。成年猫就不一样，它睡它的，你歇你的，反倒是个伴。
+
+往回看一眼。按老法子倒推，2024 年你家里多半不太省心，可能是搬家折腾，也可能是跟一起住的人处得累，那会儿养猫就是给自己添乱。你对一对，是不是这么回事。眼下 2026 年倒是缓下来了，没什么大起大落，心里腾得出地方。
 
 时间上不用赶。按老法子推，2027 年平平稳稳，没什么要特别避开的，正好慢慢挑。2028 年花钱的地方会多一些，绝育、疫苗这些大头最好赶在那之前办完，别都挤到一块儿。
 
@@ -71,6 +75,8 @@ CHART=(('''问题：我适合养猫吗？
 Notes:
 - Like a blade: decisive, loyal, not afraid of a fight (Your Day Master is Yang Metal, the part of the chart that stands for you)
 - Home needs to be quiet, with time alone after work (The ruler of house 4 is the Moon, in house 12)
+- Past: 2024 (Uphill): home matters tend to wear you out
+- Now: 2026 (Steady): nothing stands out
 - Overall: the next two years are fairly even, good for getting ready.
 - 2027 (Steady): nothing stands out
 - 2028 (Uphill): spending tends to run higher''',
@@ -79,6 +85,8 @@ Notes:
 Here's why I think you'd be good at it. In BaZi there's one part of the chart that stands for you, and yours is Yang Metal, which people have always compared to a blade. You make up your mind and you follow through. Plenty of people love a cat for two months and then get tired of the litter box. You're more the type to grumble at 3 a.m., get out of bed anyway, and drive it to the vet.
 
 The part to watch is your quiet time. The planet that looks after home in your chart sits in house 12, which is the keep-the-door-closed part of life. So that first hour after work is probably when you want nobody to need anything from you. A kitten won't care. It'll sprint across your face at four in the morning and push every glass you own off the counter. A grown cat naps while you decompress, and that's real company.
+
+Looking back for a second: running the traditional method backwards, 2024 was probably a tiring year at home. Maybe a move, maybe someone you lived with. A cat back then would've been one more thing on the pile. Check that against what you remember. 2026 has been calmer, so you've got room for one now.
 
 There's no rush on timing. Going by the traditional method, 2027 looks pretty even, so take your time and pick well. Money gets tighter in 2028, so I'd have the big vet bills, like shots and spaying, done before then.
 
@@ -119,9 +127,35 @@ The future card is the one I like. The Queen of Swords is direct without being m
 So the three of them go from stalling, to bickering, to actually talking, and your job is to keep the middle part short. Print the last three bills and settle two things: how you split it from now on, and what day the money gets sent. Send a text first, something like "Free Saturday afternoon? I'd love to figure out how we split utilities," so nobody feels ambushed.
 
 Are you two splitting it evenly right now, or by who uses more?'''))
-def prompt(q,facts,en,prior='',retry='',today=''):
+# Whether someone is already abroad or married is not in the chart. The page sends what they said, or 'ask'.
+NOW={('abroad','done'):('对方已经在国外生活了，这是对方自己说的，不是盘里看出来的。不要讲什么时候才能出去，也不要劝先准备好再出去。讲盘里哪几点和“已经走出去了”对得上，对不上的就直说看不出来，不要硬圆。往后几年讲在外面的日子：安顿、工作、搬家换城市、留下还是回来。',
+  'They already live abroad. They told you so, the chart did not show it. Do not talk about when they will get to go or tell them to prepare before leaving. Say which points in the chart fit having moved, and say plainly when one does not. The coming years are about life there: settling in, work, moving cities, staying or going back.'),
+ ('abroad','not'):('对方还没出国。','They have not moved abroad yet.'),
+ ('abroad','ask'):('不知道对方是不是已经在国外，盘里也看不出来，所以不要当成还没出去。前两段里就分开讲：“如果你已经在国外了”，往后几年是安顿、换城市、留下还是回来；“如果你还没出去”，哪几年比较顺。',
+  'You do not know whether they already live abroad, and the chart cannot show it, so do not assume they have not left. Within the first two paragraphs cover both: "If you\'re already abroad", the coming years are about settling in, changing cities, staying or going back; "If you haven\'t left yet", which years look easier.'),
+ ('marriage','done'):('对方已经结婚了，这是对方自己说的，不是盘里看出来的。不要讲什么时候能结婚或遇到对象，讲两个人的日子怎么过。','They are already married. They told you so, the chart did not show it. Do not talk about when they will marry or meet someone. Talk about living together.'),
+ ('marriage','not'):('对方还没结婚。','They are not married yet.'),
+ ('marriage','ask'):('不知道对方是不是已经结婚，盘里也看不出来，所以不要当成还没结。前两段里就分开讲：“如果你已经结婚了”，讲两个人的日子；“如果你还没结”，哪几年比较合适。',
+  'You do not know whether they are already married, and the chart cannot show it, so do not assume either. Within the first two paragraphs cover both: "If you\'re already married", life together; "If you\'re not married yet", which years suit it.')}
+TOLD={('abroad','done'):('（我已经在国外生活了。）',' (I already live abroad.)'),('marriage','done'):('（我已经结婚了。）',' (I am already married.)')}
+# Sentences that only make sense for someone who has not left or married yet.
+EARLY={'abroad':re.compile(r'(?:等到|得等|要等).{0,24}(?:出国|出去|远行|走出去)|(?:如果|要是|一旦)你?(?:真的|真|确实)?(?:想|要|打算|决定)(?:要|去)?(?:出国|出去|走出去|远行)|(?:想|准备|打算)(?:好)?(?:出国|走出去)|(?:真正)?迈出(?:那|这)一步|还没(?:有)?(?:出国|出去|走出去)|出国的?(?:机会|时机)|\b(?:before|when|once|if) you (?:do |finally |actually |decide to )?(?:go|leave|move) (?:abroad|overseas)|chance to (?:go|move) (?:abroad|overseas)|haven[’\']t left',re.I),
+ 'marriage':re.compile(r'(?:什么时候|等到|得等|要等).{0,24}结婚|还没(?:有)?结婚|遇到.{0,12}(?:的人|对象|正缘)|\b(?:when|before|once) you (?:get married|marry)|meet someone|not married yet',re.I)}
+# What they told us must not come back as something the chart revealed.
+CREDIT=re.compile(r'(?:已经|早就)[^。]{0,20}(?:盘|八字)[^。]{0,8}(?:看到|看得|看出|显示)|(?:盘|八字)[^。]{0,8}(?:看到|看得|看出|显示)[^。]{0,12}(?:已经|早就)|\bchart (?:shows?|says?|tells? me|is showing)\b[^.]{0,30}\balready\b',re.I)
+BOTH={'abroad':re.compile(r'(?:已经|早就)(?:人)?(?:在|出|到|走|搬|住)|already (?:abroad|overseas|living|there|moved|left|gone)',re.I),'marriage':re.compile(r'(?:已经|早就)(?:结|成家|是夫妻)|already married',re.I)}
+# Years already lived. The page works them out with the same rules, run backwards.
+NOWYEAR=re.compile('眼下，|Now: ')
+ASKPAST=re.compile(r'以前|过去|从前|之前|曾经|当年|前几年|这些年|这几年|去年|前年|往回|倒推|in the past|used to|past (?:few )?years|last year|looking back|have i been|so far|\b(?:was|were) (?:my|i)\b',re.I)
+def past(facts):
+ return [y for f in facts for y in re.findall(r'^(?:以前，|Past: )(20\d\d)(?: 年（| \()',f['text'])]
+def standing(data):
+ now=data.get('now') or {}
+ key=(now.get('about'),now.get('is')) if isinstance(now,dict) else None
+ return key if key in NOW else None
+def prompt(q,facts,en,prior='',retry='',today='',now=None):
  has=lambda *k:any(f['source'] in k for f in facts)
- cards=[f['card'] for f in facts if f.get('card')];chart=has('bazi','astro','time');s=VOICE[en]
+ back=past(facts);cards=[f['card'] for f in facts if f.get('card')];chart=has('bazi','astro','time');s=VOICE[en]
  # Sources disagree on a few placements. Left alone, the model keeps the kind half and drops the other.
  both=any(re.search('另一面：|The other side: ',f['text']) for f in facts)
  # A result nobody can read must not open with a verdict.
@@ -129,7 +163,7 @@ def prompt(q,facts,en,prior='',retry='',today=''):
  if en:
   if prior:s+='\n\nYou are already in the middle of a chat. Reply to what they just said, use only the notes that matter here, do not repeat what you already told them, and get to something they can do. About 120 to 220 words, two to four paragraphs.'
   else:
-   s+='\n\nCover: your answer; '+('every card by name, what is on it, which side of this its position covers, and the story they make together; '+('lead with the Future card when they ask how it will turn out, then the Present card; ' if any('Future ·' in f['text'] for f in facts) else '')+'' if cards else '')+('their strengths here and what to watch; the next few years, which to push and which to go steady, saying in passing that this is the traditional method; ' if chart and has('time') else 'their strengths here and what to watch; ' if chart else '')+'two or three things they can do now, in detail. '+('About 450 to 650 words, six to eight paragraphs.' if chart else 'About 280 to 420 words, five to seven paragraphs.')
+   s+='\n\nCover: your answer; '+('every card by name, what is on it, which side of this its position covers, and the story they make together; '+('lead with the Future card when they ask how it will turn out, then the Present card; ' if any('Future ·' in f['text'] for f in facts) else '')+'' if cards else '')+('their strengths here and what to watch; '+('a look back at the Past years in the notes, which went well and which were tiring, said with "probably" and inviting them to compare it with what really happened; where they are Now; ' if back else '')+'the next few years, which to push and which to go steady, saying in passing that this is the traditional method; ' if chart and has('time') else 'their strengths here and what to watch; ' if chart else '')+'two or three things they can do now, in detail. '+('About 450 to 650 words, six to eight paragraphs.' if chart else 'About 280 to 420 words, five to seven paragraphs.')
   s+=' Blank line between paragraphs. No headings, lists, numbering or bold.'
   if limit(q,en):s+='\nThis one has a result nobody can read from a chart or cards, and they have been told so. Do not judge how it will turn out or repeat that note. Open with where things stand for them, then what to get ready. Keep it to four or five short paragraphs, 200 to 300 words.'
   if OUTSIDE.search(q):s+=' Never suggest numbers, tickets, bets or trades.'
@@ -137,14 +171,16 @@ def prompt(q,facts,en,prior='',retry='',today=''):
  else:
   if prior:s+='\n\n现在是接着聊。先接住对方刚说的话，只用得上的资料才提，讲过的不要重复，落到能做的事上。两百到三百五十字，两到四段。'
   else:
-   s+='\n\n要聊到的：你的回答；'+('每张牌都叫出名字，说说牌上画的是什么、在这个位置讲的是这件事的哪一面，再把几张牌连成一个故事；'+('能不能成，先看“将来”这张，再看“现在”这张；' if any('将来 ·' in f['text'] for f in facts) else '')+'' if cards else '')+('对方在这件事上的长处和要当心的地方；接下来几年哪年可以冲、哪年要稳住，顺口提一句是按老法子推的；' if chart and has('time') else '对方在这件事上的长处和要当心的地方；' if chart else '')+'两三件现在就能做的事，讲细一点。'+('写六到八段，七百到一千字。' if chart else '写五到七段，四百五十到七百字。')
+   s+='\n\n要聊到的：你的回答；'+('每张牌都叫出名字，说说牌上画的是什么、在这个位置讲的是这件事的哪一面，再把几张牌连成一个故事；'+('能不能成，先看“将来”这张，再看“现在”这张；' if any('将来 ·' in f['text'] for f in facts) else '')+'' if cards else '')+('对方在这件事上的长处和要当心的地方；'+('往回看，资料里“以前”那几年哪年顺、哪年累，用“多半”说，请对方跟真实经历对一对；再说“眼下”；' if back else '')+'接下来几年哪年可以冲、哪年要稳住，顺口提一句是按老法子推的；' if chart and has('time') else '对方在这件事上的长处和要当心的地方；' if chart else '')+'两三件现在就能做的事，讲细一点。'+('写六到八段，七百到一千字。' if chart else '写五到七段，四百五十到七百字。')
   s+='段与段之间空一行。不用标题、列表、编号和加粗。'
   if limit(q,en):s+='\n这件事的结果从盘和牌里看不出来，对方已经知道了，不要再判断会不会成，也不用重复。先聊眼下是什么情形，再聊该准备什么。这次写短一点，四五段，三百到五百字。'
   if OUTSIDE.search(q):s+='不要建议选号码、买彩票、下注或买卖。'
   if both:s+='有一条资料同时写了“好的一面”和“另一面”，因为各家说法不一。前几段里两面都要讲到，把每一面具体说的是什么讲出来，重的那几句也要提。说清楚这只是有的老说法这么讲，不是给对方下定论，怎么走看自己。'
- u=(('Earlier:\n'+prior+'\n\nThey now say: ' if en else '之前聊的：\n'+prior+'\n\n对方现在说：') if prior else ('Question: ' if en else '问题：'))+q+('\n\nNotes:\n' if en else '\n\n资料：\n')+'\n'.join('- '+f['text'] for f in facts)
+ u=(('Earlier:\n'+prior+'\n\nThey now say: ' if en else '之前聊的：\n'+prior+'\n\n对方现在说：') if prior else ('Question: ' if en else '问题：'))+q+(TOLD.get(now,('',''))[en] if now else '')+('\n\nNotes:\n' if en else '\n\n资料：\n')+'\n'.join('- '+f['text'] for f in facts)
  if has('time') and today:
-  y=int(today[:4]);u+=(f'\n- Today is {today}. This year is {y}, next year is {y+1}. If they ask about a certain year, start with that year.'+(' This year is almost over, so talk about next year on, not this year.' if int(today[5:7])>10 else '') if en else f'\n- 今天是 {today}，今年是 {y} 年，明年是 {y+1} 年。问到哪一年，就先聊那一年。'+('今年快过完了，时间从明年讲起，不要再说今年怎样。' if int(today[5:7])>10 else ''))
+  y=int(today[:4]);known_now=any(NOWYEAR.match(f['text']) for f in facts);u+=(f'\n- Today is {today}. This year is {y}, next year is {y+1}. If they ask about a certain year, start with that year.'+((' This year is wrapping up, so the future starts with next year.' if known_now else ' This year is almost over, so talk about next year on, not this year.') if int(today[5:7])>10 else '') if en else f'\n- 今天是 {today}，今年是 {y} 年，明年是 {y+1} 年。问到哪一年，就先聊那一年。'+(('讲今年就当作正在收尾，往后从明年讲起。' if known_now else '今年快过完了，时间从明年讲起，不要再说今年怎样。') if int(today[5:7])>10 else ''))
+ if back and ASKPAST.search(q):u+='\n- They are asking about the past. Start with the past years and spend most of the answer there. Keep the future to a few sentences.' if en else '\n- 对方问的是以前。开头就讲以前那几年，大半篇幅放在以前和眼下，往后的几句话带过。'
+ if now:u+=('\n- About them now: ' if en else '\n- 对方现在的情况：')+NOW[now][en]
  if retry:u+=('\n\nYour last draft did not work: ' if en else '\n\n上一稿不行：')+retry
  ask,say=(CHART if chart else DRAWN)[en]
  return [dict(role='system',content=s),dict(role='user',content=ask),dict(role='assistant',content=say),dict(role='user',content=u)]
@@ -197,12 +233,13 @@ def wrong(s,text,known,q,en):
  if limit(q,en) and re.search(r'(?:签证|获批|官司|中奖|号码|怀孕)[^。]{0,16}(?:偏顺|机会(?:比较|很)?[多大]|能下来|能过|会过|顺利)|\b(?:visa|permit|case|lottery|win|pregnan\w*)\b[^.]{0,40}\b(?:likely|favou?rable|leans|good chance)',s,re.I):return 'outside',note('不要判断这件事的结果，只讲现在的状态和该准备什么。','do not judge the result. Only cover the present and what to prepare.')
  if OUTSIDE.search(q) and re.search(r'号码组合|选(?:几个|一组|个)?号|买(?:几|一|两)?(?:注|张)|(?:pick|choose|list|play)\w* (?:\w+ ){0,3}numbers|buy (?:a |some )?tickets?',s,re.I):return 'outside',note('不要建议选号或买彩票。','do not suggest numbers or tickets.')
  return '',''
-def check(out,facts,known,q,en,follow=False,last=False):
+def check(out,facts,known,q,en,follow=False,last=False,now=None):
  """The answer with bad sentences removed, the first problem that remains, and a note for the retry."""
  text=' '.join(f['text'] for f in facts);known=text+' '+known;note=lambda z,e:e if en else z
  kept='';first=('','');lost=0
  for s in split(out):
   bad=wrong(s,text,known,q,en)
+  if not bad[0] and now and now[1]=='done' and (EARLY[now[0]].search(s) or CREDIT.search(s)):bad=('now',NOW[now][en])
   if bad[0]:
    first=first if first[0] else bad;lost+=len(s)
    # Keep the paragraph break that followed the removed sentence.
@@ -210,6 +247,8 @@ def check(out,facts,known,q,en,follow=False,last=False):
   else:kept+=s
  kept=re.sub(r'\n\s*\n+','\n\n',kept).strip()
  if lost>len(out)*.3:return kept,*first
+ if now and now[1]=='ask' and not follow and not last and not BOTH[now[0]].search(kept):return kept,'now',NOW[now][en]
+ if past(facts) and not follow and not last and not any(y in kept for y in past(facts)):return kept,'past',note('没有往回看。讲一两个以前的年份，再说眼下。','you skipped the past. Cover one or two past years, then where they are now.')
  cards=[f['card'] for f in facts if f.get('card')];left=[c for c in cards if c.lower() not in kept.lower()]
  # One unnamed card is fine on the last try, because the page shows the cards above the answer.
  if left and not(last and len(left)<2 and len(cards)>2):return kept,'card',note('没有写出牌名：'+'、'.join(left)+'。每张牌都要写出牌名来讲。','you left out '+', '.join(left)+'. Name every card.')
@@ -228,11 +267,11 @@ def read(model,t,data,en,prior=''):
  # Years or a lean would read as an answer to a result that cannot be read.
  if OUTSIDE.search(q):facts=[f for f in facts if f['source']!='time']
  if limit(q,en):facts=[f for f in facts if f['source']=='time' or not re.match('大方向：|Overall: ',f['text'])]
- retry='';why='';today=data.get('today') if re.fullmatch(r'20\d\d-\d\d-\d\d',str(data.get('today'))) else ''
- known=q+' '+prior+(' %d %s'%(int(today[:4])+1,today) if today else '')+(' 今年快过完了' if today and int(today[5:7])>10 else '')
+ now=standing(data);retry='';why='';today=data.get('today') if re.fullmatch(r'20\d\d-\d\d-\d\d',str(data.get('today'))) else ''
+ known=q+' '+prior+(' %d %s'%(int(today[:4])+1,today) if today else '')+(' 今年快过完了' if today and int(today[5:7])>10 and not any(NOWYEAR.match(f['text']) for f in facts) else '')
  for turn in range(2):
-  with engine.adapter(model,0):raw=tidy(engine.infer(model,t,prompt(q,facts,en,prior,retry,today),1500,.4))
-  out,why,retry=check(raw,facts,known,q,en,bool(prior),turn>0)
+  with engine.adapter(model,0):raw=tidy(engine.infer(model,t,prompt(q,facts,en,prior,retry,today,now),1500,.4))
+  out,why,retry=check(raw,facts,known,q,en,bool(prior),turn>0,now)
   if not why:
    first=limit(q,en) if not prior else ''
    return dict(answer=first+('\n\n' if first else '')+out,citations=[],reading=True,engine='Gemma 4 E4B'+(' · Full reading' if en else ' · 细批'))

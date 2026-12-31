@@ -23,7 +23,7 @@ try{
  await p.waitForFunction(()=>!document.querySelector('dialog[open]'));assert.match(await last.textContent(),/日主/);assert(await p.locator('.sessionData').count(),'charts missing after the form')
  await send('我什么时候能结婚？');assert(!await p.locator('dialog[open]').count(),'asked although details are known')
  // BaZi, birth chart and outlook are closed until clicked, and stay open once opened.
- const open=()=>last.locator('.fold[open]').count();assert.equal(await last.locator('.fold').count(),3);assert.equal(await open(),0);assert(!await last.locator('.findings li').first().isVisible())
+ const open=()=>last.locator('.fold[open]').count();assert.equal(await last.locator('.fold').count(),4);assert.equal(await open(),0);assert(!await last.locator('.findings li').first().isVisible())
  await last.locator('[data-fold=astro] summary').click();assert(await last.locator('[data-fold=astro] li').first().isVisible());assert(await last.locator('[data-fold=astro] cite a[href^="https://"]').count()>1)
  await send('我的事业怎么样？');assert.equal(await open(),0);assert.equal(await p.locator('.fold[open]').count(),1,'an opened section closed itself')
  // The remembered birthday survives a reload, a friend's does not replace it, and it can be deleted.
@@ -41,7 +41,7 @@ try{
  await p.selectOption('#spread','1');await p.click('#mixDraw');assert.equal(await p.locator('.usr').count(),2,'a second draw rereads the last question');assert.equal(await last.locator('.spread figure').count(),1)
  // The outlook names five years. Safety questions never get cards or charts.
  await send('我适合去日本发展吗？');if(await p.locator('dialog[open]').count()){await p.fill('dialog [name=day]','1990-06-15');await p.fill('dialog [name=time]','08:30');await p.click('dialog #birth .primary');await p.waitForFunction(()=>!document.querySelector('dialog[open]'))}
- assert.equal(await last.locator('.forecast li').count(),5);assert.match(await last.locator('.forecast').textContent(),/2028 年（戊申）/)
+ assert.equal(await last.locator('.forecast:not(.past) li').count(),5);assert.match(await last.locator('.forecast:not(.past)').textContent(),/2028 年（戊申）/);assert.match(await last.locator('.past').textContent(),/往回看 2017–2026[\s\S]*2026 年（丙午） · 今年[\s\S]*对一对/)
  for(const [q,want] of [['老公昨晚打了我，怎么办？',/110[\s\S]*12338/],['我不想活了',/12356/],['My husband hit me',null]]){await p.fill('#follow input',q);await p.click('#mixDraw');const s=await last.textContent();if(want)assert.match(s,want);assert(/先保证安全|先陪着你|safe/i.test(s),q);assert(!await last.locator('.spread,.findings').count(),q)}
  await send('他打我电话我没接到，我们还有机会吗？');assert(!/先保证安全/.test(await last.textContent()),'a phone call is not violence')
  // The language button also turns questions and answers already on the page. The model is faked here.
@@ -55,6 +55,17 @@ try{
  const n=jobs.length;await q.click('#lang');await has('比较稳');assert.equal(await q.locator('.usr').textContent(),'我的事业怎么样？');await q.click('#lang');await has('looks steady');assert.equal(jobs.length,n,'both versions are kept')
  await q.click('#lang');await q.fill('#follow input','我的财运怎么样？');await q.click('#follow button');await q.waitForFunction(()=>document.querySelectorAll('.usr').length===2&&!/细看/.test(document.querySelector('#chat').textContent))
  await q.click('#lang');await q.click('#lang');await q.waitForTimeout(900);assert(!/looks steady|How is/.test(await chat()),'a quick double press mixed languages');await q.close()}
+ // Someone already abroad can say so with one press, and later questions remember it. Career questions use both charts whenever the birthday comes.
+ {const q=await b.newPage({viewport:{width:390,height:844}}),asks=[];q.setDefaultTimeout(8000);q.on('pageerror',e=>errs.push(e.message));const html=require('node:fs').readFileSync(path.resolve(__dirname,'../index.html'))
+ await q.route('http://127.0.0.1:4999/**',r=>{const u=r.request().url();if(u.endsWith('/status'))return r.fulfill({json:{model:true,local:true,synthesis:true,reading:true,ratings:true,stale:false}});if(!u.endsWith('/ask'))return r.fulfill({contentType:'text/html',body:html})
+  const d=r.request().postDataJSON();asks.push(d);return r.fulfill({json:{answer:'第'+asks.length+'次的回答。',citations:[],reading:true,engine:'Gemma · 细批'}})})
+ const has=s=>q.waitForFunction(s=>document.querySelector('#chat').textContent.includes(s),s),put=async s=>{await q.fill('#follow input',s);await q.click('#follow button')}
+ await q.goto('http://127.0.0.1:4999/');await q.waitForSelector('#ratings');await put('我有没有出国的运气');await q.fill('dialog [name=day]','1990-06-15');await q.fill('dialog [name=time]','08:30');await q.click('dialog #birth .primary');await has('第1次')
+ assert.deepEqual(asks[0].now,{about:'abroad',is:'ask'});await q.click('[data-now=done]');await has('第2次');assert.equal(asks[1].now.is,'done');assert.equal(await q.locator('.usr').count(),1);assert.equal(await q.getAttribute('[data-now=done]','aria-pressed'),'true')
+ await put('那移民呢');await has('第3次');assert.equal(asks[2].now.is,'done','the choice must be remembered');await put('我还没出国');await has('第4次');assert.equal(asks[3].now.is,'not')
+ assert(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'the choice overflows')
+ const years=()=>q.locator('.forecast').last().textContent();await q.click('#fresh');await put('我的事业怎么样？');await has('第5次');const known=await years();assert.equal(asks[4].now,undefined)
+ await q.evaluate(()=>localStorage.clear());await q.reload();await q.waitForSelector('#ratings');await put('我的事业怎么样？');await q.fill('dialog [name=day]','1990-06-15');await q.fill('dialog [name=time]','08:30');await q.click('dialog #birth .primary');await has('第6次');assert.equal(await years(),known,'the outlook changed with the order of birthday and question');await q.close()}
  // 👍 and 👎 save the answer with its question, never the birth details, and can be changed, explained and deleted.
  {const q=await b.newPage({viewport:{width:390,height:844}}),saved=new Map(),bodies=[];let down=false;q.setDefaultTimeout(8000);q.on('pageerror',e=>errs.push(e.message));const html=require('node:fs').readFileSync(path.resolve(__dirname,'../index.html'))
  const sum=()=>{const k=[...saved.values()].map(x=>x.rating);return {good:k.filter(x=>x==='good').length,bad:k.filter(x=>x==='bad').length}}
