@@ -1,7 +1,7 @@
 {
  "rx": {
   "OUTSIDE": [
-   "签证|抽签|\\bh-?1b\\b|身份(?:问题|转换|变动|调整|申请|办)|获批|绿卡|官司|诉讼|判决|彩票|中奖|号码|股票|基金|币圈|比特币|怀孕|visa|permit|green card|lawsuit|court|lottery|stock|crypto|bitcoin|pregnan",
+   "(?:猫|狗|宠物|钱包|手机|戒指|东西)[^。？?]{0,10}(?:回来|回家|找到|找回|找得|丢了|跑丢|走丢|走失|失踪)|(?:丢了|走失|走丢|跑丢)[^。？?]{0,6}(?:猫|狗|宠物|钱包|手机|戒指|东西)|\\b(?:lost|missing)\\b.{0,16}\\b(?:cat|dog|pet|wallet|phone|ring)\\b|\\b(?:cat|dog|pet)\\b.{0,30}\\b(?:come (?:back|home)|found|lost|missing)\\b|签证|抽签|\\bh-?1b\\b|身份(?:问题|转换|变动|调整|申请|办)|获批|绿卡|官司|诉讼|判决|彩票|中奖|号码|股票|(?<!科学)(?<!社科)(?<!自然)(?<!青年)基金(?!项目|申请|评审|委)|币圈|比特币|怀孕|visa|permit|green card|lawsuit|court|lottery|stock|crypto|bitcoin|pregnan",
    "i"
   ],
   "MIND": [
@@ -54,6 +54,14 @@
   ],
   "WHEN": [
    "(前年|去年|今年|明年|后年)(?: ?(20\\d\\d)( ?年)?(?!\\d)|[（(](20\\d\\d)( ?年)?[）)])|\\b(last|this|next) year(?:, (20\\d\\d)(?=,)| \\((20\\d\\d)\\))",
+   "i"
+  ],
+  "ASKRESULT": [
+   "能不能|能否|可不可以|会不会|是否|有没有(?:机会|希望|戏|可能)|[能会可][^，。？?]{0,16}[吗嘛么]|几率|概率|胜算|把握|希望大|多大|什么时候能|哪年能|考得上|中得了|(?<!how )\\b(?:will|can|could|am|are) (?:i|we|my|it)\\b|\\bchances?\\b|\\bodds\\b|\\blikely\\b",
+   "i"
+  ],
+  "SURE": [
+   "大概率|八九不离十|十拿九稳|板上钉钉|稳了|没跑了|没戏|没希望|(?:^|[，：“])\\W*(?:(?:我(?:觉得|看)|其实|放心|说实话|你|它|这次|明年|今年|后年|20\\d\\d ?年|肯定|应该|大概|多半|是|还是)[，,]?)*(?:(?:能|会|可以)(?:够)?(?:考上|考过|通过|上岸|拿到|拿下|评上|录取|录上|中的|中，|中。|成的|成，|回来|回家|找到|找回)(?!的(?:人|关键|前提)|吗|不|多少)|(?:考|评|拿|中|回|找)不(?:上|到|了|来|回来)(?=[，。！]|$))|\\byou(?:[’\\']ll| will|[’\\']re going to| are going to) (?:probably |likely |definitely |most likely )?(?:pass\\b|win (?:it|the)|land (?:it|the|this)|get (?:it|in|accepted|funded|hired|approved|the (?:grant|job|offer|funding|spot|award))\\b)|\\b(?:most|very|quite) likely\\b|\\bin the bag\\b|\\b(?:good|strong|slim|no) chance\\b|\\byour cat will\\b|\\b(?:it|he|she)(?:[’\\']ll| will) (?:probably |likely )?come (?:back|home)\\b",
    "i"
   ]
  },
@@ -259,6 +267,28 @@
   "this": 0,
   "next": 1
  },
+ "judged": [
+  [
+   "青基|优青|杰青|国自然|国社科|(?:科学|社科|自然|青年)基金|基金(?:项目|申请|评审)|面上项目|课题|本子|职称|副?教授|副高|正高|评上|中标|(?<![a-z])(?:grants?|funding|fellowship|tenure[d]?|professorship)(?![a-z])",
+   "能不能成，最后要看评审，盘和牌里看不出来。能看的是你的长处，还有该往哪儿使劲。",
+   "Whether it comes through is up to the reviewers, and no reading can tell you that. What it can show is your strengths and where to put your effort."
+  ],
+  [
+   "公务员|考公|国考|省考|考编|编制|上岸|考试|考上|考过|考得上|中考|高考|考研|考证|(?<![a-z])(?:exams?|pass (?:the|my)|bar exam|civil service)(?![a-z])",
+   "考不考得上，要看考试和分数线，盘和牌里看不出来。能看的是你的长处，还有该往哪儿使劲。",
+   "Whether you pass comes down to the exam, and no reading can tell you that. What it can show is your strengths and where to put your effort."
+  ],
+  [
+   "录取|录用|面试|(?<![a-z])offer(?![a-z])|论文.{0,8}(?:发|中|录|接收)|(?<![a-z])(?:interview|admitted|admissions?|accepted|get into|get hired|get the job)(?![a-z])",
+   "结果要等正式通知，盘和牌里看不出来。能看的是你的长处，还有该往哪儿使劲。",
+   "That is their decision, and no reading can tell you which way it goes. What it can show is your strengths and where to put your effort."
+  ]
+ ],
+ "lost": "(?:猫|狗|宠物|钱包|手机|戒指|东西)[^。？?]{0,10}(?:回来|回家|找到|找回|找得|丢了|跑丢|走丢|走失|失踪)|(?:丢了|走失|走丢|跑丢)[^。？?]{0,6}(?:猫|狗|宠物|钱包|手机|戒指|东西)|\\b(?:lost|missing)\\b.{0,16}\\b(?:cat|dog|pet|wallet|phone|ring)\\b|\\b(?:cat|dog|pet)\\b.{0,30}\\b(?:come (?:back|home)|found|lost|missing)\\b",
+ "losttips": [
+  "对方丢了宠物或东西，正着急。不要分析对方的性格和心情，盘和牌最多提一句，主要讲怎么找。先在走丢的地方附近仔细找，再扩大范围：问邻居和物业，贴启事，发到本小区的群里。是猫就多看车底、楼道、灌木丛这些能躲的地方，夜里安静时带着吃的去叫；是宠物还要联系附近的宠物医院和收容所。不要说会有转机。",
+  "They have lost a pet or something they need, and they are worried. Do not analyze their character or mood, and mention the chart or cards once at most. Tell them how to look. Search close to where it went missing first, then widen: ask neighbors, put up notices, post in local groups. For a cat, check under cars, stairwells and bushes, and call with food when it is quiet at night. For any pet, contact nearby vets and shelters. Do not say things will turn around."
+ ],
  "words": [
   [
    "驿马",

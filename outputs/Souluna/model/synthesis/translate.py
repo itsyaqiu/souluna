@@ -34,8 +34,8 @@ def translate(model,t,data):
   if not q:raise ValueError()
   return dict(answer=piece(model,t,q,en,[],today).replace('\n',' '))
  parts=[engine.clean(x,1200) for x in str(job['answer'])[:6000].split('\n') if x.strip()];head=[]
- # The fixed first line about visas, courts or chance has an exact counterpart.
- if parts and q and parts[0]==reading.limit(q,not en):head=[reading.limit(q,en)];parts=parts[1:]
+ # The fixed first line about visas, exams, courts or chance has an exact counterpart.
+ if parts and q and parts[0]==reading.opening(q,not en):head=[reading.opening(q,en)];parts=parts[1:]
  # All at once reads best. If a paragraph went missing, go one by one.
  whole='\n\n'.join(parts);out=piece(model,t,whole,en,names,today) if parts else ''
  done=[x for x in out.split('\n') if x.strip()]

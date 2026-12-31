@@ -7,17 +7,33 @@ STARS=[('驿马','Traveling Horse'),('桃花','Peach Blossom'),('华盖','Canopy
 NUM='一 二 三 四 五 六 七 八 九 十 十一 十二'.split()
 ORD='first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth'.split()
 CARD=r'(?:权杖|圣杯|宝剑|星币)(?:[一二三四五六七八九十]|侍从|骑士|王后|国王)|(?:Ace|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Page|Knight|Queen|King) of (?:Wands|Cups|Swords|Pentacles)'
-# Outcomes decided by officials, courts, markets or chance.
-OUTSIDE=re.compile(r'签证|抽签|\bh-?1b\b|身份(?:问题|转换|变动|调整|申请|办)|获批|绿卡|官司|诉讼|判决|彩票|中奖|号码|股票|基金|币圈|比特币|怀孕|visa|permit|green card|lawsuit|court|lottery|stock|crypto|bitcoin|pregnan',re.I)
+# Whether a lost pet or object turns up.
+LOST=r'(?:猫|狗|宠物|钱包|手机|戒指|东西)[^。？?]{0,10}(?:回来|回家|找到|找回|找得|丢了|跑丢|走丢|走失|失踪)|(?:丢了|走失|走丢|跑丢)[^。？?]{0,6}(?:猫|狗|宠物|钱包|手机|戒指|东西)|\b(?:lost|missing)\b.{0,16}\b(?:cat|dog|pet|wallet|phone|ring)\b|\b(?:cat|dog|pet)\b.{0,30}\b(?:come (?:back|home)|found|lost|missing)\b'
+LOSTTIPS=('对方丢了宠物或东西，正着急。不要分析对方的性格和心情，盘和牌最多提一句，主要讲怎么找。先在走丢的地方附近仔细找，再扩大范围：问邻居和物业，贴启事，发到本小区的群里。是猫就多看车底、楼道、灌木丛这些能躲的地方，夜里安静时带着吃的去叫；是宠物还要联系附近的宠物医院和收容所。不要说会有转机。','They have lost a pet or something they need, and they are worried. Do not analyze their character or mood, and mention the chart or cards once at most. Tell them how to look. Search close to where it went missing first, then widen: ask neighbors, put up notices, post in local groups. For a cat, check under cars, stairwells and bushes, and call with food when it is quiet at night. For any pet, contact nearby vets and shelters. Do not say things will turn around.')
+# Outcomes decided by officials, courts, markets or chance. A research grant (科学基金) is not a fund to trade.
+OUTSIDE=re.compile(LOST+r'|签证|抽签|\bh-?1b\b|身份(?:问题|转换|变动|调整|申请|办)|获批|绿卡|官司|诉讼|判决|彩票|中奖|号码|股票|(?<!科学)(?<!社科)(?<!自然)(?<!青年)基金(?!项目|申请|评审|委)|币圈|比特币|怀孕|visa|permit|green card|lawsuit|court|lottery|stock|crypto|bitcoin|pregnan',re.I)
 MIND=re.compile(r'(?:他|她|对方)(?:现在|目前|最近)?(?:可能|应该|其实|也许|或许)?(?:还|也|是)?(?:在用|在「|觉得|心里|内心|想要|不想|认为|害怕|犹豫|固执|放不下|有点想|对你)|\b(?:he|she|they)(?: is| are|’s|\'s)? (?:may |might |probably |likely |still )*(?:feel|think|want|afraid|confused|torn|stubborn|thinking|feeling)\w*',re.I)
 ASKMIND=re.compile(r'(?:他|她|对方|前任|前男友|前女友).{0,6}(?:心里|内心|爱不爱|爱我|喜欢我|喜不喜欢|想我|想没想|在乎|怎么想|想什么|后悔|放下我)|\b(?:he|she|they|my ex)\b.{0,16}\b(?:love|like|miss|care|think|feel|regret|over me)',re.I)
 VAGUE=re.compile(r'能量|气场|磁[场場]|宇宙|命运(?:的)?轨迹|\b(?:cosmic|vibes?|vibrations?)\b|the universe|\benerg(?:y|ies) (?:of|field|around|shift)',re.I)
 GUESS=re.compile(r'你(?:也|自己|刚才|之前)*(?:说过|提过|提到过)|你(?:其实|心里|应该|大概|肯定)*(?:早就|已经)?.{0,4}(?:盘算|纠结|考虑|犹豫|挣扎)(?:了)?(?:很久|好久|挺久|许久|半天)|(?:感觉|感受|看)(?:得)?(?:到|出)?你(?:现在|目前)的?心情|(?:感受|感觉|体会|理解)(?:得)?到你|你心里(?:头)?的(?:纠结|焦虑|不安)|you(?:’ve|\'ve| have) (?:clearly |probably |already )?been (?:thinking|wrestling|struggling|agonizing)',re.I)
 OVER=re.compile(r'(?:很大|非常大|极大)的?(?:机会|希望|把握|概率)|(?:机会|希望|把握|概率)(?:很|非常|特别)大|\b(?:great|excellent|very good|really good) (?:chance|shot|odds)',re.I)
+# Results that examiners, reviewers or employers decide. The strengths and the years can still be read, the result cannot.
+ASKRESULT=re.compile(r'能不能|能否|可不可以|会不会|是否|有没有(?:机会|希望|戏|可能)|[能会可][^，。？?]{0,16}[吗嘛么]|几率|概率|胜算|把握|希望大|多大|什么时候能|哪年能|考得上|中得了|(?<!how )\b(?:will|can|could|am|are) (?:i|we|my|it)\b|\bchances?\b|\bodds\b|\blikely\b',re.I)
+# No \b here: Python and JavaScript disagree on it next to Chinese.
+JUDGED=[(r'青基|优青|杰青|国自然|国社科|(?:科学|社科|自然|青年)基金|基金(?:项目|申请|评审)|面上项目|课题|本子|职称|副?教授|副高|正高|评上|中标|(?<![a-z])(?:grants?|funding|fellowship|tenure[d]?|professorship)(?![a-z])','能不能成，最后要看评审，盘和牌里看不出来。能看的是你的长处，还有该往哪儿使劲。','Whether it comes through is up to the reviewers, and no reading can tell you that. What it can show is your strengths and where to put your effort.'),
+ (r'公务员|考公|国考|省考|考编|编制|上岸|考试|考上|考过|考得上|中考|高考|考研|考证|(?<![a-z])(?:exams?|pass (?:the|my)|bar exam|civil service)(?![a-z])','考不考得上，要看考试和分数线，盘和牌里看不出来。能看的是你的长处，还有该往哪儿使劲。','Whether you pass comes down to the exam, and no reading can tell you that. What it can show is your strengths and where to put your effort.'),
+ (r'录取|录用|面试|(?<![a-z])offer(?![a-z])|论文.{0,8}(?:发|中|录|接收)|(?<![a-z])(?:interview|admitted|admissions?|accepted|get into|get hired|get the job)(?![a-z])','结果要等正式通知，盘和牌里看不出来。能看的是你的长处，还有该往哪儿使劲。','That is their decision, and no reading can tell you which way it goes. What it can show is your strengths and where to put your effort.')]
+# A verdict on such a result, either way.
+SURE=re.compile(r'大概率|八九不离十|十拿九稳|板上钉钉|稳了|没跑了|没戏|没希望|(?:^|[，：“])\W*(?:(?:我(?:觉得|看)|其实|放心|说实话|你|它|这次|明年|今年|后年|20\d\d ?年|肯定|应该|大概|多半|是|还是)[，,]?)*(?:(?:能|会|可以)(?:够)?(?:考上|考过|通过|上岸|拿到|拿下|评上|录取|录上|中的|中，|中。|成的|成，|回来|回家|找到|找回)(?!的(?:人|关键|前提)|吗|不|多少)|(?:考|评|拿|中|回|找)不(?:上|到|了|来|回来)(?=[，。！]|$))|\byou(?:[’\']ll| will|[’\']re going to| are going to) (?:probably |likely |definitely |most likely )?(?:pass\b|win (?:it|the)|land (?:it|the|this)|get (?:it|in|accepted|funded|hired|approved|the (?:grant|job|offer|funding|spot|award))\b)|\b(?:most|very|quite) likely\b|\bin the bag\b|\b(?:good|strong|slim|no) chance\b|\byour cat will\b|\b(?:it|he|she)(?:[’\']ll| will) (?:probably |likely )?come (?:back|home)\b',re.I)
 # Said by the program, so it is always there and always first.
+def judged(q,en):
+ if limit(q,en) or not ASKRESULT.search(q):return ''
+ return next((e if en else z for r,z,e in JUDGED if re.search(r,q,re.I)),'')
+def opening(q,en):return limit(q,en) or judged(q,en)
 def limit(q,en):
  if ASKMIND.search(q):return ('对方心里怎么想，只有对方自己知道。牌和盘能讲的，是你们之间现在的状态和你可以怎么做。','Only they know what they feel. A reading can describe the situation between you and what you can do.')[en]
- for r,z,e in [(r'签证|抽签|h-?1b|身份|获批|绿卡|visa|permit|green card','签证和居留能不能批，从盘和牌里看不出来，要等正式通知。','A reading cannot tell whether a visa or permit will be approved. Only the official notice can.'),
+ for r,z,e in [(LOST,'丢了的能不能找回来，从盘和牌里看不出来。别等，越早去找越好。','A reading cannot tell whether what is lost will turn up. Start looking now, the sooner the better.'),
+  (r'签证|抽签|h-?1b|身份|获批|绿卡|visa|permit|green card','签证和居留能不能批，从盘和牌里看不出来，要等正式通知。','A reading cannot tell whether a visa or permit will be approved. Only the official notice can.'),
   (r'官司|诉讼|判决|lawsuit|court','官司的结果从盘和牌里看不出来，要听律师和法院的。','A reading cannot tell how a court case ends. Rely on your lawyer and the court.'),
   (r'彩票|中奖|号码|lottery','开奖是随机的，盘和牌都算不出号码，也看不出会不会中。','A lottery draw is random. No reading can tell the numbers or whether you will win.'),
   (r'怀孕|pregnan','有没有怀孕从盘和牌里看不出来，要以检查结果为准。','A reading cannot tell whether you are pregnant. Rely on a test or a doctor.')]:
@@ -163,13 +179,16 @@ def prompt(q,facts,en,prior='',retry='',today='',now=None):
  both=any(re.search('另一面：|The other side: ',f['text']) for f in facts)
  # A result nobody can read must not open with a verdict.
  if limit(q,en):s=s.replace('- 第一句就正面回答，像朋友一样给个痛快话，再讲为什么。\n','- 第一句从对方眼下的情形说起。\n').replace('- Answer the question in the first sentence, straight, then say why.\n','- Open with where things stand for them.\n')
+ elif judged(q,en):s=s.replace('- 第一句就正面回答，像朋友一样给个痛快话，再讲为什么。\n','- 第一句从对方做这件事的长处说起。\n').replace('- Answer the question in the first sentence, straight, then say why.\n','- Open with what they have going for them here.\n')
  if en:
   if prior:s+='\n\nYou are already in the middle of a chat. Reply to what they just said, use only the notes that matter here, do not repeat what you already told them, and get to something they can do. About 120 to 220 words, two to four paragraphs.'
   else:
    s+='\n\nCover: your answer; '+('every card by name, what is on it, which side of this its position covers, and the story they make together; '+('lead with the Future card when they ask how it will turn out, then the Present card; ' if any('Future ·' in f['text'] for f in facts) else '')+'' if cards else '')+('their strengths here and what to watch; '+('a look back at the Past years in the notes, which went well and which were tiring, said with "probably" and inviting them to compare it with what really happened; where they are Now; ' if back else '')+'the next few years, which to push and which to go steady, saying in passing that this is the traditional method; ' if chart and has('time') else 'their strengths here and what to watch; ' if chart else '')+'two or three things they can do now, in detail. '+('About 450 to 650 words, six to eight paragraphs.' if chart else 'About 280 to 420 words, five to seven paragraphs.')
   s+=' Blank line between paragraphs. No headings, lists, numbering or bold.'
   if limit(q,en):s+='\nThis one has a result nobody can read from a chart or cards, and they have been told so. Do not judge how it will turn out or repeat that note. Open with where things stand for them, then what to get ready. Keep it to four or five short paragraphs, 200 to 300 words.'
-  if OUTSIDE.search(q):s+=' Never suggest numbers, tickets, bets or trades.'
+  elif judged(q,en):s+='\nOther people decide this result. It cannot be read from a chart or cards, and they have been told so, so do not repeat that. Never say they will or will not get it, or that it is likely or unlikely. Do cover their strengths, which years look easier or harder to work in, and how to prepare, but do not turn a good or bad year into a result.'
+  if re.search(LOST,q,re.I):s+=' '+LOSTTIPS[1]
+  elif OUTSIDE.search(q):s+=' Never suggest numbers, tickets, bets or trades.'
   if both:s+=' One note gives a good side and another side because astrologers disagree. Early on, tell them both and name what each one says, including the harsher points. Make clear it is what some astrologers say, not a verdict on them, and that they can choose differently.'
  else:
   if prior:s+='\n\n现在是接着聊。先接住对方刚说的话，只用得上的资料才提，讲过的不要重复，落到能做的事上。两百到三百五十字，两到四段。'
@@ -177,7 +196,9 @@ def prompt(q,facts,en,prior='',retry='',today='',now=None):
    s+='\n\n要聊到的：你的回答；'+('每张牌都叫出名字，说说牌上画的是什么、在这个位置讲的是这件事的哪一面，再把几张牌连成一个故事；'+('能不能成，先看“将来”这张，再看“现在”这张；' if any('将来 ·' in f['text'] for f in facts) else '')+'' if cards else '')+('对方在这件事上的长处和要当心的地方；'+('往回看，资料里“以前”那几年哪年顺、哪年累，用“多半”说，请对方跟真实经历对一对；再说“眼下”；' if back else '')+'接下来几年哪年可以冲、哪年要稳住，顺口提一句是按老法子推的；' if chart and has('time') else '对方在这件事上的长处和要当心的地方；' if chart else '')+'两三件现在就能做的事，讲细一点。'+('写六到八段，七百到一千字。' if chart else '写五到七段，四百五十到七百字。')
   s+='段与段之间空一行。不用标题、列表、编号和加粗。'
   if limit(q,en):s+='\n这件事的结果从盘和牌里看不出来，对方已经知道了，不要再判断会不会成，也不用重复。先聊眼下是什么情形，再聊该准备什么。这次写短一点，四五段，三百到五百字。'
-  if OUTSIDE.search(q):s+='不要建议选号码、买彩票、下注或买卖。'
+  elif judged(q,en):s+='\n这件事成不成由别人评定，盘和牌里看不出来，对方已经知道了，不用重复。不要说能考上、能拿到、大概率、稳了，也不要说考不上、没戏。长处、哪年顺哪年紧、怎么准备都照常讲，但不要把哪年顺当成哪年能成。'
+  if re.search(LOST,q,re.I):s+=LOSTTIPS[0]
+  elif OUTSIDE.search(q):s+='不要建议选号码、买彩票、下注或买卖。'
   if both:s+='有一条资料同时写了“好的一面”和“另一面”，因为各家说法不一。前几段里两面都要讲到，把每一面具体说的是什么讲出来，重的那几句也要提。说清楚这只是有的老说法这么讲，不是给对方下定论，怎么走看自己。'
  u=(('Earlier:\n'+prior+'\n\nThey now say: ' if en else '之前聊的：\n'+prior+'\n\n对方现在说：') if prior else ('Question: ' if en else '问题：'))+q+(TOLD.get(now,('',''))[en] if now else '')+('\n\nNotes:\n' if en else '\n\n资料：\n')+'\n'.join('- '+f['text'] for f in facts)
  if has('time') and today:
@@ -243,6 +264,7 @@ def wrong(s,text,known,q,en):
   if have and re.search(r'没有[“「]?'+zh+r'|\bno '+e+r'|not have (?:the |a )?'+e,s,re.I):return 'contradiction',note('盘里有'+zh+'。','the chart does have the '+e+'.')
  if limit(q,en) and re.search(r'^\W*(?:我(?:觉得|看)|其实|放心|说实话|，)*(?:肯定|应该|大概|多半)?(?:能|会|可以)(?:下来|批|过|成|赢|中|涨|怀)|能下来|下得来|很大的?可能|可能性(?:很|比较|非常)?大|(?:好的?|不错的?|满意的?)结果|^\W*(?:yes|i think (?:it|you) will)|\b(?:be approved|come through|work out|good (?:result|outcome))',s,re.I):return 'outside',note('不要判断这件事的结果，只讲现在的状态和该准备什么。','do not judge the result. Only cover the present and what to prepare.')
  if limit(q,en) and re.search(r'(?:签证|获批|官司|中奖|号码|怀孕)[^。]{0,16}(?:偏顺|机会(?:比较|很)?[多大]|能下来|能过|会过|顺利)|\b(?:visa|permit|case|lottery|win|pregnan\w*)\b[^.]{0,40}\b(?:likely|favou?rable|leans|good chance)',s,re.I):return 'outside',note('不要判断这件事的结果，只讲现在的状态和该准备什么。','do not judge the result. Only cover the present and what to prepare.')
+ if opening(q,en) and SURE.search(s):return 'sure',note('成不成不由盘和牌说了算，不要说能成、大概率，也不要说成不了。','do not say whether it will or will not happen, or how likely it is.')
  if OUTSIDE.search(q) and re.search(r'号码组合|选(?:几个|一组|个)?号|买(?:几|一|两)?(?:注|张)|(?:pick|choose|list|play)\w* (?:\w+ ){0,3}numbers|buy (?:a |some )?tickets?',s,re.I):return 'outside',note('不要建议选号或买彩票。','do not suggest numbers or tickets.')
  return '',''
 def check(out,facts,known,q,en,follow=False,last=False,now=None):
@@ -285,6 +307,6 @@ def read(model,t,data,en,prior=''):
   with engine.adapter(model,0):raw=dated(tidy(engine.infer(model,t,prompt(q,facts,en,prior,retry,today,now),1500,.4)),today)
   out,why,retry=check(raw,facts,known,q,en,bool(prior),turn>0,now)
   if not why:
-   first=limit(q,en) if not prior else ''
+   first=opening(q,en) if not prior else ''
    return dict(answer=first+('\n\n' if first else '')+out,citations=[],reading=True,engine='Gemma 4 E4B'+(' · Full reading' if en else ' · 细批'))
  return dict(answer='',reason=why,raw=raw)

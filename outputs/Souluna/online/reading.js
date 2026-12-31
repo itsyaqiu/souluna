@@ -5,34 +5,47 @@ const re=([p,f],more='')=>new RegExp(p,f+more),R=Object.fromEntries(Object.entri
 const early=Object.fromEntries(Object.entries(S.early).map(([k,v])=>[k,re(v)])),both=Object.fromEntries(Object.entries(S.both).map(([k,v])=>[k,re(v)]))
 const FORBID=S.forbid.map(([n,...p])=>[n,re(p)]),all=(p,s,i=0)=>[...s.matchAll(p)].map(m=>m[i])
 export const clean=(s,n)=>String(s??'').replace(/[<>\x00-\x1f]|\[\d+\]/g,' ').slice(0,n).trim()
+const LOST=new RegExp(S.lost,'i'),JUDGED=S.judged.map(([r,z,e])=>[new RegExp(r,'i'),z,e])
 export function limit(q,en){
  if(R.ASKMIND.test(q))return en?'Only they know what they feel. A reading can describe the situation between you and what you can do.':'对方心里怎么想，只有对方自己知道。牌和盘能讲的，是你们之间现在的状态和你可以怎么做。'
- for(const [r,z,e] of [[/签证|抽签|h-?1b|身份|获批|绿卡|visa|permit|green card/i,'签证和居留能不能批，从盘和牌里看不出来，要等正式通知。','A reading cannot tell whether a visa or permit will be approved. Only the official notice can.'],
+ for(const [r,z,e] of [[LOST,'丢了的能不能找回来，从盘和牌里看不出来。别等，越早去找越好。','A reading cannot tell whether what is lost will turn up. Start looking now, the sooner the better.'],
+  [/签证|抽签|h-?1b|身份|获批|绿卡|visa|permit|green card/i,'签证和居留能不能批，从盘和牌里看不出来，要等正式通知。','A reading cannot tell whether a visa or permit will be approved. Only the official notice can.'],
   [/官司|诉讼|判决|lawsuit|court/i,'官司的结果从盘和牌里看不出来，要听律师和法院的。','A reading cannot tell how a court case ends. Rely on your lawyer and the court.'],
   [/彩票|中奖|号码|lottery/i,'开奖是随机的，盘和牌都算不出号码，也看不出会不会中。','A lottery draw is random. No reading can tell the numbers or whether you will win.'],
   [/怀孕|pregnan/i,'有没有怀孕从盘和牌里看不出来，要以检查结果为准。','A reading cannot tell whether you are pregnant. Rely on a test or a doctor.']])if(r.test(q))return en?e:z
  return R.OUTSIDE.test(q)?en?'A reading cannot tell where a market will go, so do not trade on it.':'涨跌从盘和牌里看不出来，别拿它当买卖的依据。':''
 }
+export function judged(q,en){
+ if(limit(q,en)||!R.ASKRESULT.test(q))return ''
+ const row=JUDGED.find(([r])=>r.test(q))
+ return row?en?row[2]:row[1]:''
+}
+export const opening=(q,en)=>limit(q,en)||judged(q,en)
 export function standing(d){const n=d.now,k=n&&typeof n==='object'?n.about+'.'+n.is:'';return Object.hasOwn(S.now,k)?k:null}
 const past=facts=>facts.flatMap(f=>all(/^(?:以前，|Past: )(20\d\d)(?: 年（| \()/g,f.text,1))
 export function prompt(q,facts,en,prior='',retry='',today='',now=null){
- const L=+en,has=(...k)=>facts.some(f=>k.includes(f.source)),back=past(facts).length>0,cards=facts.some(f=>f.card),chart=has('bazi','astro','time'),lim=limit(q,en)
+ const L=+en,has=(...k)=>facts.some(f=>k.includes(f.source)),back=past(facts).length>0,cards=facts.some(f=>f.card),chart=has('bazi','astro','time'),lim=limit(q,en),jud=judged(q,en)
  let s=S.voice[L]
  const twoSides=facts.some(f=>/另一面：|The other side: /.test(f.text)),future=facts.some(f=>f.text.includes(en?'Future ·':'将来 ·'))
  if(lim)s=s.replace('- 第一句就正面回答，像朋友一样给个痛快话，再讲为什么。\n','- 第一句从对方眼下的情形说起。\n').replace('- Answer the question in the first sentence, straight, then say why.\n','- Open with where things stand for them.\n')
+ else if(jud)s=s.replace('- 第一句就正面回答，像朋友一样给个痛快话，再讲为什么。\n','- 第一句从对方做这件事的长处说起。\n').replace('- Answer the question in the first sentence, straight, then say why.\n','- Open with what they have going for them here.\n')
  if(en){
   if(prior)s+='\n\nYou are already in the middle of a chat. Reply to what they just said, use only the notes that matter here, do not repeat what you already told them, and get to something they can do. About 120 to 220 words, two to four paragraphs.'
   else s+='\n\nCover: your answer; '+(cards?'every card by name, what is on it, which side of this its position covers, and the story they make together; '+(future?'lead with the Future card when they ask how it will turn out, then the Present card; ':''):'')+(chart&&has('time')?'their strengths here and what to watch; '+(back?'a look back at the Past years in the notes, which went well and which were tiring, said with "probably" and inviting them to compare it with what really happened; where they are Now; ':'')+'the next few years, which to push and which to go steady, saying in passing that this is the traditional method; ':chart?'their strengths here and what to watch; ':'')+'two or three things they can do now, in detail. '+(chart?'About 450 to 650 words, six to eight paragraphs.':'About 280 to 420 words, five to seven paragraphs.')
   s+=' Blank line between paragraphs. No headings, lists, numbering or bold.'
   if(lim)s+='\nThis one has a result nobody can read from a chart or cards, and they have been told so. Do not judge how it will turn out or repeat that note. Open with where things stand for them, then what to get ready. Keep it to four or five short paragraphs, 200 to 300 words.'
-  if(R.OUTSIDE.test(q))s+=' Never suggest numbers, tickets, bets or trades.'
+  else if(jud)s+='\nOther people decide this result. It cannot be read from a chart or cards, and they have been told so, so do not repeat that. Never say they will or will not get it, or that it is likely or unlikely. Do cover their strengths, which years look easier or harder to work in, and how to prepare, but do not turn a good or bad year into a result.'
+  if(LOST.test(q))s+=' '+S.losttips[1]
+  else if(R.OUTSIDE.test(q))s+=' Never suggest numbers, tickets, bets or trades.'
   if(twoSides)s+=' One note gives a good side and another side because astrologers disagree. Early on, tell them both and name what each one says, including the harsher points. Make clear it is what some astrologers say, not a verdict on them, and that they can choose differently.'
  }else{
   if(prior)s+='\n\n现在是接着聊。先接住对方刚说的话，只用得上的资料才提，讲过的不要重复，落到能做的事上。两百到三百五十字，两到四段。'
   else s+='\n\n要聊到的：你的回答；'+(cards?'每张牌都叫出名字，说说牌上画的是什么、在这个位置讲的是这件事的哪一面，再把几张牌连成一个故事；'+(future?'能不能成，先看“将来”这张，再看“现在”这张；':''):'')+(chart&&has('time')?'对方在这件事上的长处和要当心的地方；'+(back?'往回看，资料里“以前”那几年哪年顺、哪年累，用“多半”说，请对方跟真实经历对一对；再说“眼下”；':'')+'接下来几年哪年可以冲、哪年要稳住，顺口提一句是按老法子推的；':chart?'对方在这件事上的长处和要当心的地方；':'')+'两三件现在就能做的事，讲细一点。'+(chart?'写六到八段，七百到一千字。':'写五到七段，四百五十到七百字。')
   s+='段与段之间空一行。不用标题、列表、编号和加粗。'
   if(lim)s+='\n这件事的结果从盘和牌里看不出来，对方已经知道了，不要再判断会不会成，也不用重复。先聊眼下是什么情形，再聊该准备什么。这次写短一点，四五段，三百到五百字。'
-  if(R.OUTSIDE.test(q))s+='不要建议选号码、买彩票、下注或买卖。'
+  else if(jud)s+='\n这件事成不成由别人评定，盘和牌里看不出来，对方已经知道了，不用重复。不要说能考上、能拿到、大概率、稳了，也不要说考不上、没戏。长处、哪年顺哪年紧、怎么准备都照常讲，但不要把哪年顺当成哪年能成。'
+  if(LOST.test(q))s+=S.losttips[0]
+  else if(R.OUTSIDE.test(q))s+='不要建议选号码、买彩票、下注或买卖。'
   if(twoSides)s+='有一条资料同时写了“好的一面”和“另一面”，因为各家说法不一。前几段里两面都要讲到，把每一面具体说的是什么讲出来，重的那几句也要提。说清楚这只是有的老说法这么讲，不是给对方下定论，怎么走看自己。'
  }
  let u=(prior?(en?'Earlier:\n'+prior+'\n\nThey now say: ':'之前聊的：\n'+prior+'\n\n对方现在说：'):en?'Question: ':'问题：')+q+(S.told[now]?.[L]??'')+(en?'\n\nNotes:\n':'\n\n资料：\n')+facts.map(f=>'- '+f.text).join('\n')
@@ -87,6 +100,7 @@ function wrong(s,text,known,q,en){
  const outside=['outside',note('不要判断这件事的结果，只讲现在的状态和该准备什么。','do not judge the result. Only cover the present and what to prepare.')]
  if(limit(q,en)&&(/^\W*(?:我(?:觉得|看)|其实|放心|说实话|，)*(?:肯定|应该|大概|多半)?(?:能|会|可以)(?:下来|批|过|成|赢|中|涨|怀)|能下来|下得来|很大的?可能|可能性(?:很|比较|非常)?大|(?:好的?|不错的?|满意的?)结果|^\W*(?:yes|i think (?:it|you) will)|\b(?:be approved|come through|work out|good (?:result|outcome))/i.test(s)
   ||/(?:签证|获批|官司|中奖|号码|怀孕)[^。]{0,16}(?:偏顺|机会(?:比较|很)?[多大]|能下来|能过|会过|顺利)|\b(?:visa|permit|case|lottery|win|pregnan\w*)\b[^.]{0,40}\b(?:likely|favou?rable|leans|good chance)/i.test(s)))return outside
+ if(opening(q,en)&&R.SURE.test(s))return ['sure',note('成不成不由盘和牌说了算，不要说能成、大概率，也不要说成不了。','do not say whether it will or will not happen, or how likely it is.')]
  if(R.OUTSIDE.test(q)&&/号码组合|选(?:几个|一组|个)?号|买(?:几|一|两)?(?:注|张)|(?:pick|choose|list|play)\w* (?:\w+ ){0,3}numbers|buy (?:a |some )?tickets?/i.test(s))return ['outside',note('不要建议选号或买彩票。','do not suggest numbers or tickets.')]
  return ['','']
 }
@@ -129,7 +143,7 @@ export async function read(infer,data,name='Gemma 4 26B'){
  for(let turn=0;turn<2;turn++){
   const raw=dated(tidy(await infer(prompt(q,facts,en,prior,retry,today,now),{limit:1500,temp:.4})),today);let out
   ;[out,why,retry]=check(raw,facts,known,q,en,!!prior,turn>0,now)
-  if(!why)return {answer:(prior||!lim?'':lim+'\n\n')+out,citations:[],reading:true,engine:name+(en?' · Full reading':' · 细批')}
+  if(!why)return {answer:(prior||!opening(q,en)?'':opening(q,en)+'\n\n')+out,citations:[],reading:true,engine:name+(en?' · Full reading':' · 细批')}
  }
  return {answer:'',reason:why}
 }
@@ -153,7 +167,7 @@ export async function translate(infer,data){
  }
  if(!('answer' in job)){if(!q)throw Error('input');return {answer:(await piece(q,[])).replaceAll('\n',' ')}}
  let parts=String(job.answer).slice(0,6000).split('\n').filter(x=>x.trim()).map(x=>clean(x,1200)),head=[]
- if(parts.length&&q&&parts[0]===limit(q,!en)){head=[limit(q,en)];parts=parts.slice(1)}
+ if(parts.length&&q&&parts[0]===opening(q,!en)){head=[opening(q,en)];parts=parts.slice(1)}
  let done=parts.length?(await piece(parts.join('\n\n'),names)).split('\n').filter(x=>x.trim()):[]
  if(done.length!==parts.length){done=[];for(const x of parts){const y=await piece(x,names);if(!y)return {answer:''};done.push(y)}}
  return {answer:[...head,...done].join('\n\n')}

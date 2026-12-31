@@ -79,6 +79,16 @@ r=direct('能下来，而且会是一个比较好的结果。'+visa,q='我的签
 r=run(visa+'可以先列出几个号码组合。',asked='买什么号码能中彩票？');assert '号码组合' not in r['answer'] and r['answer'].startswith('开奖是随机的'),r
 assert run(visa,asked='他心里还有我吗？')['answer'].startswith('对方心里怎么想，只有对方自己知道')
 assert reading.limit('Will I win the lottery?',True) and not reading.limit('我该不该换工作？',False)
+# Exams, grants and lost pets: a fixed first line, the strengths and years still told, no verdict either way.
+for q,w in [('我能考上公务员吗','考不考得上'),('我2027年能不能拿到青基','能不能成'),('国家自然科学基金能中吗','能不能成'),('我的猫什么时候回来','丢了的'),('明年能拿到offer吗','结果要等'),('我该买哪只基金','涨跌')]:assert reading.opening(q,False).startswith(w),q
+for q in ('我要不要接受这个offer','我的事业怎么样？','我该怎么准备考试','我适合养猫吗？','怎么跟教授相处','我考试前很紧张怎么办'):assert not reading.opening(q,False),q
+for q in ('Will I get the grant?','Will I pass the exam?','Will my lost cat come home?'):assert reading.opening(q,True),q
+assert not reading.opening('Should I take the offer?',True) and not reading.opening('How do I prepare for my interview?',True)
+for s in ('能考上，但你得靠硬实力。','我觉得它大概率能回来。','说实话，你能拿到。','有点悬，考不上。','明年能中，放心。'):assert reading.SURE.search(s),s
+for s in ('别去想考不考得上，先把真题做完。','能不能拿到先放一边。','能考上的人都这样练。','就算考不上也别灰心。','你能把话说清楚。','周末能找到三个小时就够了。','把本子写完，会有人帮你看。'):assert not reading.SURE.search(s),s
+for s in ('You’ll pass, no doubt.','You will get the grant.','It’s very likely.'):assert reading.SURE.search(s),s
+for s in ('You’ll get the most out of mornings.','You will pass a quiet weekend with your notes if you plan it.'.replace('pass','spend'),'Ask a friend to read it.'):assert not reading.SURE.search(s),s
+r=run('能考上，不过得拼。'+fine,asked='我能考上公务员吗');assert r['answer'].startswith('考不考得上') and '能考上，' not in r['answer'] and '2028' in r['answer'],r
 # The adapter is switched off for direct readings and restored afterwards.
 class Lora:lora_a=1;scale=8
 class Model:

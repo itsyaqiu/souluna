@@ -29,6 +29,7 @@ export function mark(paragraphs,facts,en){
  const sets=facts.map(f=>grams(f.text,en)),count=new Map()
  for(const s of sets)for(const g of s)count.set(g,(count.get(g)||0)+1)
  return paragraphs.map((p,n)=>{
+  if(!n&&/盘和牌里看不出来|盘和牌都算不出|^A (?:reading cannot|lottery draw)|no reading can tell/.test(p))return []// The fixed first line about results draws on nothing.
   if(n&&n===paragraphs.length-1&&/[?？]\s*$/.test(p))return []// The closing question draws on nothing.
   const own=grams(p,en),scored=[]
   facts.forEach((f,i)=>{

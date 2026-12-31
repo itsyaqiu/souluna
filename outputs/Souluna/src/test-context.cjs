@@ -33,6 +33,7 @@ for(const x of rows)if(/^classic\.(climate|dts|god)/.test(x.id))assert.ok(x.text
 // Reference numbers follow what a paragraph says: a named card, a year, a star or the same uncommon words.
 const {mark}=(()=>{const o=require('esbuild').buildSync({entryPoints:[__dirname+'/cites.js'],bundle:true,write:false,format:'cjs'}).outputFiles[0].text,x={exports:{}};new Function('module','exports',o)(x,x.exports);return x.exports})()
 const notes=[{source:'astro',label:'a',text:'心不太安于日常，向往远方和不同的文化。不开心时容易想“换个地方就好了”（月亮就在9宫）'},{source:'bazi',label:'b',tag:'驿马',text:'没有驿马。传统上会等流年补上'},{source:'time',label:'c',text:'2028 年（机会较多）：适合搬家'},{source:'time',text:'大方向：近两年偏顺'},{source:'tarot',label:'d',card:'权杖八',text:'过去 · 权杖八'}]
+assert.deepEqual(mark(['能不能成，最后要看评审，盘和牌里看不出来。盘里没有驿马。','盘里没有驿马。','好。'],notes,false)[0],[],'the fixed first line has no source')
 assert.deepEqual(mark(['你不开心的时候，总想着换个地方就好了。','盘里没有驿马。','等到 2028 年再动。','权杖八说的是进展快。','先把钱算清楚。','你想搬去远方，换个地方就好了吗，不开心？'],notes,false),[[0],[1],[2],[4],[],[]])
 // Already abroad or married: taken from a statement, never from a question, and left open otherwise.
 {const o=require('esbuild').buildSync({entryPoints:[__dirname+'/situation.js'],bundle:true,write:false,format:'cjs'}).outputFiles[0].text,x={exports:{}};new Function('module','exports',o)(x,x.exports);const {said}=x.exports
