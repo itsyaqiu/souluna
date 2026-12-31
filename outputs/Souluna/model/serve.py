@@ -9,6 +9,7 @@ from prompts import prompt
 from selection import select
 from synthesis.engine import synthesize
 from synthesis.translate import translate
+from synthesis.bet import bet
 import ratings
 rules={r['topic']:r for r in map(json.loads,(Path(__file__).parent/'topics.jsonl').read_text().splitlines()) if r['domain']=='astro'}
 root=Path(__file__).resolve().parent
@@ -20,7 +21,7 @@ model,tok=worker.submit(load,base,adapter_path=str(adapter)).result()
 if creative:
     for _,module in model.named_modules():
         if hasattr(module,"lora_a"):module.scale *= 0.4
-CODE=[root/f for f in ('serve.py','prompts.py','selection.py','ratings.py')]+[root/'synthesis'/f'{n}.py' for n in ('engine','reading','translate','align','focus','ground','history','retrieve')]
+CODE=[root/f for f in ('serve.py','prompts.py','selection.py','ratings.py')]+[root/'synthesis'/f'{n}.py' for n in ('engine','reading','translate','align','focus','ground','history','retrieve','bet')]
 stamp=lambda:max(f.stat().st_mtime for f in CODE if f.exists())
 STARTED=stamp()
 port=int(os.environ.get('PORT',4187))
@@ -79,6 +80,9 @@ class Handler(BaseHTTPRequestHandler):
             if 'translate' in data:
                 if not creative:return self.reply({},409)
                 return self.reply(worker.submit(translate,model,tok,data).result(timeout=65))
+            if 'bet' in data:
+                if not creative:return self.reply({},409)
+                return self.reply(worker.submit(bet,model,tok,data).result(timeout=65))
             if 'clues' in data:
                 if not creative:return self.reply({},409)
                 return self.reply(worker.submit(synthesize,model,tok,data).result(timeout=65))

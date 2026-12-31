@@ -27,6 +27,7 @@ node test-findings.cjs
 node test-forecast.cjs
 node test-places.cjs
 node test-cast.cjs
+node test-bet.cjs
 echo '== page build'
 cp ../index.html "$T/index.html"
 node build.cjs

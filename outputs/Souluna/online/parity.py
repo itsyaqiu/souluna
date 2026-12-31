@@ -3,7 +3,7 @@ import itertools,json,sys
 from pathlib import Path
 P=Path(__file__).resolve().parent
 sys.path.insert(0,str(P.parent/'model/synthesis'))
-import reading,translate,engine
+import reading,translate,engine,bet
 from history import turns,script
 T='2026-12-30'
 zh=[dict(source='bazi',text='说话太尖时容易得罪人（日主是辛金）'),dict(source='astro',text='没有驿马。远行那一块偏静（9宫的宫主星木星落在1宫）'),dict(source='time',text='以前，2020 年（阻力较多）：竞争和花销容易变多'),dict(source='time',text='眼下，2026 年（略有助力）：正式的职位比较容易谈成'),dict(source='time',text='大方向：近两年有机会，但要靠自己推。'),dict(source='time',text='2028 年（机会较多）：贵人帮忙'),dict(source='time',text='2030 年（阻力较多）：竞争变多')]
@@ -31,4 +31,10 @@ for x in ('去年 2023 年还行，去年 2025 年也行','明年（2028 年）�
  for t in (T,''):rows.append(['dated',[x,t],reading.dated(x,t)])
 src='有机会，但要自己推。\n\n2028 年机会多，权杖八说的是进展快，这件事要慢慢来，不要着急，先把手上的做完。';ok='There is a chance, but push for it.\n\n2028 opens doors, and the Eight of Wands is about things moving fast, so finish what is on your desk first and take your time.'
 for o in (ok,ok.replace('2028','2029'),ok.replace('Eight of Wands','card'),ok+' 加油','short','',ok*9):rows.append(['bad',[src,o,True,[['权杖八','Eight of Wands']]],translate.bad(src,o,True,[('权杖八','Eight of Wands')])])
+for e in (0,1):
+ for d in (['跑半马','2027-03-01','',''],['Learn to swim','2027-03-01','two lessons','cold water']):
+  for r in ('','x'):rows.append(['betprompt',[d,60,bool(e),r],bet.betprompt(d,60,bool(e),r)])
+ good=bet.SAMPLE[e][0][1];K=bet.KEYS[e];L=good.split('\n')
+ odd=[good,bet.SAMPLE[e][1][1],good.replace('\n','\n\n'),'**'+L[0]+'**\n'+'\n'.join('- '+x for x in L[1:]),'\n'.join(L[:5]),'']+[good.replace(L[i],K[i]+': '+v) for i,v in ((0,'maybe'),(0,'“成”'),(0,'No, sorry'),(1,'3成'),(1,'30%'),(1,'65%'),(1,'六成'),(1,'6.5成'),(1,'85% sure'),(5,'one; two'),(5,'\n1. 一件\n2. 两件\n3. 三件。'),(3,'short'),(6,'输了给我转账'),(6,'you pay me $20'),(4,'你一定能做成'),(4,'this will definitely work'),(4,'宇宙会帮你'),(2,'中文 mixed'),(3,'x'*600))]
+ for o in odd:rows.append(['betparse',[o,bool(e)],bet.betparse(o,bool(e))])
 json.dump(rows,sys.stdout,ensure_ascii=False)

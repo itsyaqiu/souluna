@@ -1,0 +1,10 @@
+// When a bet is offered, what it is about, and how it is scored.
+const assert=require('node:assert/strict'),store={};globalThis.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v}
+const r=require('esbuild').buildSync({entryPoints:['bet.js'],platform:'node',bundle:true,write:false,format:'cjs'}),m={exports:{}};new Function('module','exports','require',r.outputFiles[0].text)(m,m.exports,require)
+const {wantsBet,goalOf,score,due,bets,day}=m.exports
+for(const [q,goal] of [['和我对赌，我能不能考过雅思',"考过雅思"],['我想签一个对赌协议：三个月学会游泳','三个月学会游泳'],['我赌我能跑完半马','我能跑完半马'],['跟你打个赌，我年底前能写完论文','我年底前能写完论文'],['对赌',''],['Bet me that I can finish my novel','I can finish my novel'],["Let's make a bet: learn to swim by May",'learn to swim by May']]){assert(wantsBet(q),q);assert.equal(goalOf(q),goal,q)}
+for(const q of ['我老公赌博怎么办','他总是跟我赌气','我想戒赌','我的事业怎么样','赌场工作适合我吗','I work at a casino','a better job','How is my career?'])assert(!wantsBet(q),q)
+const b=(o)=>({id:'x'+Math.random(),goal:'g',by:'2030-01-01',made:'2026-01-01',result:null,side:true,odds:7,done:'',why:'',key:'',steps:[],stakes:'',...o})
+store['souluna.bets']=JSON.stringify([b({result:true}),b({result:false}),b({side:false,result:false}),b({by:day()}),b({by:day(1)}),b({odds:99}),null,{x:1}])
+assert.equal(bets().length,5);assert.deepEqual(score(),{right:2,all:3});assert.equal(due().length,1);store['souluna.bets']='not json';assert.deepEqual(bets(),[])
+console.log('PASS bets')

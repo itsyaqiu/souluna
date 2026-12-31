@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
-import * as R from './reading.js'
+import * as reading from './reading.js'
+import * as bets from './bet.js'
+const R={...reading,...bets}
 const dir=new URL('.',import.meta.url),py=process.env.PYTHON||'python3',run=f=>execFileSync(py,[f],{cwd:dir,maxBuffer:1e9,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}}).toString()
 const now=execFileSync(py,['-c','import export,sys;sys.stdout.write(export.out)'],{cwd:dir,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1',PYTHONIOENCODING:'utf8'}}).toString()
 assert.equal(readFileSync(new URL('shared.json',dir),'utf8'),now,'shared.json is out of date. Run python3 online/export.py')
@@ -28,6 +30,11 @@ const n=calls.length;for(const x of [{},{messages:[{role:'user',content:'write c
 burst=false;assert.deepEqual((await ask(good)).slice(0,2),[429,{reason:'busy'}]);burst=true;used=98;assert.deepEqual((await ask(good)).slice(0,2),[429,{reason:'visitor'}]);used=0
 reply=()=>{throw Error('4006: you have used up your daily free allocation of 10,000 neurons')};assert.deepEqual((await ask(good)).slice(0,2),[503,{reason:'daily'}])
 reply=()=>({response:'How is my career?'});assert.equal((await ask({translate:{question:'我的事业怎么样？'},language:'English'}))[1].answer,'How is my career?')
+// A bet: checked like the local one, costs the same as a reading, and refused topics never reach the AI.
+{const b={goal:'跑完一次半程马拉松',by:'2027-03-15',now:'',block:''},j={bet:b,today:'2026-12-31',language:'中文'},text=JSON.parse((await import('node:fs')).readFileSync(new URL('./shared.json',import.meta.url),'utf8')).bet.sample[0][0][1]
+reply=()=>({response:text});used=0;const r=await ask(j);assert.equal(r[0],200,JSON.stringify(r[1]));assert.deepEqual([r[1].bet.side,r[1].bet.odds,r[1].bet.steps.length],[true,7,3]);assert.equal(used,5)
+const n=calls.length;assert.deepEqual((await ask({...j,bet:{...b,goal:'我的签证能下来'}})).slice(0,2),[422,{reason:'topic'}]);for(const x of [{by:'2026-12-31'},{by:'soon'},{goal:''}])assert((await ask({...j,bet:{...b,...x}}))[0]>=400,JSON.stringify(x));assert.equal(calls.length,n,'a refused bet must not reach the AI')
+reply=()=>({response:'x'});assert.deepEqual((await ask(j)).slice(0,2),[422,{reason:'check'}]);used=0}
 // Ratings: words are kept only when shared, unknown values are dropped, and only the owner can read them.
 {const id='a'.repeat(36),rate=(b,o)=>ask({id,...b},{path:'/rate',...o}),n=calls.length,before=used
 assert.equal((await rate({rating:'good',topics:['career','<b>'],reasons:['vague'],question:'secret',answer:'secret',language:'zh'}))[0],200)

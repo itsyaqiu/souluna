@@ -2,11 +2,12 @@
 // It builds the prompt itself, so it cannot be used as a general chatbot. It keeps no questions, answers or chart facts,
 // except a question and answer that a visitor chooses to share with a rating.
 import {read,translate,clean} from './reading.js'
+import {bet} from './bet.js'
 import {page} from './results.js'
 const MODEL='@cf/google/gemma-4-26b-a4b-it'
 // A reading costs 5 points and one translated message 1, so each visitor gets about 20 readings a day.
 // The DAILY variable replaces the limit, which is how the limit is tested after publishing.
-const DAILY=100,COST={read:5,translate:1},RATES=200
+const DAILY=100,COST={read:5,translate:1,bet:5},RATES=200
 const allowed=(origin,env)=>env.ORIGINS.split(',').includes(origin)
 const say=(value,status,origin)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(origin?{'Access-Control-Allow-Origin':origin,Vary:'Origin'}:{})}})
 const infer=env=>async(messages,{limit,temp})=>{
@@ -48,7 +49,7 @@ export default {
   if(path==='/results'||path.startsWith('/results/'))return results(request,env,path)
   if(!allowed(origin,env))return say({},403)
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET, POST','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400',Vary:'Origin'}})
-  if(request.method==='GET'&&path==='/status')return say({model:true,online:true,synthesis:true,reading:true,ratings:true},200,origin)
+  if(request.method==='GET'&&path==='/status')return say({model:true,online:true,synthesis:true,reading:true,ratings:true,bets:true},200,origin)
   if(request.method!=='POST'||!['/ask','/rate'].includes(path)||!/^application\/json/.test(request.headers.get('Content-Type')||''))return say({},404,origin)
   const text=await request.text()
   if(text.length>40000)return say({reason:'size'},413,origin)
@@ -61,13 +62,13 @@ export default {
    if(!await counter.take('rate:'+ip,1,RATES))return say({reason:'visitor'},429,origin)
    return await(r==='drop'?store(env).drop(data.id):store(env).save(r))?say({ok:true},200,origin):say({reason:'full'},503,origin)
   }
-  const job=data?.translate?'translate':Array.isArray(data?.facts)&&data.facts.length?'read':''
+  const job=data?.translate?'translate':data?.bet&&typeof data.bet==='object'?'bet':Array.isArray(data?.facts)&&data.facts.length?'read':''
   if(!job)return say({reason:'input'},422,origin)
   if(!(await env.BURST.limit({key:ip})).success)return say({reason:'busy'},429,origin)
   if(!await counter.take(ip,COST[job],+env.DAILY||DAILY))return say({reason:'visitor'},429,origin)
   try{
-   const r=await(job==='read'?read:translate)(infer(env),data)
-   return r.answer?say(r,200,origin):say({reason:r.reason||'check'},422,origin)
+   const r=await({read,translate,bet})[job](infer(env),data)
+   return r.answer||r.bet?say(r,200,origin):say({reason:r.reason||'check'},422,origin)
   }catch(e){return spent(e)?say({reason:'daily'},503,origin):say({reason:e?.message==='input'?'input':'model'},e?.message==='input'?422:502,origin)}
  }
 }

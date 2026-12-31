@@ -12,6 +12,7 @@ import baseDB from './db.json'
 import classics from './classics.json'
 import plain from './plain.json'
 import {picker,place,upgrade,fullName} from './places.js'
+import {wantsBet,goalOf,betUI,bets,due} from './bet.js'
 import {castRows,wantsCast,bareCast,numbersIn,newCast,castHTML,castText,METHODS,METHODNOTE} from './castread.js'
 import {SPREADS,size,layout} from './spread.js'
 import {cap} from './names.js'
@@ -62,9 +63,9 @@ function art(i,id=i){
 function head(){
  document.title=en?'Souluna · 灵犀':'灵犀 · Souluna';document.body.className=en?'en':'';document.documentElement.lang=en?'en':'zh'
  $('header').innerHTML=`<div class="brand">${logo}<b>灵犀</b><small>Souluna</small></div><div class="right"><button id="hist">${icon('clock')}${t('历史记录','History')}</button><i></i><button id="lang">${icon('globe')}${t('EN','中文')}</button><button id="account">${label(t)}</button></div>`
- $('footer').innerHTML=`<button id="library">${t('✧ 知识库','✧ Library')}</button>${canRate&&local?'<button id="ratings">'+t('我的评价','My ratings')+'</button>':''}<span>${t('仅供娱乐与自我探索','For reflection and entertainment')}</span><span>●　${creative&&site?t('线上 AI · Gemma 4','Online AI · Gemma 4'):creative?t('本机 AI · Gemma 4','Local AI · Gemma 4'):localModel?t('本机 AI','Local AI'):model?'AI + RAG':t('本地解读','Local reading')}</span>`
+ $('footer').innerHTML=`<button id="library">${t('✧ 知识库','✧ Library')}</button>${canRate&&local?'<button id="ratings">'+t('我的评价','My ratings')+'</button>':''}${bets().length?'<button id="myBets">'+t('我的赌约','My bets')+'</button>':''}<span>${t('仅供娱乐与自我探索','For reflection and entertainment')}</span><span>●　${creative&&site?t('线上 AI · Gemma 4','Online AI · Gemma 4'):creative?t('本机 AI · Gemma 4','Local AI · Gemma 4'):localModel?t('本机 AI','Local AI'):model?'AI + RAG':t('本地解读','Local reading')}</span>`
  $('#account').onclick=()=>account(t,logo,()=>{saveForm();render()})
- $('#lang').onclick=()=>{saveForm();en=!en;for(const m of mix?.chat||[]){m.want=en;m.stuck=false;if(m.said?.[+en]?.done){m.en=en;m.turning=false;m.generated=m.said[+en].generated}}render()};$('#hist').onclick=hist;$('#library').onclick=library;if(canRate&&local)$('#ratings').onclick=()=>ratingList(pop,{t,esc})
+ $('#lang').onclick=()=>{saveForm();en=!en;for(const m of mix?.chat||[]){m.want=en;m.stuck=false;if(m.said?.[+en]?.done){m.en=en;m.turning=false;m.generated=m.said[+en].generated}}render()};$('#hist').onclick=hist;$('#library').onclick=library;if(canRate&&local)$('#ratings').onclick=()=>ratingList(pop,{t,esc});if($('#myBets'))$('#myBets').onclick=()=>betBox.list()
 }
 const names=()=>t(['塔罗占卜','八字命盘','西洋星盘','问灵犀'],['Tarot','BaZi','Astrology','Ask Souluna'])
 let context=[]
@@ -374,10 +375,11 @@ function mixPage(){
  <p>${t(...greeting)}</p></div>
  <aside class="moon-path" aria-hidden="true">${moonPath}</aside>`:''}
  <div class="follow">
+ ${due().length?'<button type="button" id="dueBets">'+t('有 '+due().length+' 个赌约到期了，来看看谁赢了','A bet is due. See who won')+'</button>':''}
  <div id="chat" aria-live="polite"></div>
  <div class="composer"><form id="follow" class="row"><input aria-label="${t('提问','Question')}" name="q" required maxlength="500" value="${esc(state.draft)}" placeholder="${t('写下你想问的事…','Ask your question here…')}"><button class="primary" aria-label="Send">${icon('arrow')}</button></form>
  <div class="attachments"><button id="editMix" type="button" class="pill" aria-expanded="${editing}"><span aria-hidden="true">${editing?'−':'＋'}</span>${editing?t('收起资料','Close form'):b?t('修改出生资料','Edit birth details'):t('添加出生资料','Add birth details')}</button>
- <div class="draw-tool"><select id="spread" aria-label="${t('牌阵','Spread')}">${SPREADS.map(([k,,z,e])=>'<option value="'+k+'" '+(spread===k?'selected':'')+'>'+t(z,e)+'</option>').join('')}</select><button id="mixDraw" class="pill">${icon('cards')}${d?t('重新抽牌','Redraw'):t('抽牌','Draw')}</button><button id="mixCast" type="button" class="pill">${icon('ba')}${t('起卦','Cast')}</button></div></div>
+ <div class="draw-tool"><button id="mixDraw" class="pill">${icon('cards')}${d?t('重新抽牌','Redraw'):t('抽牌','Draw')}</button><button id="mixCast" type="button" class="pill">${icon('ba')}${t('起卦','Cast')}</button><button id="mixBet" type="button" class="pill">${icon('spark')}${t('对赌','Bet')}</button></div></div>
  </div>
  ${site?'<p class="hint notice">'+(creative?t('回答由线上 AI 书写。你的问题、上文和用到的命盘、牌面或卦象会发给 Cloudflare 的 AI，不含出生日期、时间和地点。灵犀不保存问答，除非你评价时勾选分享。请不要写姓名、证件号等隐私。','Answers are written by an online AI. Your question, earlier messages and the chart, card or casting results used are sent to Cloudflare’s AI, without your birth date, time or place. Souluna does not store them unless you choose to share one when you rate it. Please leave out names, ID numbers and other private details.'):unreachable?t('没连上线上 AI，可能是网络不稳定，刷新可以再试。现在的回答是预先写好的文字，命盘是按你的资料算的。','Could not reach the online AI. Your connection may be unstable, so refresh to try again. For now, answers use prewritten text, and charts are calculated from your details.'):t('线上版暂时没有 AI，回答是预先写好的文字。命盘、往回看和往后五年都是按你的资料算的。','The online version has no AI for now, so answers use prewritten text. Charts, past years and the next five years are calculated from your details.'))+'</p>':''}
  <div class="topics shortcuts">${topicOrder.map(i=>'<button data-mix-topic="'+i+'">'+topicLabels()[i]+'</button>').join('')}</div>
@@ -392,7 +394,6 @@ function mixPage(){
  if(editing)birth()
  if(state.chat.at(-1)?.pending&&!editing)$('#editMix').classList.add('needed')
  $('#editMix').onclick=()=>{if(!editing&&b)profile={...b};else saveForm();editing=!editing;mixPage();if(editing)$('#birth').scrollIntoView({block:'nearest'})}
- $('#spread').onchange=e=>spread=e.target.value
  if(src[2])$('#full2').onclick=e=>{
   const button=e.target.closest('[data-tab]')
   if(!button)return
@@ -400,19 +401,18 @@ function mixPage(){
   try{stage=src[2];context=[];section=+button.dataset.tab;$('#full2').innerHTML=astro()}
   finally{stage=old.stage;context=old.context;section=old.section}
  }
- $('#mixDraw').onclick=()=>{
-  if(state.busy)return
-  if(editing)saveForm()
-  // Cards answer a question: the one being typed, the last one asked, or one we ask for now.
-  const typed=form.q.value.trim(),q=(bareDraw(typed)?'':typed)||(!state.chat.length||state.chat.at(-1).waiting?'':shownQ(state.chat.at(-1)))
-  if(q){submit(q,true);return}
-  pop(t('你想问什么？','What would you like to ask?'),'<p>'+t('牌要对着一个问题看。写下你想问的事，抽完会直接为你解读。','Cards work best with a question in mind. Type yours, then draw for a reading.')+'</p><form id="drawAsk"><input name="q" required maxlength="500" aria-label="'+t('你的问题','Your question')+'" placeholder="'+t('比如：我该不该换工作？','For example: should I change jobs?')+'"><button class="primary">'+t('抽牌并解读','Draw my cards')+'</button></form><button type="button" id="drawToday" class="pill">'+t('没有具体问题，看看今天的提示','No question? Draw a card for today')+'</button>')
-  $('#drawAsk').onsubmit=e=>{e.preventDefault();const v=e.target.q.value.trim();if(!v)return;modal.close();submit(v,true)}
-  $('#drawToday').onclick=()=>{modal.close();submit(t('今天有什么要提醒我的？','What should I keep in mind today?'),true)}
+ $('#mixDraw').onclick=()=>{if(state.busy)return;if(editing)saveForm();const v=form.q.value.trim();openDraw(bareDraw(v)?'':v)}
+ // Cards answer a question: the one being typed, the last one asked, or one we ask for now.
+ function lastQ(){return !state.chat.length||state.chat.at(-1).waiting?'':shownQ(state.chat.at(-1))}
+ function openDraw(typed=''){
+  pop(t('抽牌','Draw cards'),'<form id="drawAsk"><label>'+t('你想问什么','Your question')+'<input name="q" required maxlength="500" value="'+esc(typed||lastQ())+'" placeholder="'+t('比如：我该不该换工作？','For example: should I change jobs?')+'"></label><label>'+t('抽几张','How many cards')+'<select name="kind">'+SPREADS.map(([k,,z,e])=>'<option value="'+k+'"'+(k===spread?' selected':'')+'>'+t(z,e)+'</option>').join('')+'</select></label><button class="primary">'+t('抽牌并解读','Draw my cards')+'</button></form><button type="button" id="drawToday" class="pill">'+t('没有具体问题，看看今天的提示','No question? Draw for today')+'</button>')
+  const f=$('#drawAsk'),go=q=>{spread=f.elements.kind.value;modal.close();submit(q,true)}
+  f.onsubmit=e=>{e.preventDefault();const v=f.q.value.trim();if(v)go(v)}
+  $('#drawToday').onclick=()=>go(t('今天有什么要提醒我的？','What should I keep in mind today?'))
  }
  // One question, one of three methods. Numbers are optional and only used by the two that can read them.
  function openCast(kind='xlr',typed=''){
-  const last=!state.chat.length||state.chat.at(-1).waiting?'':shownQ(state.chat.at(-1))
+  const last=lastQ()
   pop(t('起卦','Cast a reading'),'<form id="castAsk"><fieldset class="methods"><legend>'+t('用哪种方法','Method')+'</legend>'+Object.keys(METHODS).map(k=>'<label><input type="radio" name="kind" value="'+k+'"'+(k===kind?' checked':'')+'><span>'+METHODS[k][+en]+'</span></label>').join('')+'</fieldset><p class="hint" id="castNote"></p><label>'+t('你想问什么','Your question')+'<input name="q" required maxlength="500" value="'+esc(typed||last)+'" placeholder="'+t('比如：这周面试顺不顺？','For example: how will my interview go this week?')+'"></label><label id="castNums">'+t('报数（可以不填，不填就按现在的时间）','Numbers (optional, otherwise the current time is used)')+'<input name="nums" inputmode="numeric" autocomplete="off"></label><div class="error" role="alert"></div><button class="primary">'+t('起卦并解读','Cast and read')+'</button></form>')
   const f=$('#castAsk'),kindOf=()=>f.elements.kind.value
   const show=()=>{const k=kindOf();$('#castNote').textContent=t(...METHODNOTE[k]);$('#castNums').hidden=k==='qm';f.nums.placeholder=k==='xlr'?t('三个数，比如 3 8 5','Three numbers, such as 3 8 5'):t('一到三个数，比如 3 8 5','One to three numbers, such as 3 8 5')}
@@ -424,6 +424,8 @@ function mixPage(){
    modal.close();submit(v,false,newCast(k,n))
   }
  }
+ $('#mixBet').onclick=()=>{if(state.busy)return;if(editing)saveForm();betBox.form(goalOf(form.q.value.trim()))}
+ if($('#dueBets'))$('#dueBets').onclick=()=>betBox.list()
  $('#mixCast').onclick=()=>{if(state.busy)return;if(editing)saveForm();openCast('xlr',form.q.value.trim())}
  document.querySelectorAll('[data-mix-topic]').forEach(btn=>btn.onclick=()=>{
   if(state.busy)return
@@ -437,7 +439,7 @@ function mixPage(){
   if(msg.now==='ask'&&!msg.asked&&state.now?.[msg.about]!=='ask'){msg.holding=true;transcript();toLatest();return}
   msg.loading=true;state.busy=true
   form.querySelector('button').disabled=true
-  $('#editMix').disabled=$('#mixDraw').disabled=$('#mixCast').disabled=true
+  $('#editMix').disabled=$('#mixDraw').disabled=$('#mixCast').disabled=$('#mixBet').disabled=true
   transcript()
   try{await inLang(msg.en,()=>compose(state,msg,charts(msg.birth,msg.deck).map((v,i)=>msg.ids.includes(i)?v:null),envNow()))}
   catch(e){msg.generated=null;msg.why=['TypeError','TimeoutError','AbortError'].includes(e?.name)?'network':e?.message}
@@ -446,14 +448,14 @@ function mixPage(){
    if(mix===state){
     if(form.isConnected){
      form.querySelector('button').disabled=false
-     $('#editMix').disabled=$('#mixDraw').disabled=$('#mixCast').disabled=false
+     $('#editMix').disabled=$('#mixDraw').disabled=$('#mixCast').disabled=$('#mixBet').disabled=false
      transcript()
     }else mixPage()
     toLatest()
    }
   }
  }
- if(state.busy)$('#editMix').disabled=$('#mixDraw').disabled=$('#mixCast').disabled=true
+ if(state.busy)$('#editMix').disabled=$('#mixDraw').disabled=$('#mixCast').disabled=$('#mixBet').disabled=true
  transcript()
  state.redraw=transcript
  turnAll()
@@ -482,14 +484,15 @@ function mixPage(){
  const retry=state.chat.at(-1)
  if(retry?.redo&&!state.busy){retry.redo=false;run(retry)}
  form.onsubmit=e=>{e.preventDefault();submit(form.q.value.trim())}
- // The spread on screen is kept when it already has the number of cards asked for.
+ // The spread chosen last is kept when it already has the number of cards asked for.
  function kindFor(n){return size(spread)===n||n===4?spread:String(n)}
  function submit(q,drawn=false,cast=null){
   if(!q||state.busy)return
+  if(!drawn&&!cast&&wantsBet(q)){betBox.form(goalOf(q));state.draft=form.q.value='';return}
   const named=drawn||cast?'':wantsCast(q)
   if(named&&bareCast(q)){openCast(named);state.draft=form.q.value='';return}
   const last=state.chat.at(-1),deal=drawCount(q),asked=!drawn&&!cast&&!named&&wantsDraw(q)
-  if(asked&&bareDraw(q)){if(deal)spread=kindFor(deal);$('#mixDraw').click();return}
+  if(asked&&bareDraw(q)){if(deal)spread=kindFor(deal);if(deal&&lastQ())submit(lastQ(),true);else{openDraw();state.draft=form.q.value=''}return}
   const kind=asked&&deal?kindFor(deal):spread
   if(asked)drawn=true
   if(!drawn&&!cast&&last&&/^(为什么|依据呢|怎么判断|why|how did you decide)[？?。!！ ]*$/i.test(q)){
@@ -551,5 +554,6 @@ function mixPage(){
 }
 
 function render(){head();mixPage()}
+const betBox=betUI({pop,modal,t,esc,isEn:()=>en,ready:()=>creative,ask:q=>{const f=$('#follow');f.q.value=q;f.requestSubmit()},changed:()=>{saveForm();render()}})
 openMix()
 if(hasAI)fetch(api+'/status').then(r=>r.json()).then(r=>{model=r.model===true;localModel=r.local===true;creative=(localModel||site&&r.online===true)&&r.synthesis===true;canRate=(local||site)&&r.ratings===true;outdated=local&&creative&&(r.reading!==true||r.stale===true);if(model){saveForm();render()}}).catch(()=>{if(site){unreachable=true;saveForm();render()}})

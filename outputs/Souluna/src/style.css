@@ -107,7 +107,6 @@ header{min-height:72px;align-items:center}
 .attachments{margin:18px 0}
 .attachments .pill{gap:7px;min-height:42px}
 .draw-tool{border:1px solid #c3a6eb52;border-radius:25px;gap:0;background:#25194096}
-.draw-tool select{background:transparent;border:0;color:#f7dcaa;margin:0 8px 0 14px;font:inherit;font-size:14px}
 .draw-tool .pill{border:0;background:transparent;padding-left:10px}
 .draw-tool .pill:hover{color:var(--gold)}
 #birthHost .form{padding:10px 0;width:100%;max-width:none}
@@ -117,7 +116,7 @@ header{min-height:72px;align-items:center}
 .sessionData summary{cursor:pointer}
 .combined .follow{padding-top:4px}
 .combined #follow input{min-width:0}
-@media(max-width:520px){header{min-height:60px}.attachments{gap:7px}.attachments .pill{padding:6px 10px;font-size:13px}.draw-tool select{font-size:13px;margin:0 0 0 9px}.combined .fields{gap:10px}}
+@media(max-width:520px){header{min-height:60px}.attachments{gap:7px}.attachments .pill{padding:6px 10px;font-size:13px}.combined .fields{gap:10px}}
 .mixed-answer .answer{font-size:17px;line-height:1.85;color:#fff9ee}
 .mixed-answer .reason{border-left:2px solid #e2c381a8;padding-left:15px;margin:15px 0 22px}
 .reason b{color:var(--gold);font-size:15px}
