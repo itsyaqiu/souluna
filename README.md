@@ -12,12 +12,14 @@ Souluna is a bilingual web app for exploring BaZi (Four Pillars), Western astrol
 
 - **Charts by default.** Questions are read from the BaZi and birth charts. Cards are drawn only when you press Draw or ask for them, for example “draw three cards”.
 - **Three casting methods.** Xiao Liu Ren, Plum Blossom (Mei Hua Yi Shu) and Qi Men Dun Jia run only when you press Cast or name one in your question. They use the time you ask, or numbers you give for the first two, and need no birth details. The meanings come from [public-domain books](outputs/Souluna/knowledge/divination/), and the overall lean is scored with rules written for this project.
-- **Bet with Souluna.** Press Bet, or dare it in your own words, and name one thing that will have a result soon. The page casts Xiao Liu Ren, Plum Blossom and Qi Men on the spot, and the majority of the three decides yes or no. The AI has to say it outright and cannot change the side. You record the result, and the page keeps score for Souluna and for each method. It is a traditional pastime, not a real forecast, and no money is involved.
+- **Local birth time.** BaZi day and hour pillars follow local time at the birthplace, with daylight saving time taken off. True solar time is an option. [How charts are calculated](outputs/Souluna/knowledge/bazi.md) covers this and the balancing elements (喜用神).
+- **Bet with Souluna.** Press Bet, or dare it in your own words, and name one thing that will have a result soon. The page casts Xiao Liu Ren, Plum Blossom and Qi Men on the spot, and the majority of the three decides yes or no. You can give three numbers of your own for the first two. Over two years of hours, each method says yes about half the time. The AI has to say it outright and cannot change the side. You record the result, and the page keeps score for Souluna and for each method. You can save a bet as a picture, which is made on your device, and leave out what it was about. It is a traditional pastime, not a real forecast, and no money is involved.
 - **Calculated facts, written by AI.** The page works out the charts, cards, casts and years. The model only puts them into words, and code checks names, houses and years before an answer is shown.
 - **Clear about its limits.** Visas, court cases, lotteries, markets, pregnancy, lost pets and belongings, and results decided by examiners, reviewers or employers cannot be read from a chart, a card or a cast. The answer says so first, then covers strengths and what to do.
 - **References.** Small numbers in an answer open a list of what each paragraph draws on, with links. Most chart lines link to their own sources.
-- **Past, present and future.** Up to ten past years, this year and the next five, based on year pillars and Jupiter and Saturn transits, using rules written for this project. Past years are the same rules run backwards, so readers can compare them with what happened.
+- **Past, present and future.** Up to ten past years, this year and the next five, based on year pillars, balancing elements and Jupiter and Saturn transits, using rules written for this project. Past years are the same rules run backwards, so readers can compare them with what happened. You can mark each past year as good, mixed or hard, before seeing the reading if you like. From four marks on, the page shows how many matched and how many a random guess would match.
 - **No assumptions about you.** A chart cannot show whether you already live abroad, have immigrated or are married. For those questions the app asks before it answers and remembers your choice for that chat.
+- **Elements stay with their sources.** What an element means at work comes from practitioners' articles. The AI may not add lucky colors, directions, objects or ways to "add" an element.
 - **City lists.** Birth cities come from lists covering China, the US and 240 other countries and regions, about 39,000 places. Choosing one fills in its coordinates and time zone.
 - **Folded sections.** BaZi, birth chart and the outlook stay closed until clicked.
 - **Two languages.** The language button also translates the questions and answers already on the page.
@@ -35,11 +37,13 @@ Later training rounds did not replace v4. Round 7 was a tie on using all sources
 
 ## The online AI
 
-[online](outputs/Souluna/online/) holds the small service behind the public page. Each visitor gets about 20 answers a day, and all visitors share Cloudflare's free allowance. When either runs out, the page says so and shows what the charts contain.
+[online](outputs/Souluna/online/) holds the small service behind the public page. Each visitor gets about 20 answers a day, or about 5 once the site has had a busy day. All visitors share Cloudflare's free allowance, which covered roughly 270 answers a day when measured in December 2026. When either runs out, the page says so and shows what the charts contain.
 
 The page sends the question, earlier messages in the chat and the chart, card or casting results used. It does not send the birth date, time or place from the form. Souluna does not store or log any of this unless a visitor chooses to share it with a rating. To count use, the service keeps a scrambled form of the visitor's address for about a day.
 
-For a bet, the page sends what you typed about it, the date and the three casts, and Souluna does not store or log them. What you promise to do if Souluna wins is not sent. Your bets are kept only in your own browser.
+For a bet, the page sends what you typed about it, the date and the three casts, and Souluna does not store or log them. What you promise to do if Souluna wins is not sent. Your bets are kept in your own browser. After recording a result you can tick a box to share it. That sends the three votes, the outcome, whether you gave your own numbers and the language, never what the bet was about. Unticking the box removes it.
+
+Marks on past years stay on the page and are gone after a reload, unless you tick the box to share them. That sends, for each marked year, how the reading rated it, your mark, whether the reading was hidden and which rules were used, plus the topic and language. It never sends the years, your birthday or your question.
 
 The 👍 and 👎 buttons under each AI answer save the rating, reasons, topics, language and day. The question, answer and any suggestion are saved only when the visitor ticks the box to share them. Only the owner can read or delete these ratings.
 
@@ -94,9 +98,12 @@ All paths are relative to this workspace. The [inventory](FILES.tsv) lists every
 | [reading.py](outputs/Souluna/model/synthesis/reading.py) · [translate.py](outputs/Souluna/model/synthesis/translate.py) | Full readings with their checks, and translation when the language is switched. |
 | [flights.json](outputs/Souluna/src/flights.json) · [planets.json](outputs/Souluna/src/planets.json) · [cites.js](outputs/Souluna/src/cites.js) | 144 house-ruler readings, 120 planet-in-house readings, and the links to their sources. |
 | [findings.js](outputs/Souluna/src/findings.js) · [forecast.js](outputs/Souluna/src/forecast.js) · [plain.json](outputs/Souluna/src/plain.json) | What the charts show, the five-year outlook, and plain-language card meanings. |
-| [cast.js](outputs/Souluna/src/cast.js) · [castread.js](outputs/Souluna/src/castread.js) · [divination.json](outputs/Souluna/src/divination.json) | The three casting methods: arithmetic, plain-language results, and 134 library entries built from [quoted sources](outputs/Souluna/knowledge/divination/). |
+| [cast.js](outputs/Souluna/src/cast.js) · [castread.js](outputs/Souluna/src/castread.js) · [divination.json](outputs/Souluna/src/divination.json) | The three casting methods: arithmetic, plain-language results, and 137 library entries built from [quoted sources](outputs/Souluna/knowledge/divination/). |
 | [bet.js](outputs/Souluna/src/bet.js) · [bet.py](outputs/Souluna/model/synthesis/bet.py) | Bets: the form, the list and score, and the wording and checks behind them. |
+| [poster.js](outputs/Souluna/src/poster.js) · [lived.js](outputs/Souluna/src/lived.js) | The picture of a bet, and the marks on past years with their comparison to guessing. |
 | [places.js](outputs/Souluna/src/places.js) · [city data](outputs/Souluna/knowledge/places/) | The birth city lists and how they were made. |
+| [clock.js](outputs/Souluna/src/clock.js) · [strength.js](outputs/Souluna/src/strength.js) | Birth time with daylight saving and true solar time, and the balancing elements. [Rules](outputs/Souluna/knowledge/bazi.md). |
+| [library.js](outputs/Souluna/library.js) | 6,523 lookup entries, built from `db.json` and loaded only when someone opens the library or draws two cards. Keep it next to `index.html`. |
 | [db.json](outputs/Souluna/src/db.json) · [topics.json](outputs/Souluna/src/topics.json) · [Sources](outputs/Souluna/sources.md) | Knowledge and topic files used by the web application. |
 | [classics.json](outputs/Souluna/src/classics.json) · [builder and source texts](outputs/Souluna/knowledge/) | 250 entries from public-domain books, explained in plain Chinese with the original quote after it. The builder checks each quotation against the stored source text. Shown as sources under answers and not sent to the model. |
 | [outputs/rag-v3](outputs/rag-v3/) · [Sources](outputs/rag-v3/sources.md) | Standalone bilingual library with 1,412 core entries and 4,123 optional combinations. Import coverage differs from the web app. |
@@ -124,7 +131,7 @@ See [Round 7 run instructions](outputs/Souluna/model/synthesis/README7.md) for t
 
 ## Interpreting the results
 
-A listed source means another author says something similar. It does not mean the reading is accurate. Most sources are individual astrology writers, and no practitioner has reviewed the text.
+A listed source means another author says something similar. It does not mean the reading is accurate. Most sources are individual astrology writers and BaZi practitioners who publish on their own sites. They often disagree, and none of them has reviewed this text.
 
 The benchmark checks responses to supplied clues. It does not test birth-chart calculation, live retrieval or the predictive validity of divination. Numbered references locate quoted text. They cannot establish that a conclusion follows from that text. The small synthetic test sets overlap in themes and symbols with training examples. Results from different rounds use different test sets and should not be ranked by their percentages.
 

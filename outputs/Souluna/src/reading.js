@@ -133,7 +133,7 @@ export function readTopic(key,q,chart,en,by){
  }else if(mode===1){
   const {pillars:p,gods,near}=chart;if(!p?.length)return null
   const titles=t(['年','月','日','时'],['Year','Month','Day','Hour'])
-  facts.push(t('四柱（UTC+8）','Pillars (UTC+8)')+' '+p.join(' · ')+t('，换日 ',' · rollover ')+(chart.sect==2?'00:00':'23:00'))
+  if(chart.clockNote)facts.push(chart.clockNote);facts.push(t('四柱','Pillars')+' '+p.join(' · ')+t('，换日 ',' · rollover ')+(chart.sect==2?'00:00':'23:00'))
   const dm=by['bazi.'+pad(1+'甲乙丙丁戊己庚辛壬癸'.indexOf(p[2][0]))]
   refs.push(dm.id,chart.monthId)
   facts.push(t('日主 '+dm.title+'，月支 '+p[1][1],'Day Master '+dm.title_en+', month branch '+p[1][1]))

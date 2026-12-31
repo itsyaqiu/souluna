@@ -941,6 +941,30 @@
 "good points count for less and hard ones for more",
 "门迫",
 "YB"
+],
+"punish": [
+"Stem in Conflict",
+-2,
+"里头有股劲在互相顶，硬推会有摩擦",
+"something inside is pulling against itself, so forcing it brings friction",
+"六仪击刑",
+"TZ"
+],
+"tomb": [
+"Buried Wonder",
+-1,
+"好的那股力气被收起来了，暂时使不出，适合等和准备",
+"the helpful part is shut away for now, which suits waiting and preparing",
+"三奇入墓",
+"TZ"
+],
+"late": [
+"Buried Hour",
+-1,
+"起的这个时辰本身就沉，事情容易拖",
+"the hour itself is a heavy one, so things tend to drag",
+"时干入墓",
+"TZ"
 ]
 },
 "use": {
@@ -3952,6 +3976,75 @@
 ],
 "aliases": [
 "门迫",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.stem-in-conflict",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "六仪击刑·奇门遁甲",
+"title_en": "Stem in Conflict, Qi Men Dun Jia",
+"text": "六仪击刑·奇门遁甲｜里头有股劲在互相顶，硬推会有摩擦。原文：「六仪击刑为大凶」",
+"text_en": "Stem in Conflict, Qi Men Dun Jia | Something inside is pulling against itself, so forcing it brings friction.",
+"quote": "六仪击刑为大凶",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"六仪击刑",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.buried-wonder",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "三奇入墓·奇门遁甲",
+"title_en": "Buried Wonder, Qi Men Dun Jia",
+"text": "三奇入墓·奇门遁甲｜好的那股力气被收起来了，暂时使不出，适合等和准备。原文：「三奇入墓可推详」",
+"text_en": "Buried Wonder, Qi Men Dun Jia | The helpful part is shut away for now, which suits waiting and preparing.",
+"quote": "三奇入墓可推详",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"三奇入墓",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.buried-hour",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "时干入墓·奇门遁甲",
+"title_en": "Buried Hour, Qi Men Dun Jia",
+"text": "时干入墓·奇门遁甲｜起的这个时辰本身就沉，事情容易拖。原文：「又有时干入墓中」",
+"text_en": "Buried Hour, Qi Men Dun Jia | The hour itself is a heavy one, so things tend to drag.",
+"quote": "又有时干入墓中",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"时干入墓",
 "奇门"
 ],
 "aliases_en": [],

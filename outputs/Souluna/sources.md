@@ -64,15 +64,22 @@ classics.json 共 250 条。中文先用大白话解释，再附原文。文件�
 
 These entries record historical traditions. They do not show that a reading is accurate.
 
-“你的盘里有什么”每一行下面都列出来源链接（src/cites.js）。十颗星落十二宫的 120 条（src/planets.json）主要对照 CA，用自己的话改写，KE 只核对主题方向。十神和日主的说法对照下表。神煞只有星位查法有出处，含义、相位、夫妻宫的其余几条由本项目按常见传统说法撰写。全部未经占星或命理从业者审校。
+“你的盘里有什么”每一行下面都列出来源链接（src/cites.js）。十颗星落十二宫的 120 条（src/planets.json）主要对照 CA，用自己的话改写，KE 只核对主题方向。十个日主、十神、夫妻宫和四颗神煞的说法，逐条对照公开写作的命理师，每条的链接在 src/practice.json。相位由本项目按常见传统说法撰写。这些命理师没有审校过本项目。
 
-|用在哪里|来源|
+|命理师|说明|
 |---|---|
-|十神的长处和要留意的地方|[Skillon，Peter Yap](https://www.skillon.com/bazi-feng-shui.cfm/topic/2733/BaZi-A-Deeper-Understanding-of-the-Ten-Gods)、[看中国转载“易学之家”](https://www.secretchina.com/news/b5/2014/04/11/536903.html)、《渊海子平》|
-|十个日主|[新浪，壹道的道](https://sina.cn/news/detail/5273589855290252.html)、[DEV，The 10 Day Masters](https://dev.to/han_han_31f4e9c28f1c00b8e/how-to-find-your-day-master-the-10-types-explained-n90)、《滴天髓阐微》|
-|夫妻宫坐正财、正官、食神|[网易号](https://www.163.com/dy/article/F29VGDF305483PLJ.html)，原文只讲男命，仅此一处来源|
+|[董易奇](https://www.dongyiqi.com/introduction/personal-profile)|1998 年起授课，接算命和风水预约。所引文章多由工作室编辑部署名|
+|[陈卓贤，命运解决师](https://www.destinysolver.com/about)|香港，收费咨询、开课、出书。文章数量很大，自述不以身强身弱断命|
+|[提摩扬](https://timoyang.pixnet.net/blog/post/444097541)|长期署名写十神系列，资历只有自述|
+|[Skillon，Peter Yap](https://www.skillon.com/about-us.cfm)|八字风水顾问，开设课程，英文|
+|[Sean Chan](https://www.masterseanchan.com/about/)|新加坡，收费咨询并开设学院，英文|
+|[紫阳门](https://numerologytw.pixnet.net/blog)|替人论命和卜卦，资历只有自述|
 
-这些多是个人作者或自媒体文章，不是权威资料。来源里关于官灾、伤病、离婚率的断语没有收录。回答里的编号由程序对照用词得出，不是模型写的。
+2026 年 12 月 31 日核对时，引用的话都能在原网页找到。几处原来的写法找不到出处，已经改掉：正官主出国（出国多看驿马），丁火一对一最好，己土把自己关起来，壬水冲动，癸水生气也想好好说，以及夫妻宫坐比肩、伤官、正财、七杀、正官的几句。
+
+命理师之间也不一致。比如偏财，提摩扬说不是横财，[Sean Chan](https://www.masterseanchan.com/bazi-ten-god-indirect-wealth/) 说是意外之财。夫妻宫坐比肩，陈卓贤说像朋友，[董易奇](https://www.dongyiqi.com/course/knowledge-of-bazi-reading/18955) 说容易有竞争。董易奇写夫妻宫时，不少条只讲男命或女命，说的是伴侣。Skillon 的十神和本项目原来的写法很接近，因为原来就参考了它，所以不算独立的佐证。他们也常说，单看一项不能下结论，要看整张盘。
+
+这些是个人或工作室的文章，不是权威资料。来源里关于官灾、伤病、离婚的断语没有收录。喜用神、出生时间的算法和各家意见见 [knowledge/bazi.md](knowledge/bazi.md)。回答里的编号由程序对照用词得出，不是模型写的。
 
 有没有驿马、宫主星落在哪里等事实由程序按出生资料计算。
 
@@ -104,4 +111,4 @@ These entries record historical traditions. They do not show that a reading is a
 |六十四卦的意思|[《周易》大象](https://zh.wikisource.org/wiki/周易/大象)|
 |奇门的门、星、神和格局|[《奇门遁甲统宗》](https://zh.wikisource.org/wiki/奇門遁甲統宗)、[《烟波钓叟歌》](https://zh.wikisource.org/wiki/煙波釣叟歌)|
 
-原文取自维基文库，转成了简体。134 条资料的引文由 knowledge/divination/build.py 逐条和原文核对。白话解释和“大方向”的计分由本项目撰写，未经从业者审校。奇门各派排法不同，这里用时家转盘、拆补定局，详见 [knowledge/divination](knowledge/divination/)。
+原文取自维基文库，转成了简体。137 条资料的引文由 knowledge/divination/build.py 逐条和原文核对。白话解释和“大方向”的计分由本项目撰写，未经从业者审校。奇门各派排法不同，这里用时家转盘、拆补定局，详见 [knowledge/divination](knowledge/divination/)。

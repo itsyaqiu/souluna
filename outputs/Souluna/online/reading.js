@@ -77,11 +77,21 @@ function years(s,text){
  }
  return ''
 }
+function madeUp(s,text){
+ if(!['喜用神','balancing elements','balance it'].some(x=>text.includes(x)))return false
+ if(R.DECOR.test(s))return true
+ if(R.NOADD.test(s))return false
+ if(R.ADDING.test(s))return true
+ if(!R.ADVICE.test(s))return false
+ const named=S.elements.filter(([z,e])=>new RegExp(z+'(?![星宫曜])|(?<![a-z])'+e+'(?![a-z])','i').test(s))
+ return !named.some(([,,w])=>new RegExp(w,'i').test(s))
+}
 function wrong(s,text,known,q,en,thrown){
  const note=(z,e)=>en?e:z,low=q.toLowerCase()
  if(R.MIND.test(s))return ['mind',note('不要写对方在想什么、是什么样的人，只写两人之间的状态和你能做的事。','do not describe the other person’s thoughts or character.')]
  if(R.VAGUE.test(s))return ['vague',note('不要说能量、气场、宇宙这类空话，讲具体的事。','no talk of energy, vibes or the universe. Be concrete.')]
  if(R.GUESS.test(s)&&!R.GUESS.test(q))return ['guess',note('对方没说过的经历不要替他说。','do not claim what they have been through.')]
+ if(madeUp(s,text))return ['element',note('五行代表什么，只能照资料里写的那几类事来讲，不要自己加颜色、方位、性格或别的说法。','what an element stands for must come from the kinds of work in the notes. Do not add colors, directions, traits or anything else.')]
  for(const [n,p] of FORBID)if(p.test(s))return [n,note('不要说一定会发生，也不要替别人说出感受。','do not promise outcomes or state what others feel.')]
  for(const c of all(re(S.rx.CARD,'g'),s))if(!known.includes(c))return ['unlisted',note('没有抽到'+c+'。','the '+c+' was not drawn.')]
  for(const y of all(/(?<!\d)(?:19|20)\d\d(?!\d)/g,s))if(!known.includes(y))return ['date',note(y+'年不在资料里。',y+' is not in the facts.')]

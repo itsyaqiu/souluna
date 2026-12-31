@@ -3,6 +3,8 @@
 import {GeoVector,Ecliptic,MakeTime} from 'astronomy-engine'
 import {topicRows} from './reading.js'
 import {fold} from './findings.js'
+import {livedTop,livedRow,livedEnd} from './lived.js'
+import {strength,favor,listOf,element,HIDE} from './strength.js'
 import {stem,branch as br,pillar,nth,cap} from './names.js'
 const S='甲乙丙丁戊己庚辛壬癸',B='子丑寅卯辰巳午未申酉戌亥',DAY=864e5
 export const timing=q=>/哪年|哪月|几月|几号|什么时候|多久|今年|明年|后年|何时|流年|运势|走势|预测|20\d\d|\bwhen\b|next year|this year|what year|timing|predict|forecast|how long/i.test(q)
@@ -40,23 +42,30 @@ export function forecast(m,charts,{t,en,by},now=Date.now()){
  const rel=u=>((Math.floor(u/2)-Math.floor(master/2)+5)%5)*2+(u+master)%2
  const look=star=>new Set([0,2].map(n=>Object.values(by).find(x=>x.star===star&&x.anchor_group?.includes(branch[n]))?.target_branch).filter(Boolean))
  const horse=bz&&has('abroad','move','study')?look('Traveling Horse'):new Set(),bloom=bz&&has('love','marriage')?look('Peach Blossom'):new Set()
+ const own=bz&&bz.pillars.length===4?strength(bz.pillars):null
  const make=(y,passes,old)=>{
-  const s=(y-4)%10,v=(y-4)%12,why=[],plain=[];let score=0
+  const s=(y-4)%10,v=(y-4)%12,why=[],plain=[],rules=[];let score=0
   // The page shows the full reason. The model gets the last part, in everyday words.
-  const add=(n,z,e,pz,pe)=>{score+=n;why.push(t(z,e));plain.push(t(pz,pe))}
+  const add=(code,n,z,e,pz,pe)=>{score+=n;rules.push(code);why.push(t(z,e));plain.push(t(pz,pe))}
   if(bz){
    const g=rel(s),dayV=B.indexOf(branch[2])
-   if(horse.has(B[v]))add(2,'流年'+B[v]+'补上驿马，出行、搬家、换城市的线索变强','the year branch, '+br(B[v],en)+', brings in your Traveling Horse, a sign of travel and moving','出门、搬家、换城市的机会变多','more chances to travel, move or change cities')
-   else if(has('abroad','move')&&(v+6)%12===dayV)add(1,'流年'+B[v]+'冲日支'+branch[2]+'，传统上看作容易换环境','the year branch, '+br(B[v],en)+', clashes with your day branch, traditionally a change of scenery','容易换个环境','a change of scenery is likely')
-   if(bloom.has(B[v]))add(2,'流年'+B[v]+'是你的桃花，认识人和被注意到的机会多','the year branch, '+br(B[v],en)+', is your Peach Blossom, so you meet more people and get noticed','认识人的机会多，容易被注意到','you meet more people and get noticed')
+   if(horse.has(B[v]))add('horse',2,'流年'+B[v]+'补上驿马，出行、搬家、换城市的线索变强','the year branch, '+br(B[v],en)+', brings in your Traveling Horse, a sign of travel and moving','出门、搬家、换城市的机会变多','more chances to travel, move or change cities')
+   else if(has('abroad','move')&&(v+6)%12===dayV)add('moved',1,'流年'+B[v]+'冲日支'+branch[2]+'，传统上看作容易换环境','the year branch, '+br(B[v],en)+', clashes with your day branch, traditionally a change of scenery','容易换个环境','a change of scenery is likely')
+   if(bloom.has(B[v]))add('bloom',2,'流年'+B[v]+'是你的桃花，认识人和被注意到的机会多','the year branch, '+br(B[v],en)+', is your Peach Blossom, so you meet more people and get noticed','认识人的机会多，容易被注意到','you meet more people and get noticed')
    if(has('love','marriage')){
-    if((v+dayV)%12===1)add(has('marriage')?2:1,'流年'+B[v]+'和夫妻宫相合，关系比较容易走近','the year branch, '+br(B[v],en)+', combines with your partner palace, which brings people closer','关系比较容易走近','it is easier to get close')
-    if(v!==dayV&&v%4===dayV%4)add(1,'流年'+B[v]+'和夫妻宫半合，相处比较容易有进展','the year branch, '+br(B[v],en)+', partly combines with your partner palace, which helps a relationship move forward','相处比较容易有进展','a relationship moves forward more easily')
-    if((v+6)%12===dayV)add(-1,'流年'+B[v]+'冲夫妻宫，容易有变动，要多磨合','the year branch, '+br(B[v],en)+', clashes with your partner palace, so expect some changes and be patient','两个人容易有变动，要多磨合','expect some changes between you two, so be patient')
-    if(bz.sex==='1'&&(g===4||g===5)||bz.sex==='0'&&(g===6||g===7))add(2,'流年天干'+S[s]+'是你的配偶星，感情的事比较容易摆上台面','the year stem, '+stem(S[s],en)+', is your partner star, so relationships come out into the open','感情的事容易摆上台面','relationships come out into the open')
+    if((v+dayV)%12===1)add('join',has('marriage')?2:1,'流年'+B[v]+'和夫妻宫相合，关系比较容易走近','the year branch, '+br(B[v],en)+', combines with your partner palace, which brings people closer','关系比较容易走近','it is easier to get close')
+    if(v!==dayV&&v%4===dayV%4)add('half',1,'流年'+B[v]+'和夫妻宫半合，相处比较容易有进展','the year branch, '+br(B[v],en)+', partly combines with your partner palace, which helps a relationship move forward','相处比较容易有进展','a relationship moves forward more easily')
+    if((v+6)%12===dayV)add('clash',-1,'流年'+B[v]+'冲夫妻宫，容易有变动，要多磨合','the year branch, '+br(B[v],en)+', clashes with your partner palace, so expect some changes and be patient','两个人容易有变动，要多磨合','expect some changes between you two, so be patient')
+    if(bz.sex==='1'&&(g===4||g===5)||bz.sex==='0'&&(g===6||g===7))add('spouse',2,'流年天干'+S[s]+'是你的配偶星，感情的事比较容易摆上台面','the year stem, '+stem(S[s],en)+', is your partner star, so relationships come out into the open','感情的事容易摆上台面','relationships come out into the open')
    }
+   const f=own?favor(own,S[s]+B[v]):0
+   // For a strong chart the unfavorable elements pile on, for a weak one they drain.
+   const elems=[element(S[s]),element(HIDE[B[v]][0])].filter((x,i,a)=>a.indexOf(x)===i),full=own?.level==='strong'
+   if(f>0)add('help',1,'这年天干地支走'+listOf(elems)+'，正是你的喜用神，底气比较足','the year brings '+listOf(elems,true)+', which balances your chart','这一年底气比较足','you have more behind you this year')
+   if(f<0&&full)add('excess',-1,'这年天干地支走'+listOf(elems)+'，你盘里本来就多，容易用力过头','the year brings more '+listOf(elems,true)+', which your chart already has plenty of','这一年容易用力过头，先别急着加码','it is easy to overdo things this year, so do not rush to take on more')
+   if(f<0&&!full)add('drain',-1,'这年天干地支走'+listOf(elems)+'，比较耗你，别把摊子铺太大','the year brings '+listOf(elems,true)+', which wears you down','这一年比较耗精力，别把摊子铺太大','this year takes more out of you, so do not spread yourself thin')
    const n=Math.max(...keys.map(k=>weights[k]?.[g]??-9))
-   if(n>-9)add(n,'流年天干'+S[s]+'是'+god(g)+'，'+godYear[g][0],'the year stem, '+stem(S[s],en)+', acts as your '+god(g)+': '+godYear[g][1],godYear[g][0],godYear[g][1])
+   if(n>-9)add('god'+g+(n>0?'+':n<0?'-':''),n,'流年天干'+S[s]+'是'+god(g)+'，'+godYear[g][0],'the year stem, '+stem(S[s],en)+', acts as your '+god(g)+': '+godYear[g][1],godYear[g][0],godYear[g][1])
   }
   // The BaZi year runs from early February to early February.
   const from=Date.UTC(y,1,4),to=Date.UTC(y+1,1,4)
@@ -64,10 +73,10 @@ export function forecast(m,charts,{t,en,by},now=Date.now()){
    if(Math.min(to,x.z)-Math.max(from,x.a)<120*DAY)continue
    const start=!old&&x.a-now<20*DAY?t('现在',''):month(x.a)
    const when=t('（'+start+'到'+month(x.z)+'）',(start?' ('+start+' to ':' (through ')+month(x.z)+')')
-   if(x.p===0)add(main.includes(x.n)?2:1,'木星走到你的'+x.n+'宫（'+area[x.n-1][0]+'）'+when+'，传统上看作这一块机会变多','Jupiter moves through your '+nth(x.n)+' house ('+area[x.n-1][1]+')'+when+', traditionally a time when more doors open',area[x.n-1][0]+'这一块机会变多'+when,'more doors open in '+area[x.n-1][1]+when)
-   else add(-1,'土星走在你的'+x.n+'宫（'+area[x.n-1][0]+'）'+when+'，进度偏慢、要求偏高，适合打基础','Saturn moves through your '+nth(x.n)+' house ('+area[x.n-1][1]+')'+when+', so things move slowly and ask more of you, which suits laying groundwork',area[x.n-1][0]+'这一块走得慢、要求高，适合打基础'+when,area[x.n-1][1]+' moves slowly and asks more of you, a time for groundwork'+when)
+   if(x.p===0)add('jupiter',main.includes(x.n)?2:1,'木星走到你的'+x.n+'宫（'+area[x.n-1][0]+'）'+when+'，传统上看作这一块机会变多','Jupiter moves through your '+nth(x.n)+' house ('+area[x.n-1][1]+')'+when+', traditionally a time when more doors open',area[x.n-1][0]+'这一块机会变多'+when,'more doors open in '+area[x.n-1][1]+when)
+   else add('saturn',-1,'土星走在你的'+x.n+'宫（'+area[x.n-1][0]+'）'+when+'，进度偏慢、要求偏高，适合打基础','Saturn moves through your '+nth(x.n)+' house ('+area[x.n-1][1]+')'+when+', so things move slowly and ask more of you, which suits laying groundwork',area[x.n-1][0]+'这一块走得慢、要求高，适合打基础'+when,area[x.n-1][1]+' moves slowly and asks more of you, a time for groundwork'+when)
   }
-  return {y,name:S[s]+B[v],score,level:level(score),why,plain}
+  return {y,name:S[s]+B[v],score,level:level(score),why,plain,rules}
  }
  const ahead=passesFrom(now),rows=Array.from({length:5},(_,i)=>make(y0+i,ahead))
  // Nothing before the age of 16, and none without a birth year. The last row is the current year when the outlook starts with the next one.
@@ -89,16 +98,16 @@ export function forecast(m,charts,{t,en,by},now=Date.now()){
   // Naming two years out of many equal ones would sound more exact than it is.
   back:past.length?(tied(1)?t('线索最多的是 '+list(tied(1))+'。','Your best years: '+list(tied(1))+'. '):t('好的年份比较平均，没有特别突出的一年。','The good years are about even, and none stands out. '))+(tied(-1)?t('比较吃力的是 '+list(tied(-1))+'。','Harder going: '+list(tied(-1))+'.'):''):'',
   sum:t('倾向：','Overall, ')+lean+t('。','. ')+(strong.length?t('机会较多的是 '+list(strong)+(strong.length>best.length?'，其中 '+list(best)+'线索最多':'')+'。','Your strongest years: '+list(strong)+(strong.length>best.length?', especially '+list(best):'')+'. '):best.length?t('线索最多的是 '+list(best)+'。','Your best window: '+list(best)+'. '):t('五年里没有特别突出的一年。','No single year stands out. '))+(low.length?t('要放慢的是 '+list(low)+'。','Take it slower in '+list(low)+'.'):''),
-  luck:luck?t('现在的大运是'+luck.gz+'（'+luck.from+'–'+luck.to+' 年），天干是'+god(rel(S.indexOf(luck.gz[0])))+'，这十年的底色是：'+godYear[rel(S.indexOf(luck.gz[0]))][0]+'。','You are in your '+pillar(luck.gz,en)+' luck cycle ('+luck.from+'–'+luck.to+'). Its stem acts as your '+god(rel(S.indexOf(luck.gz[0])))+', so the theme of these ten years is: '+godYear[rel(S.indexOf(luck.gz[0]))][1]+'.'):'',
+  luck:luck?t('现在的大运是'+luck.gz+'（'+luck.from+'–'+luck.to+' 年），天干是'+god(rel(S.indexOf(luck.gz[0])))+'，这十年的底色是：'+godYear[rel(S.indexOf(luck.gz[0]))][0]+(own&&favor(own,luck.gz)?favor(own,luck.gz)>0?'。这步大运是你的喜用神，整体比较撑得住':own.level==='strong'?'。这步大运里你本来就多的五行又添了，稳着走更好':'。这步大运比较耗你，稳着走更好':'')+'。','You are in your '+pillar(luck.gz,en)+' luck cycle ('+luck.from+'–'+luck.to+'). Its stem acts as your '+god(rel(S.indexOf(luck.gz[0])))+', so the theme of these ten years is: '+godYear[rel(S.indexOf(luck.gz[0]))][1]+(own&&favor(own,luck.gz)?favor(own,luck.gz)>0?'. Its elements balance you, so it supports you overall':own.level==='strong'?'. It adds elements you already have plenty of, so a steady pace works better':'. Its elements wear you down, so a steady pace works better':'')+'.'):'',
   needSex:!!bz&&bz.sex!=='1'&&bz.sex!=='0'}
 }
 export function showForecast(f,m,{t,en,esc,keys,labels}){
  if(!f)return ''
  const topic=m.keys.slice(0,2).map(k=>labels[keys.indexOf(k)]).filter(Boolean).join(t('、',' and '))
- const row=r=>'<li class="l'+r.level+'"><b>'+r.y+t(' 年（',' (')+pillar(r.name,en)+t('）',')')+(r.y===f.thisYear?t(' · 今年',' · this year'):'')+' <em>'+t(...levels[r.level])+'</em></b><span>'+esc(r.why.length?r.why.map(x=>cap(x)).join(t('；','. '))+t('。','.'):t('没有特别的线索。','Nothing stands out.'))+'</span></li>'
+ const row=(r,old)=>'<li class="l'+r.level+'"'+(old===true?' data-y="'+r.y+'" data-l="'+r.level+'" data-r="'+r.rules.join(' ')+'"':'')+'><b>'+r.y+t(' 年（',' (')+pillar(r.name,en)+t('）',')')+(r.y===f.thisYear?t(' · 今年',' · this year'):'')+' <em>'+t(...levels[r.level])+'</em></b><span>'+esc(r.why.length?r.why.map(x=>cap(x)).join(t('；','. '))+t('。','.'):t('没有特别的线索。','Nothing stands out.'))+'</span>'+(old===true?livedRow(r.y,{t}):'')+'</li>'
  // The past comes first: it is the part a reader can check.
- const back=f.past.length?'<section class="findings forecast past">'+fold('past',t('往回看','Looking back')+' '+f.past[0].y+'–'+f.past.at(-1).y+(topic?' · '+esc(topic):''),f.back,(f.eras.length?'<p>'+f.eras.map(x=>esc(x)).join('<br>')+'</p>':'')+'<ul>'+f.past.slice().reverse().map(row).join('')+'</ul><small>'+t('用同一套规则倒着推，不是查到了你的经历。和真实情况对一对，就知道这套说法对你准不准。','The same rules run backwards. This is not a record of your life. Compare it with what really happened to see how well the method fits you.')+'</small>',m,esc)+'</section>':''
+ const back=f.past.length?'<section class="findings forecast past">'+fold('past',t('往回看','Looking back')+' '+f.past[0].y+'–'+f.past.at(-1).y+(topic?' · '+esc(topic):''),f.back,(f.eras.length?'<p>'+f.eras.map(x=>esc(x)).join('<br>')+'</p>':'')+livedTop({t})+'<ul>'+f.past.slice().reverse().map(r=>row(r,true)).join('')+'</ul>'+livedEnd({t})+'<small>'+t('用同一套规则倒着推，不是查到了你的经历。和真实情况对一对，就知道这套说法对你准不准。','The same rules run backwards. This is not a record of your life. Compare it with what really happened to see how well the method fits you.')+'</small>',m,esc)+'</section>':''
  return back+'<section class="findings forecast">'+fold('time',t('往后五年的走势','The next five years')+(topic?' · '+esc(topic):''),f.sum,(f.luck?'<p>'+esc(f.luck)+'</p>':'')+
- '<ul>'+f.rows.map(row).join('')+'</ul>'+
- '<small>'+t('按流年'+(f.luck?'、大运':'')+'和木星、土星的行运推算，每年从二月立春算起。没有计算喜用神。这是传统推算，不保证会发生。','Based on year pillars'+(f.luck?', luck cycles':'')+' and Jupiter and Saturn transits. BaZi years start in early February. Favorable elements are not calculated. This is a traditional forecast, not a guarantee.')+(f.needSex?t('在出生资料的“更多设置”里填性别，还能看十年大运。',' Add your sex under More settings to see your ten-year luck cycles.'):'')+'</small>',m,esc)+'</section>'
+ '<ul>'+f.rows.map(r=>row(r)).join('')+'</ul>'+
+ '<small>'+t('按流年'+(f.luck?'、大运':'')+'和木星、土星的行运推算，每年从二月立春算起。喜用神按扶抑法算，只看年份的天干和地支是不是都帮你，各派算法不同。这是传统推算，不保证会发生。','Based on year pillars'+(f.luck?', luck cycles':'')+' and Jupiter and Saturn transits. BaZi years start in early February. Balancing elements use the support-and-restrain method and only count when both halves of the year agree. Schools differ. This is a traditional forecast, not a guarantee.')+(f.needSex?t('在出生资料的“更多设置”里填性别，还能看十年大运。',' Add your sex under More settings to see your ten-year luck cycles.'):'')+'</small>',m,esc)+'</section>'
 }

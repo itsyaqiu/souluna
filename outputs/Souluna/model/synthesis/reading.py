@@ -15,6 +15,24 @@ OUTSIDE=re.compile(LOST+r'|签证|抽签|\bh-?1b\b|身份(?:问题|转换|变动
 MIND=re.compile(r'(?:他|她|对方)(?:现在|目前|最近)?(?:可能|应该|其实|也许|或许)?(?:还|也|是)?(?:在用|在「|觉得|心里|内心|想要|不想|认为|害怕|犹豫|固执|放不下|有点想|对你)|\b(?:he|she|they)(?: is| are|’s|\'s)? (?:may |might |probably |likely |still )*(?:feel|think|want|afraid|confused|torn|stubborn|thinking|feeling)\w*',re.I)
 ASKMIND=re.compile(r'(?:他|她|对方|前任|前男友|前女友).{0,6}(?:心里|内心|爱不爱|爱我|喜欢我|喜不喜欢|想我|想没想|在乎|怎么想|想什么|后悔|放下我)|\b(?:he|she|they|my ex)\b.{0,16}\b(?:love|like|miss|care|think|feel|regret|over me)',re.I)
 VAGUE=re.compile(r'能量|气场|磁[场場]|宇宙|命运(?:的)?轨迹|\b(?:cosmic|vibes?|vibrations?)\b|the universe|\benerg(?:y|ies) (?:of|field|around|shift)|\bthe energy (?:is|feels|here)|\bmanifest(?:s|ing)?\b',re.I)
+# Advice about an element must use the sourced meaning given in the notes (elementWork in src/strength.js), not one the model makes up.
+ELEMENTS=[('木','Wood','教|写|设计|策划|培|teach|writ|design|plan|grow'),('火','Fire','推广|表演|媒体|餐饮|看见|promot|perform|media|hospitality|seen'),('土','Earth','行政|后勤|建筑|地产|稳|admin|operation|construction|property|stead'),('金','Metal','法律|制造|质检|数据|分析|标准|判断|law|legal|manufactur|quality|data|standard|judg'),('水','Water','业务|贸易|旅游|咨询|跑动|沟通|sales|trade|travel|consult|moving between')]
+ADVICE=re.compile(r'(?:补|添|带|属|加点|多点|多一点|多接触|靠近|增加)[^。，,；]{0,4}[“「]?[木火土金水](?![星宫曜])|[木火土金水][”」]?(?:元素|属性|行业|能量|类的|性质|系)|(?:吉祥|幸运|开运)(?:色|数字|方位)|(?<![a-z])(?:lucky (?:colou?rs?|numbers?|directions?)|(?:add|incorporat|bring|invit|(?<!drink )(?<!drinking )more|need|balance)[^.!?]{0,40}(?<![a-z])(?:wood|fire|earth|metal|water)(?![a-z])|[“"\']?(?:wood|fire|earth|metal|water)[”"\']?[ -](?:element|energy|industr|type|related|qualit|activit))',re.I)
+# The notes say which work belongs to an element. Nothing in them says how to "add" one, so that advice is always invented.
+ADDING=re.compile(r'(?:补|添|加点|多点|多一点|多接触|靠近|增加)[^。，,；]{0,4}[“「]?[木火土金水](?![星宫曜])|(?<![a-z])(?:add|incorporat\w*|bring|invit\w*|(?<!drink )(?<!drinking )more|get) (?:in |more |some |a little |a bit of |of |that )*[“"\']?(?:wood|fire|earth|metal|water)(?![a-z])|(?<![a-z])(?:wood|fire|earth|metal|water)[”"\']?[ -](?:energy|way|vibe|mindset|flow)(?![a-z])',re.I)
+# Saying there is no need to add one repeats the notes.
+NOADD=re.compile(r'(?:不用|不必|别(?!忘)|没必要|不需要|用不着)[^。，,；]{0,8}[补添]|(?<![a-z])(?:no need to|(?:don.t|do not|doesn.t|does not) (?:need|have) to) [^.!?]{0,30}(?<![a-z])(?:add|bring|get|incorporate)(?![a-z])',re.I)
+# Decor, places and lucky objects never come from the notes.
+DECOR=re.compile(r'水景|鱼缸|水晶|绿植|(?:水|湖|河|海|江)边(?:上)?(?:多)?(?:走|坐|散|住|待)|降降?火|(?<![a-z])(?:fountains?|aquariums?|crystals?|houseplants?|(?:walk|sit|live|time|be) (?:near|by) (?:the )?(?:water|lake|river|sea|ocean))(?![a-z])',re.I)
+def made_up(s,text):
+ # Plain fire or water in daily life is fine: this only matters when the notes give balancing elements.
+ if '喜用神' not in text and 'balancing elements' not in text and 'balance it' not in text:return False
+ if DECOR.search(s):return True
+ if NOADD.search(s):return False
+ if ADDING.search(s):return True
+ if not ADVICE.search(s):return False
+ named=[w for z,e,w in ELEMENTS if re.search(z+'(?![星宫曜])|(?<![a-z])'+e+'(?![a-z])',s,re.I)]
+ return not named or not any(re.search(w,s,re.I) for w in named)
 GUESS=re.compile(r'你(?:也|自己|刚才|之前)*(?:说过|提过|提到过)|你(?:其实|心里|应该|大概|肯定)*(?:早就|已经)?.{0,4}(?:盘算|纠结|考虑|犹豫|挣扎)(?:了)?(?:很久|好久|挺久|许久|半天)|(?:感觉|感受|看)(?:得)?(?:到|出)?你(?:现在|目前)的?心情|(?:感受|感觉|体会|理解)(?:得)?到你|你心里(?:头)?的(?:纠结|焦虑|不安)|you(?:’ve|\'ve| have) (?:clearly |probably |already )?been (?:thinking|wrestling|struggling|agonizing)',re.I)
 OVER=re.compile(r'(?:很大|非常大|极大)的?(?:机会|希望|把握|概率)|(?:机会|希望|把握|概率)(?:很|非常|特别)大|\b(?:great|excellent|very good|really good) (?:chance|shot|odds)',re.I)
 # Results that examiners, reviewers or employers decide. The strengths and the years can still be read, the result cannot.
@@ -294,6 +312,7 @@ def wrong(s,text,known,q,en,thrown=False):
  if MIND.search(s):return 'mind',note('不要写对方在想什么、是什么样的人，只写两人之间的状态和你能做的事。','do not describe the other person’s thoughts or character.')
  if VAGUE.search(s):return 'vague',note('不要说能量、气场、宇宙这类空话，讲具体的事。','no talk of energy, vibes or the universe. Be concrete.')
  if GUESS.search(s) and not GUESS.search(q):return 'guess',note('对方没说过的经历不要替他说。','do not claim what they have been through.')
+ if made_up(s,text):return 'element',note('五行代表什么，只能照资料里写的那几类事来讲，不要自己加颜色、方位、性格或别的说法。','what an element stands for must come from the kinds of work in the notes. Do not add colors, directions, traits or anything else.')
  for name,p in engine.FORBID:
   if p.search(s):return name,note('不要说一定会发生，也不要替别人说出感受。','do not promise outcomes or state what others feel.')
  for c in re.findall(CARD,s):

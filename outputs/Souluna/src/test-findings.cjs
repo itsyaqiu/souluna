@@ -26,7 +26,7 @@ for(const k of ['abroad','study','move','love','marriage','career','money','acad
  const out=findings({q:'',keys:[k]},[null,bz(['乙巳','甲申','丁亥','庚子'],[{p:2,hidden:true,stem:'壬',index:7}],'0'),w],e);assert(out.rows.length>=3,k);const s=JSON.stringify(out.rows.map(({src,...x})=>x));assert(!/undefined|NaN|null null/.test(s),k+s)
  if(e.en)assert(!/[一-鿿]/.test(s.replace(/[甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥]/g,'')),k+s)
 }
-assert.deepEqual(starQuestion('我有没有驿马星和华盖'),['Traveling Horse','Canopy']);assert.equal(ask([],bz(['甲子','丙辰','乙酉','丁亥']),null,'我有华盖吗')[0].tag,'华盖')
+assert.deepEqual(starQuestion('我有没有驿马星和华盖'),['Traveling Horse','Canopy']);for(const q of ['我要怎么补水','How can I add more Water?','Do I need more wood?'])assert.deepEqual(starQuestion(q),['Balance'],q);for(const q of ['Will I get fired?','Should I get a water sign partner?','How is my money luck?'])assert.deepEqual(starQuestion(q),[],q);assert.equal(ask([],bz(['甲子','丙辰','乙酉','丁亥']),null,'我有华盖吗')[0].tag,'华盖')
 assert.match(showFindings(findings({q:'',keys:['abroad']},[null,bz(['甲子','丙辰','乙酉','丁亥']),w],zh),{keys:['abroad']},zh),/你的盘里有什么 · 出国.*找到：驿马/)
 assert(db.filter(x=>x.source_house).every(x=>!/可问「|One could ask/.test(x.text)&&x.text.includes(flights[x.source_house+'.'+x.target_house][0])&&x.text_en.includes(flights[x.source_house+'.'+x.target_house][1])),'placement text is filler')
 // The Day Master opens the list. Every placement has a plain-language reading in both languages.
@@ -45,3 +45,6 @@ assert(/<details[^>]*data-fold="astro" open/.test(showFindings(findings({q:'',ke
 // Card meanings: 78 cards, both ways up, in both languages, each with a tone.
 const plain=require('./plain.json');assert.equal(plain.length,78);for(const c of plain){assert(c.up&&c.rev&&c.pic&&c.tone.length===2);assert(!/[一-鿿]/.test(c.up_en+c.rev_en+c.pic_en));assert(!/[a-z]/i.test(c.up+c.rev+c.pic))}
 console.log('PASS chart findings')
+// Every Day Master, Ten God, partner palace and star line has at least one practitioner source, over https.
+{const p=require('./practice.json'),need=['master','god','palace'].flatMap((k,i)=>(i?'比肩 劫财 食神 伤官 偏财 正财 七杀 正官 偏印 正印'.split(' '):'甲乙丙丁戊己庚辛壬癸'.split('')).map(x=>k+'.'+x)).concat(['Traveling Horse','Peach Blossom','Canopy','General Star'].map(x=>'star.'+x),['扶抑','冬','夏','从格','五行','空亡'].map(x=>'method.'+x))
+assert.deepEqual(Object.keys(p).sort(),need.sort());for(const [k,v] of Object.entries(p))assert(v.length&&v.every(([w,u])=>['dyq','czx','tmy','sky','sc','zym'].includes(w)&&/^https:\/\/\S+$/.test(u)),k);console.log('PASS practitioner sources')}

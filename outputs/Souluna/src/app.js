@@ -6,9 +6,11 @@ let creative=false,unreachable=false,outdated=false,canRate=false
 import {combine,plan,topicsFor,anyTopic,smallTalk,requested,wantsDraw,bareDraw,wantsChart,drawCount} from './mix.js'
 import {isReply,shownQ} from './context.js'
 import {rate,ratingList} from './feedback.js'
+import {lived} from './lived.js'
 import {local,site,api,hasAI} from './service.js'
 import {situationOf,said as saidSo,choices} from './situation.js'
-import baseDB from './db.json'
+import baseDB from './core.json'
+import {count as shelved,shelf} from './shelf.js'
 import classics from './classics.json'
 import plain from './plain.json'
 import {picker,place,upgrade,fullName} from './places.js'
@@ -30,6 +32,7 @@ function route(q){
  return best>0?routing.labels[scores.indexOf(best)]:null
 }
 import {Solar} from 'lunar-javascript'
+import {birthClock} from './clock.js'
 import {GeoVector,Ecliptic,MakeTime,e_tilt,SiderealTime} from 'astronomy-engine'
 const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog'),by=Object.fromEntries(db.map(x=>[x.id,x])),cards=db.slice(0,78)
 let localModel=false;let en=false,mode=0,stage=null,topic=-1,question='',spread='3',history=[],model=false,profile={},section=0
@@ -81,8 +84,10 @@ function tarot(){
  const people=stage.pick.map(({i,rev},j)=>{const x=use(cards[i]),say=plain[i];return {x,rev,name:title(x),word:x[(rev?'reversed':'upright')+(en?'_en':'')],tone:say.tone[+rev],say:cap(say[(rev?'rev':'up')+(en?'_en':'')]),pic:cap(say['pic'+(en?'_en':'')]),pos:t(...where[j].name),about:t(...where[j].about),key:where[j].key}})
  const text=people.map(({name,say,pic,pos,about,rev})=>`<div class="item"><h3>${pos} · ${name} ${rev?t('逆位','reversed'):t('正位','upright')}</h3><p>${about?t('这个位置看的是：'+about+'。','This position shows '+about+'. '):''}<b>${say}${t('。','.')}</b> ${t('牌上画的是：'+pic+'。','On the card: '+pic+'.')}</p></div>`).join('')
  stage.draw=people.map(({pos,name,rev,word,x,say,pic,about,key,tone})=>({label:pos+' · '+name+' '+(rev?t('逆位','reversed'):t('正位','upright')),word,say,pic,about,key,tone,id:x.id}))
- let pair=people.length===2?by['tarot.pair.'+stage.pick.map(p=>String(p.i+1).padStart(2,'0')).sort().join('.')]:null
- return `<p>${esc(stage.q)}</p><div class="results" style="flex-wrap:wrap">${people.map(({name,rev,pos},i)=>`<div class="block" style="min-width:73px"><small>${pos}</small><div style="transform:rotate(${rev?180:0}deg)">${face(stage.pick[i].i,i)}</div><b>${name}</b>${rev?t('逆位','Reversed'):t('正位','Upright')}</div>`).join('')}</div>`+text+info(pair,t('查看双牌联读','Pair reading'))
+ // Pair readings are in the part of the library that loads on demand.
+ const pairId=people.length===2?'tarot.pair.'+stage.pick.map(p=>String(p.i+1).padStart(2,'0')).sort().join('.'):'',pairHTML=()=>{const x=pairId&&shelf.rows.find(x=>x.id===pairId);return x?info(x,t('查看双牌联读','Pair reading')):''}
+ if(pairId&&!shelf.rows.length)shelf.load().then(()=>{const e=$('[data-pair="'+pairId+'"]');if(e)e.innerHTML=pairHTML()})
+ return `<p>${esc(stage.q)}</p><div class="results" style="flex-wrap:wrap">${people.map(({name,rev,pos},i)=>`<div class="block" style="min-width:73px"><small>${pos}</small><div style="transform:rotate(${rev?180:0}deg)">${face(stage.pick[i].i,i)}</div><b>${name}</b>${rev?t('逆位','Reversed'):t('正位','Upright')}</div>`).join('')}</div>`+text+(pairId?'<div data-pair="'+pairId+'">'+pairHTML()+'</div>':'')
 }
 function localTimes(day,time,zone){
  const format=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
@@ -108,9 +113,9 @@ function birth(host='#birthHost'){
  <label>${t('出生时间 · 当地钟表','Time of birth (local time)')}<input required type="time" name="time"></label>
  <div class="wide place"></div>
  ${brief?'<details class="wide extra"><summary>'+t('更多设置（一般不用改）','More settings (the defaults usually work)')+'</summary><div class="fields">':''}<label class="wide">${t('历史时区','Time zone at birth')}<input required name="zone" value="Asia/Shanghai" list="zones"><datalist id="zones">${(Intl.supportedValuesOf?.('timeZone')||[]).map(z=>'<option>'+z+'</option>').join('')}</datalist></label>
- ${bz?`<label>${t('换日规则','Day rollover')}<select name="sect"><option value="2">00:00</option><option value="1">23:00</option></select></label><label>${t('大运参数','Luck pillars')}<select name="sex"><option value="">${t('暂不计算','Skip')}</option><option value="1">${t('男命','Male')}</option><option value="0">${t('女命','Female')}</option></select></label>`:`<label>${t('纬度 · 北正南负','Latitude')}<input required type="number" min="-89.99" max="89.99" step="any" name="lat"></label><label>${t('经度 · 东正西负','Longitude')}<input required type="number" min="-180" max="180" step="any" name="lon"></label><label class="wide">${t('宫主星体系','Rulership')}<select name="rule"><option value="traditional">${t('传统守护星','Traditional')}</option><option value="modern">${t('现代守护星','Modern')}</option></select></label>`}
+ ${bz||mode===3?`<label>${t('八字用哪种时间','Time used for BaZi')}<select name="clock"><option value="std">${t('当地时间（默认）','Local time (default)')}</option><option value="sun">${t('真太阳时','True solar time')}</option></select></label>`:''}${bz?`<label>${t('换日规则','Day rollover')}<select name="sect"><option value="2">00:00</option><option value="1">23:00</option></select></label><label>${t('大运参数','Luck pillars')}<select name="sex"><option value="">${t('暂不计算','Skip')}</option><option value="1">${t('男命','Male')}</option><option value="0">${t('女命','Female')}</option></select></label>`:`<label>${t('纬度 · 北正南负','Latitude')}<input required type="number" min="-89.99" max="89.99" step="any" name="lat"></label><label>${t('经度 · 东正西负','Longitude')}<input required type="number" min="-180" max="180" step="any" name="lon"></label><label class="wide">${t('宫主星体系','Rulership')}<select name="rule"><option value="traditional">${t('传统守护星','Traditional')}</option><option value="modern">${t('现代守护星','Modern')}</option></select></label>`}
  ${mode===3?'<label>'+t('性别（用来算十年大运）','Sex (for ten-year luck cycles)')+'<select name="sex"><option value="">'+t('暂不计算','Skip')+'</option><option value="1">'+t('男命','Male')+'</option><option value="0">'+t('女命','Female')+'</option></select></label><label>'+t('八字换日','BaZi day starts at')+'<select name="sect"><option value="2">00:00</option><option value="1">23:00</option></select></label>':''}${brief?'</div></details>':''}<div id="fold" class="wide"></div></div>
- <p class="hint">${bz?t('出生瞬间统一换算为北京时间 UTC+8，按立春换年、交节换月。未校正真太阳时。','Uses fixed UTC+8 for all four pillars, Lichun and Jie boundaries. No solar-time correction.'):t('星盘采用热带黄道整宫制，八字按 UTC+8 排盘。','The birth chart uses the tropical zodiac with whole sign houses. BaZi uses UTC+8.')} ${t('城市位置来自','City positions from')} <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>${t('（CC BY 4.0，有整理）。',' (CC BY 4.0, adapted).')}</p>
+ <p class="hint">${bz?'':t('星盘采用热带黄道整宫制。','The birth chart uses the tropical zodiac with whole sign houses. ')}${mode===2?'':t('八字的日柱和时柱按出生地的当地时间排，会自动减去夏令时；立春换年、交节换月。照出生证明上的钟表时间填就行，不用自己换算。','In BaZi, day and hour follow local time at the birthplace, and daylight saving time is taken off for you. Enter the clock time on the birth certificate, with no conversion. Years start at Lichun and months at the solar terms.')} ${t('城市位置来自','City positions from')} <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>${t('（CC BY 4.0，有整理）。',' (CC BY 4.0, adapted).')}</p>
  ${mode===3?'<label class="keep"><input type="checkbox" id="keepBirth" '+(own?'':'checked')+'><span>'+(own?t('用这份替换已保存的生日（看朋友的就别勾）','Replace my saved birthday (leave unchecked if this is for a friend)'):t('记住我的生日，下次不用再填','Remember my birthday for next time'))+'</span></label>'+(own?'<button type="button" id="forgetBirth" class="pill">'+t('删除已保存的生日','Delete saved birthday')+'</button>':''):''}
  <div class="error" role="alert"></div><button class="primary">${icon('spark')}${brief?t('开始解读','Read my chart'):mode===3?t('生成双盘','Calculate both charts'):bz?t('生成八字命盘','Calculate pillars'):t('生成星盘','Calculate chart')}</button></form>`
  let form=$('#birth'),f=form.elements
@@ -157,17 +162,33 @@ function askBirth(msg){
 const pad=i=>String(i).padStart(3,'0'),gans='甲乙丙丁戊己庚辛壬癸',branches='子丑寅卯辰巳午未申酉戌亥',gods='比肩 劫财 食神 伤官 偏财 正财 七杀 正官 偏印 正印'.split(' ')
 const pinyin=s=>[...s].map(v=>gans.includes(v)?'Jia Yi Bing Ding Wu Ji Geng Xin Ren Gui'.split(' ')[gans.indexOf(v)]:'Zi Chou Yin Mao Chen Si Wu Wei Shen You Xu Hai'.split(' ')[branches.indexOf(v)]).join(' ')
 const fmt8=ts=>new Date(ts+28800000).toISOString().slice(0,19).replace('T',' ')
-function solar(ts){return Solar.fromYmdHms(...fmt8(ts).split(/[- :]/).map(Number)).getLunar().getEightChar()}
+const wallAt=(ts,min)=>new Date(ts+min*6e4).toISOString().slice(0,19).replace('T',' ')
+const eight=wall=>Solar.fromYmdHms(...wall.split(/[- :]/).map(Number)).getLunar()
+// Year and month change at a solar term, which is one instant everywhere, so they are read in UTC+8 like the calendar tables.
+// Day and hour follow the clock where the person was born.
+function birthTime(b){
+ const lon=b.lon!=null&&b.lon!==''?+b.lon:place(b.city||'')?.lon,c=birthClock(b.ts,b.zone||'Asia/Shanghai',lon===''?NaN:+lon,b.clock)
+ return {...c,wall:wallAt(b.ts,c.shift),other:c.sun===null?null:wallAt(b.ts,Math.round(c.way==='sun'?c.std:c.sun)),old:fmt8(b.ts)}
+}
+// What was done with the birth time, in one or two sentences.
+function clockNote(c){
+ const say=[t('日柱和时柱按出生地'+(c.way==='sun'?'真太阳时 ':'当地时间 ')+c.wall.slice(0,16)+' 排','Day and hour use '+(c.way==='sun'?'true solar time':'local time')+' at the birthplace, '+c.wall.slice(0,16))+(c.dst>0?t('，已减去夏令时 '+c.dst+' 分钟',', with '+c.dst+' minutes of daylight saving time taken off'):'')+t('。','.')]
+ const slot=w=>Math.floor((+w.slice(11,13)+1)/2)%12
+ if(c.other&&slot(c.other)!==slot(c.wall))say.push(c.way==='sun'?t('按当地标准时间是 '+c.other.slice(11,16)+'，时柱会不同。','By standard time it is '+c.other.slice(11,16)+', which gives a different hour pillar.'):t('按真太阳时是 '+c.other.slice(11,16)+'，时柱会不同，可以在“更多设置”里换。','By true solar time it is '+c.other.slice(11,16)+', which gives a different hour pillar. You can switch under More settings.'))
+ return say.join(t('',' '))
+}
 function bazi(){
- let c=solar(stage.ts);c.setSect(+stage.sect)
+ const clock=stage.clockAt=birthTime(stage),lunar=eight(clock.wall),c0=eight(fmt8(stage.ts)).getEightChar(),c1=lunar.getEightChar();c1.setSect(+stage.sect)
+ const part=k=>k==='Year'||k==='Month'?c0:c1,c={getDay:()=>c1.getDay(),getMonth:()=>c0.getMonth(),getYun:(...a)=>c0.getYun(...a)}
+ for(const k of ['Year','Month','Day','Time']){c['get'+k]=()=>part(k)['get'+k]();c['get'+k+'HideGan']=()=>part(k)['get'+k+'HideGan']()}
  let day=c.getDay(),month=c.getMonth(),id='bazi.',r=gans.indexOf(day[0]),m=db.find(x=>x.day_stem===day[0]&&x.month_branch===month[1])
  let god=v=>v==='日主'?t('日主','Day Master'):en?title(by[id+pad(23+gods.indexOf(v))]):v
- let blocks=['Year','Month','Day','Time'].map((s,i)=>{let v=c['get'+s]();return `<div class="block"><small>${t('年月日时'[i]+'柱',['Year','Month','Day','Hour'][i])}</small><b>${v[0]}<br>${v[1]}</b>${en?pinyin(v)+'<br>':''}${god(c['get'+s+'ShiShenGan']())}<br><small>${t('藏 ','Hidden ')}${c['get'+s+'HideGan']().map(z=>en?pinyin(z):z).join(' ')}</small></div>`}).join('')
- let near=db.filter(x=>x.term&&x.stamp.slice(0,4)===fmt8(stage.ts).slice(0,4)).sort((a,b)=>Math.abs(stage.ts-Date.parse(a.stamp.replace(' ','T')+'+08:00'))-Math.abs(stage.ts-Date.parse(b.stamp.replace(' ','T')+'+08:00')))[0]
- let warn=Math.abs(stage.ts-Date.parse(near.stamp.replace(' ','T')+'+08:00'))<180000
+ let blocks=['Year','Month','Day','Time'].map((s,i)=>{let v=c['get'+s]();return `<div class="block"><small>${t('年月日时'[i]+'柱',['Year','Month','Day','Hour'][i])}</small><b>${v[0]}<br>${v[1]}</b>${en?pinyin(v)+'<br>':''}${i===2?god('日主'):god(gods[((Math.floor(gans.indexOf(v[0])/2)-Math.floor(r/2)+5)%5)*2+(gans.indexOf(v[0])+r)%2])}<br><small>${t('藏 ','Hidden ')}${c['get'+s+'HideGan']().map(z=>en?pinyin(z):z).join(' ')}</small></div>`}).join('')
+ const l8=eight(fmt8(stage.ts)),near=[l8.getPrevJie(),l8.getNextJie()].map(j=>({name:j.getName(),stamp:j.getSolar().toYmdHms()})).map(j=>({...j,gap:Math.abs(stage.ts-Date.parse(j.stamp.replace(' ','T')+'+08:00'))})).sort((a,b)=>a.gap-b.gap)[0]
+ const warn=near.gap<180000,edge=[near.stamp+' '+near.name+'（UTC+8），年柱或月柱在这一刻换。',near.stamp+' (UTC+8): the year or month pillar changes at this moment.']
  stage.pillars=['Year','Month','Day','Time'].map(k=>c['get'+k]())
  stage.monthId=m.id;stage.dayId=db.find(x=>x.day_pillar===day).id
- stage.near=warn?[near.text,near.text_en]:null
+ stage.near=warn?edge:null;stage.clockNote=clockNote(clock)
  stage.gods=[]
  for(const [p,k] of ['Year','Month','Day','Time'].entries()){
  const stems=[stage.pillars[p][0],...c['get'+k+'HideGan']()]
@@ -176,7 +197,7 @@ function bazi(){
  }
  stage.luck=stage.sex==='1'||stage.sex==='0'?c.getYun(+stage.sex,2).getDaYun(10).slice(1).map(x=>({gz:x.getGanZhi(),from:x.getStartYear(),to:x.getEndYear()})):null
  let yun=stage.sex!==''?'<h3>'+t('大运 · 起始年','Decade pillars · start year')+'</h3><div class="four">'+c.getYun(+stage.sex,2).getDaYun(9).slice(1).map(x=>'<div class="block">'+x.getGanZhi()+'<br><small>'+x.getStartYear()+'</small></div>').join('')+'</div>':''
- return `<p class="meta">UTC+8 · ${fmt8(stage.ts)} · ${t('换日','Rollover')} ${stage.sect==2?'00:00':'23:00'}</p>${warn?'<p class="error">'+t('靠近交节，请核对出生秒数，年柱或月柱可能不同。','Near a boundary. Check birth seconds and alternate pillars.')+'</p>':''}<div class="four">${blocks}</div>${yun}`+info(by[id+pad(r+1)],t('日主 · ','Day Master · ')+title(by[id+pad(r+1)]),true)+info(m,null,true)+info(db.find(x=>x.day_pillar===day))+info(by[id+pad(33+r)])+info(near,t('最近交节 · 算法对照','Nearest Jie · cross-check'),warn)
+ return `<p class="meta">${esc(clockNote(clock))} ${t('换日','Rollover')} ${stage.sect==2?'00:00':'23:00'}</p>${warn?'<p class="error">'+t('靠近交节，请核对出生秒数，年柱或月柱可能不同。','Near a boundary. Check birth seconds and alternate pillars.')+'</p>':''}<div class="four">${blocks}</div>${yun}`+info(by[id+pad(r+1)],t('日主 · ','Day Master · ')+title(by[id+pad(r+1)]),true)+info(m,null,true)+info(db.find(x=>x.day_pillar===day))+info(by[id+pad(33+r)])+'<p class="hint">'+t('最近的交节：','Nearest solar term: ')+esc(edge[+en])+'</p>'
 }
 const planets='Sun Moon Mercury Venus Mars Jupiter Saturn Uranus Neptune Pluto'.split(' '),signs='Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces'.split(' '),symbols='☉☽☿♀♂♃♄♅♆♇',rad=Math.PI/180
 const wrap=x=>(x%360+360)%360,sign=x=>Math.floor(x/30),pos=x=>title(by['astro.'+pad(sign(x)+1)])+' '+(Math.floor(x%30*100)/100).toFixed(2)+'°',pn=i=>title(by['astro.'+pad(13+i)])
@@ -232,13 +253,13 @@ function library(){
  function show(next=0){
   page=next
   const v=$('#lookup').q.value.trim(),domain=groups[group]
-  const entries=db.filter(x=>!domain||x.domain===domain)
+  const entries=[...db,...shelf.rows].filter(x=>!domain||x.domain===domain),total0=entries.length+(shelf.rows.length?0:shelved[domain||'all'])
   const featured=topicOrder.map(i=>i===7?wellbeing:by['topic.'+topicList[i]+'.astro'])
   const all=v?find(v,domain,entries,entries.length):group?entries:featured
   page=Math.max(0,Math.min(page,Math.ceil(all.length/12)-1))
   const rows=all.slice(page*12,page*12+12)
   document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.group===group))
-  $('#library-count').textContent=v?t('相关条目 · '+all.length,all.length+' matches'):t((group?'分类浏览':'精选专题')+'　·　共 '+entries.length.toLocaleString('en-US')+' 条',(group?'Browse':'Featured topics')+' · '+entries.length.toLocaleString('en-US')+' entries')
+  $('#library-count').textContent=v?t('相关条目 · '+all.length,all.length+' matches'):t((group?'分类浏览':'精选专题')+'　·　共 '+total0.toLocaleString('en-US')+' 条',(group?'Browse':'Featured topics')+' · '+total0.toLocaleString('en-US')+' entries')+(shelf.rows.length?'':shelf.failed?t(' · 其余条目没有加载出来，重新打开知识库再试',' · The rest did not load. Reopen the library to try again'):t(' · 正在加载其余条目…',' · Loading the rest…'))
   $('#matches').innerHTML=rows.map(x=>`<details class="entry"><summary><span>${esc(title(x)||x.id)}</span><small>${labels[groups.indexOf(x.domain)]||''}</small></summary><p>${esc(body(x))}</p><small>${esc(x.id)} ${(x.sources||[]).map((u,i)=>'<a rel="noopener" target="_blank" href="'+esc(u)+'">['+(i+1)+']</a>').join(' ')}</small></details>`).join('')||t('没有找到相关内容，试试其他关键词。','No results. Try another keyword.')
   const total=Math.ceil(all.length/12)
   $('#pages').innerHTML=total>1?`<button ${page?'':'disabled'}>${t('上一页','Previous')}</button><span>${page+1} / ${total}</span><button ${page+1<total?'':'disabled'}>${t('下一页','Next')}</button>`:''
@@ -248,7 +269,7 @@ function library(){
  document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{group=+b.dataset.group;show()})
  $('#lookup').onsubmit=e=>{e.preventDefault();show()}
  $('#lookup').q.oninput=e=>{if(!e.target.value)show()}
- show()
+ const box=$('#lookup');show();if(!shelf.rows.length)shelf.load().then(()=>{if(box.isConnected)show(page)})
 }
 function proof(o,opened=false){
  const ids=[...new Set(o.refs||[])].filter(id=>by[id])
@@ -257,7 +278,7 @@ function proof(o,opened=false){
  (ids.length?'<h4>'+t('核对知识条目','Sources')+'</h4>'+ids.map(id=>{let x=by[id];return '<details><summary>'+esc(title(x)||id)+' <small>'+id+'</small></summary><p>'+esc(body(x))+'</p><small>'+esc((x.refs||[]).join(' · '))+'</small></details>'}).join(''):'')+'</details>'
 }
 function overview(){
- const facts=mode===0?stage.draw.map(x=>x.label+' · '+x.word):mode===1?[stage.pillars.join(' · '),'UTC+8 · '+(stage.sect==2?'00:00':'23:00')]:[stage.axes,t('热带黄道 · 整宫制','Tropical · Whole sign')+' · '+stage.rule]
+ const facts=mode===0?stage.draw.map(x=>x.label+' · '+x.word):mode===1?[stage.pillars.join(' · '),stage.clockNote+' '+(stage.sect==2?'00:00':'23:00')]:[stage.axes,t('热带黄道 · 整宫制','Tropical · Whole sign')+' · '+stage.rule]
  const why=t(['按抽取顺序、牌位与朝向读取对应牌义。','按立春换年、交节换月，再以日干对照藏干和十神。','从上升星座起排十二宫。用宫头星座找守护星，再按星体黄经查落宫。主要相位容许度为 6°。'],['Read each card in its original position and orientation.','Use Lichun, Jie boundaries and relationships to the day stem.','Whole signs start at the rising sign. Use signs for rulership and longitude for placement. Major aspects use a 6° orb.'])[mode]
  const refs=mode===0?stage.draw.map(x=>x.id):mode===1?[stage.dayId,stage.monthId,'bazi.044','bazi.045']:['astro.043','astro.044','astro.058','astro.042']
  return {facts,why:[why],refs,caution:t('解读用于自我探索，不能证明未来事件或他人的想法。','Symbols cannot prove what will happen or what someone else is thinking.')}
@@ -359,6 +380,7 @@ function mixPage(){
    on('[data-fill]',()=>{m.why='';m.waiting=m.pending=true;transcript();askBirth(m)})
    on('[data-deal]',()=>submit(shownQ(m),true))
    const bar=g.querySelector('.rate');if(bar)rate(bar,m,state,()=>ratingList(pop,{t,esc}))
+   const past=g.querySelector('.forecast.past');if(past)lived(past,m,{t:(a,b)=>m.en?b:a,en:!!m.en})
    g.querySelectorAll('[data-fold]').forEach(d=>d.ontoggle=()=>{(m.open??={})[d.dataset.fold]=d.open})
    g.querySelectorAll('[data-cite]').forEach(b=>b.onclick=()=>{
     const box=g.querySelector('.refs'),row=box.querySelectorAll('li')[b.dataset.cite]

@@ -11,14 +11,21 @@
 ## Choices where schools differ
 
 - The day starts at 23:00. A leap month uses the number of the month it repeats.
-- Time comes from the clock of the device, without solar time correction.
+- Time comes from the clock of the device, with daylight saving time taken off and no solar time correction.
 - In Qi Men, the centre palace and the star 天禽 lodge in the southwest (坤二).
 - When one number is given for Plum Blossom, the hour supplies the lower trigram. This variant was chosen for the app.
+
+## What practitioners say
+
+- [Zi Yang Men](https://numerologytw.pixnet.net/blog/post/28917598) also counts 大安, 速喜 and 小吉 as good and 留连, 赤口 and 空亡 as bad, but says many questions are not a plain yes or no. Because everyone in the same two hours gets the same result, the author [asks each person for three numbers](https://numerologytw.pixnet.net/blog/post/28917572). The app offers that too.
+- [Destiny Solver](https://www.destinysolver.com/articles/meihua-yishu) judges Plum Blossom by 体 and 用 as the app does, and allows casting by time or by numbers.
+- In Qi Men the whole chart is the same for two hours ([Destiny Solver](https://www.destinysolver.com/qimen)). [Sean Chan](https://www.masterseanchan.com/blog/how-to-read-a-qi-men-dun-jia-qmdj-chart/) compares the day stem with the hour stem and warns that technical factors can cancel a chart that looks good. The app does not weigh all of those.
+- The app does weigh 六仪击刑, 三奇入墓 and 时干入墓, quoted from 奇门遁甲统宗, and 空亡 as Destiny Solver [describes it](https://www.destinysolver.com/glossary/kongwang): neither the good nor the bad settles yet. The same site also explains [击刑](https://www.destinysolver.com/glossary/jixing) and [入墓](https://www.destinysolver.com/glossary/qimen-rumu).
 
 ## What was written for this project
 
 - The plain Chinese and English wording. It follows the quoted line but is not a translation.
-- The overall lean, from uphill to favorable. It adds up the tones in the text files with weights set in `castread.js`. No old book gives such a score and no practitioner has reviewed it.
+- The overall lean, from uphill to favorable. It adds up the tones in the text files with weights set in `castread.js`. The cutoffs for Plum Blossom and Qi Men sit at each method's own midpoint over two years of hours, so close to half the casts lean each way (47% yes for Qi Men). No old book gives such a score and no practitioner has reviewed it.
 - The English names of the results, gates, stars and hexagrams.
 
 The source texts were converted to simplified characters. In `yanbo.txt`, 天央 was corrected to 天英, a variant listed on the source page.

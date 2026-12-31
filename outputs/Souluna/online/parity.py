@@ -26,6 +26,10 @@ for e in (0,1):
    for text,last,follow in ((s,True,True),(' '.join([S[e][(i*7+j*5)%len(S[e])] for j in range(9)])+'\n\n'+s,i%2==0,i%3==0)):
     known=q+' 2027 '+T+(' 今年快过完了' if i%2 else '')
     rows.append(['check',[text,f,known,q,bool(e),follow,last,now and '.'.join(now)],list(reading.check(text,f,known,q,bool(e),follow,last,now))])
+# Advice about elements, with and without balancing elements in the notes.
+for e,ss in enumerate((['多添点水，比如条理和流动。','水是业务、贸易这类在人和事之间跑动的事，可以多补点水。','你的幸运色是蓝色。','水星落在你的3宫。','多喝点水，早点睡。','你盘里缺水，生在夏天。','适合做金属性的工作，像法律、质检。','补点土，多穿黄色。','属木的事，教书写作都算。','平时多去水边走走。','办公室放点绿植。','不用为了补水去换工作。','平时多添水。'],['Try to add more "Water" elements, such as structure and flow.','Bring in more Water: sales, trade and travel all count.','Your lucky color is blue.','Your Day Master is Ding Fire, which burns steadily.','Drink more water.','Metal-related work, such as law and quality checks, suits you.','You need more Earth energy, so wear yellow.','Spend time near the water.','Put a fountain on your desk.','You don’t need to add Water by changing jobs.','That is the Water way, so travel more.','Try to find a way to incorporate more "Water" energy, maybe travel.'])):
+ for f in ([dict(source='bazi',text=('日主偏弱，喜用神是水、木','Your Day Master is on the weak side, and Water and Wood help balance it')[e])],[dict(source='bazi',text='x')]):
+  for s in ss:rows.append(['check',[s,f,'','',bool(e),True,True,None],list(reading.check(s,f,'','',bool(e),True,True,None))])
 for x in ('**今年底到明年**\n\n\n- 第一条[1]\n2. 第二条 #','* one\n\n\n\n**two** [3]'):rows.append(['tidy',[x],reading.tidy(x)])
 for x in ('去年 2023 年还行，去年 2025 年也行','明年（2028 年）和明年（2027 年）','今年2026年，去年2024','Last year, 2023, was slow. Last year, 2025, was not.','Next year (2029) or next year (2027)','last year, 2027 looks fine'):
  for t in (T,''):rows.append(['dated',[x,t],reading.dated(x,t)])

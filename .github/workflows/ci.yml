@@ -40,7 +40,7 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir site && cp outputs/Souluna/index.html site/
+      - run: mkdir site && cp outputs/Souluna/index.html outputs/Souluna/library.js site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

@@ -1,7 +1,7 @@
 // Says in plain words what a cast shows, for the page and for the AI. Meanings come from divination.json, the arithmetic from cast.js.
 import D from './divination.json'
 import {cast,bearing,TRI,PHASE,moment} from './cast.js'
-import {cite,fromBooks} from './cites.js'
+import {cite,fromBooks,practice} from './cites.js'
 import {cap} from './names.js'
 export const castRows=D.rows
 export const METHODS={xlr:['小六壬','Xiao Liu Ren'],mh:['梅花易数','Plum Blossom'],qm:['奇门遁甲','Qi Men Dun Jia']}
@@ -25,18 +25,28 @@ const PAIR={乙辛:'flee',辛乙:'wild',癸丁:'coil',丁癸:'river',丙庚:'hea
 const PIN={甲:'Jia',乙:'Yi',丙:'Bing',丁:'Ding',戊:'Wu',己:'Ji',庚:'Geng',辛:'Xin',壬:'Ren',癸:'Gui'}
 const TOPIC={career:'work',study:'study',academics:'study',money:'money',love:'love',marriage:'love',abroad:'travel',move:'travel',family:'home',friends:'people'}
 const FLOW=['feed','same','rule','drain','ruled'],press=(a,b)=>['木土','土水','水火','火金','金木'].includes(a+b)
+const PUNISH={戊:3,己:2,庚:8,辛:9,壬:4,癸:4},TOMB={乙:2,丙:6,丁:6},LATE=['乙未','壬辰','丙戌','辛丑']
+// The books kept here do not explain an empty palace, so this one rests on practitioners.
+D.qm.sign.void=['Empty Place',-1,'这块地方暂时是空的，好的坏的都不容易落实，过一阵再看','this place is empty for now, so neither the good nor the bad settles yet and it is worth another look later','空亡']
 export const patterns=(r,p)=>{
  const c=r.cells[p],out=[];for(const a of c.sky)for(const b of c.earth){if(PAIR[a+b])out.push(PAIR[a+b]);if(a===r.lead&&b==='丙')out.push('dragon');if(a==='丙'&&b===r.lead)out.push('bird')}
  if(press(GATEPHASE[c.gate],PHASE[SEAT[p]]))out.push('press')
+ // A 仪 in the palace its hidden branch punishes, a 奇 in its tomb, and a palace whose branches are missing from the current ten.
+ if([...c.sky].some(s=>PUNISH[s]===p))out.push('punish')
+ if([...c.sky].some(s=>TOMB[s]===p))out.push('tomb')
+ if(c.empty)out.push('void')
  return [...new Set(out)]
 }
-const total=n=>n>=3?3:n>=1?2:n>=-1.5?1:0
-export function lean(r){
+// Where the four levels start. The middle one is each method's own midpoint over two years of hours, so that half the casts lean each way.
+const CUT={mh:[-1.5,.75,2.75],qm:[-2.75,-.75,1]},total=(kind,n)=>CUT[kind].filter(x=>n>=x).length
+// The raw score of a cast, before the cutoffs.
+export function weigh(r){
  if(r.kind==='xlr')return {2:3,1:2,'-1':1,'-2':0}[D.small[r.at][2]]
- if(r.kind==='mh'){const b=k=>D.bear[k][0];return total(b(r.helps[0][2])+b(r.helps[3][2])+(b(r.helps[1][2])+b(r.helps[2][2]))/4+(r.strong?.5:0))}
+ if(r.kind==='mh'){const b=k=>D.bear[k][0];return b(r.helps[0][2])+b(r.helps[3][2])+(b(r.helps[1][2])+b(r.helps[2][2]))/4+(r.strong?.5:0)}
  const c=r.cells[r.matter],signs=patterns(r,r.matter).reduce((n,k)=>n+D.qm.sign[k][1],0)
- return total(D.qm.gate[r.gate][1]+D.qm.gate[c.gate][1]/2+[...c.star.matchAll(/天./g)].reduce((n,[s])=>n+D.qm.star[s][1]/2,0)/(c.star.length/2)+D.qm.god[c.god][1]/2+signs*.75-(r.still||r.against?1:0)-(r.clash?1:0))
+ return D.qm.gate[r.gate][1]+D.qm.gate[c.gate][1]/2+[...c.star.matchAll(/天./g)].reduce((n,[s])=>n+D.qm.star[s][1]/2,0)/(c.star.length/2)+D.qm.god[c.god][1]/2+signs*.75-(r.still||r.against?1:0)-(r.clash?1:0)-(LATE.includes(r.time)?1:0)
 }
+export const lean=r=>r.kind==='xlr'?weigh(r):total(r.kind,weigh(r))
 const LEANS=[['阻力偏多，不容易，要换个做法','有好有坏，看接下来怎么做','有机会，但要自己推一把','偏顺，值得去争取'],['an uphill climb, so a different approach is needed','mixed, and what you do next matters','possible, but you will have to push for it','leaning your way, worth going for']]
 const cache=new WeakMap(),solve=c=>{if(!cache.has(c))cache.set(c,cast(c));return cache.get(c)}
 export function castFacts(c,keys,{t,en}){
@@ -71,8 +81,8 @@ export function castFacts(c,keys,{t,en}){
   }else add(t('你和这件事落在同一处，绕不开，得自己拿主意（日干和时干同宫）','You and the matter sit in the same place, so it comes down to your own decision (day and hour share a palace)'),t('同宫','Same place'),'TZ')
   const use={money:['money','生门'],travel:['travel','开门'],people:['people','休门']}[topic]
   if(use){const p=Object.keys(r.cells).find(k=>r.cells[k].gate===use[1]),c=r.cells[p],s=stars(c.star).at(-1);add(t(Q.use[use[0]][2]+'，它落在',cap(Q.use[use[0]][3])+'. It is in the ')+side(p)+t('：',': ')+say('star',s)+t('；','; ')+say('god',c.god),t(use[1]+' · ',Q.gate[use[1]][0]+' · ')+side(p),'TZ')}
-  const signs=[...new Set([...patterns(r,r.matter),...(r.still?['still']:r.against?['against']:[]),...(r.clash?['clash']:[])])]
-  for(const k of signs.slice(0,3)){const v=Q.sign[k];add(wrap(v[2+L],t(v[4],v[0])),t(v[4],v[0]),v[5])}
+  const signs=[...new Set([...patterns(r,r.matter),...(r.still?['still']:r.against?['against']:[]),...(r.clash?['clash']:[]),...(LATE.includes(r.time)?['late']:[])])].sort((a,b)=>Q.sign[a][1]-Q.sign[b][1])
+  for(const k of signs.slice(0,4)){const v=Q.sign[k];add(wrap(v[2+L],t(v[4],v[0])),t(v[4],v[0]),v[5]);if(k==='void')out.at(-1).src=practice('method','空亡')}
  }
  out.push({source:'cast',text:t('大方向：','Overall: ')+LEANS[L][lean(r)]+t('。','.')})
  return out
@@ -80,7 +90,7 @@ export function castFacts(c,keys,{t,en}){
 const line=(on,mark)=>'<i class="'+(on==='1'?'yang':'yin')+(mark?' moving':'')+'"></i>'
 export function castHTML(c,keys,{t,en,esc}){
  const r=solve(c),L=+!!en,w=c.at,k=r.clock,two=n=>String(n).padStart(2,'0'),stamp=w.y+'-'+two(w.m)+'-'+two(w.d)+' '+two(w.h)+':'+two(w.n)
- const how=c.nums?t('按你报的数 ','From your numbers ')+c.nums.join(', '):t('按提问的时间 ','From the time you asked, ')+stamp+t('（农历'+(k.leap?'闰':'')+k.month+'月'+k.date+'日 '+k.branch+'时）',' (lunar month '+k.month+', day '+k.date+', hour '+(k.hour+1)+' of 12)')
+ const how=c.nums?t('按你报的数 ','From your numbers ')+c.nums.join(', '):t('按提问的时间 ','From the time you asked, ')+stamp+t('（农历'+(k.leap?'闰':'')+k.month+'月'+k.date+'日 '+k.branch+'时'+(w.dst?'，已减去夏令时':'')+'）',' (lunar month '+k.month+', day '+k.date+', hour '+(k.hour+1)+' of 12'+(w.dst?', daylight saving time taken off':'')+')')
  let body=''
  if(r.kind==='xlr'){
   const names=c.nums?t(['第一个数','第二个数','第三个数'],['1st number','2nd number','3rd number']):t(['月','日','时'],['Month','Day','Hour'])

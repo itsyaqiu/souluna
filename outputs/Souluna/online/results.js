@@ -18,12 +18,31 @@ async function load(){
  $('#sums').textContent=$('#list').textContent=''
  const r=await call('/results/data').catch(()=>null)
  if(!r?.ok){$('#total').textContent=r?.status===403?'链接不对，请用保存的专用链接打开。':'没读到数据，请稍后刷新。';return}
- const {rows,shared}=await r.json(),good=rows.filter(x=>x.rating==='good').length
+ const {rows,shared,bets=[],lived=[]}=await r.json(),good=rows.filter(x=>x.rating==='good').length
  $('#total').textContent=rows.length?'共 '+rows.length+' 条　👍 '+good+'　👎 '+(rows.length-good):'还没有人评价。'
  table('按话题',group(rows,r=>r.topics.length?r.topics:['其他'],topics))
  table('按语言',group(rows,r=>[r.lang],{zh:'中文',en:'English'}))
  const why=new Map();for(const x of rows)for(const k of x.reasons)why.set(k,(why.get(k)||0)+1)
  if(why.size){add($('#sums'),'h2','👎 的原因');const t=add($('#sums'),'table');for(const [k,n] of [...why].sort((a,b)=>b[1]-a[1])){const r=add(t,'tr');add(r,'td',reasons[k]||k);add(r,'td',n)}}
+ if(lived.length){
+  // Each person is compared with shuffling their own forecasts, then everyone is added up.
+  const side=l=>l>1?2:l,sum=f=>{let n=0,hit=0,guess=0;for(const p of lived){const m=p.years.filter(f);if(!m.length)continue;n+=m.length;hit+=m.filter(x=>side(x.level)===x.felt).length;for(const c of [0,1,2])guess+=m.filter(x=>side(x.level)===c).length*m.filter(x=>x.felt===c).length/m.length}return [n,hit,guess]}
+  const all=lived.flatMap(p=>p.years),grid=(head,list)=>{const t=add($('#sums'),'table'),h=add(t,'tr');for(const x of head)add(h,'th',x);for(const l of list){const r=add(t,'tr');for(const x of l)add(r,'td',x)}}
+  const share=(a,b)=>b?Math.round(a/b*100)+'%':'—',line=(name,[n,hit,guess])=>[name,n,share(hit,n),share(guess,n)]
+  add($('#sums'),'h2','往年对照（'+lived.length+' 人）');grid(['','年数','对上','瞎猜'],[line('全部',sum(()=>true)),line('遮住推算后标的',sum(x=>x.blind))])
+  const names={horse:'驿马',moved:'冲日支',bloom:'桃花',join:'合夫妻宫',half:'半合夫妻宫',clash:'冲夫妻宫',spouse:'配偶星',help:'喜用神年',excess:'本来就多的五行又添',drain:'耗自己的五行',jupiter:'木星过宫',saturn:'土星过宫'},gods='比肩 劫财 食神 伤官 偏财 正财 七杀 正官 偏印 正印'.split(' ')
+  // A helpful rule should come with more good years than usual, a hard one with more rough years.
+  const rows=new Map();for(const y of all)for(const k of y.rules){const v=rows.get(k)||[0,0,0,0];v[0]++;v[1+y.felt]++;rows.set(k,v)}
+  const bad=k=>/-$/.test(k)||['clash','excess','drain','saturn'].includes(k),base=[0,1,2].map(c=>all.filter(x=>x.felt===c).length),label=k=>names[k]||gods[+k[3]]+(k.endsWith('+')?'（算好）':k.endsWith('-')?'（算差）':'')
+  add($('#sums'),'h2','每条规则');grid(['规则','年数','说中','平时'],[...rows].sort((a,b)=>b[1][0]-a[1][0]).map(([k,v])=>[label(k)+(bad(k)?' → 不顺':' → 顺'),v[0],share(v[bad(k)?1:3],v[0]),share(base[bad(k)?0:2],all.length)]))
+  add($('#sums'),'p','“说中”要明显高过“平时”才算有用。年数不到 100 的先别当真。','why')
+ }
+ if(bets.length){
+  // The majority is Souluna's side. The first row is what always saying the commoner outcome would score, for comparison.
+  const n=bets.length,yes=bets.filter(b=>b.result).length,hit=f=>bets.filter(b=>f(b)===!!b.result).length,pct=x=>x+'（'+Math.round(x/n*100)+'%）'
+  add($('#sums'),'h2','对赌（网友分享的 '+n+' 个，成了 '+yes+' 个）');const t=add($('#sums'),'table'),h=add(t,'tr');add(h,'th','');add(h,'th','说对')
+  for(const [name,x] of [['全猜同一边（对照）',Math.max(yes,n-yes)],['灵犀（少数服从多数）',hit(b=>b.votes.split('1').length>2)],...['小六壬','梅花易数','奇门遁甲'].map((k,i)=>[k,hit(b=>b.votes[i]==='1')])]){const r=add(t,'tr');add(r,'td',name);add(r,'td',pct(x))}
+ }
  add($('#list'),'h2','网友同意分享的问答（'+shared.length+'）')
  if(!shared.length)add($('#list'),'p','还没有。')
  for(const x of shared){

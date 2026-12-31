@@ -1,4 +1,31 @@
 {
+ "elements": [
+  [
+   "木",
+   "Wood",
+   "教|写|设计|策划|培|teach|writ|design|plan|grow"
+  ],
+  [
+   "火",
+   "Fire",
+   "推广|表演|媒体|餐饮|看见|promot|perform|media|hospitality|seen"
+  ],
+  [
+   "土",
+   "Earth",
+   "行政|后勤|建筑|地产|稳|admin|operation|construction|property|stead"
+  ],
+  [
+   "金",
+   "Metal",
+   "法律|制造|质检|数据|分析|标准|判断|law|legal|manufactur|quality|data|standard|judg"
+  ],
+  [
+   "水",
+   "Water",
+   "业务|贸易|旅游|咨询|跑动|沟通|sales|trade|travel|consult|moving between"
+  ]
+ ],
  "rx": {
   "OUTSIDE": [
    "(?:猫|狗|宠物|钱包|手机|戒指|钥匙|护照|证件|耳机|书包|背包|行李|首饰|项链|电脑|东西)[^。？?]{0,10}(?:回来|回家|找到|找回|找得|丢了|跑丢|走丢|走失|失踪)|(?:丢了|走失|走丢|跑丢)[^。？?]{0,6}(?:猫|狗|宠物|钱包|手机|戒指|钥匙|护照|证件|耳机|书包|背包|行李|首饰|项链|电脑|东西)|\\b(?:lost|missing)\\b.{0,16}\\b(?:cat|dog|pet|wallet|phone|ring|keys?|bag|backpack|luggage|passport|necklace|laptop)\\b|\\b(?:cat|dog|pet)\\b.{0,30}\\b(?:come (?:back|home)|found|lost|missing)\\b|\\b(?:wallet|phone|ring|keys?|bag|backpack|luggage|passport|necklace|laptop)\\b.{0,30}\\b(?:be found|turn up|lost|missing)\\b|签证|抽签|\\bh-?1b\\b|身份(?:问题|转换|变动|调整|申请|办)|获批|绿卡|官司|诉讼|判决|彩票|中奖|号码|股票|(?<!科学)(?<!社科)(?<!自然)(?<!青年)基金(?!项目|申请|评审|委)|币圈|比特币|怀孕|visa|permit|green card|lawsuit|court|lottery|stock|crypto|bitcoin|pregnan",
@@ -71,6 +98,22 @@
   "NOWCAST": [
    "可以怎么做|眼下的局面|你自己落在|你和这件事落在同一处|What to do|Where it stands now|You sit in|You and the matter sit",
    ""
+  ],
+  "ADVICE": [
+   "(?:补|添|带|属|加点|多点|多一点|多接触|靠近|增加)[^。，,；]{0,4}[“「]?[木火土金水](?![星宫曜])|[木火土金水][”」]?(?:元素|属性|行业|能量|类的|性质|系)|(?:吉祥|幸运|开运)(?:色|数字|方位)|(?<![a-z])(?:lucky (?:colou?rs?|numbers?|directions?)|(?:add|incorporat|bring|invit|(?<!drink )(?<!drinking )more|need|balance)[^.!?]{0,40}(?<![a-z])(?:wood|fire|earth|metal|water)(?![a-z])|[“\"\\']?(?:wood|fire|earth|metal|water)[”\"\\']?[ -](?:element|energy|industr|type|related|qualit|activit))",
+   "i"
+  ],
+  "DECOR": [
+   "水景|鱼缸|水晶|绿植|(?:水|湖|河|海|江)边(?:上)?(?:多)?(?:走|坐|散|住|待)|降降?火|(?<![a-z])(?:fountains?|aquariums?|crystals?|houseplants?|(?:walk|sit|live|time|be) (?:near|by) (?:the )?(?:water|lake|river|sea|ocean))(?![a-z])",
+   "i"
+  ],
+  "ADDING": [
+   "(?:补|添|加点|多点|多一点|多接触|靠近|增加)[^。，,；]{0,4}[“「]?[木火土金水](?![星宫曜])|(?<![a-z])(?:add|incorporat\\w*|bring|invit\\w*|(?<!drink )(?<!drinking )more|get) (?:in |more |some |a little |a bit of |of |that )*[“\"\\']?(?:wood|fire|earth|metal|water)(?![a-z])|(?<![a-z])(?:wood|fire|earth|metal|water)[”\"\\']?[ -](?:energy|way|vibe|mindset|flow)(?![a-z])",
+   "i"
+  ],
+  "NOADD": [
+   "(?:不用|不必|别(?!忘)|没必要|不需要|用不着)[^。，,；]{0,8}[补添]|(?<![a-z])(?:no need to|(?:don.t|do not|doesn.t|does not) (?:need|have) to) [^.!?]{0,30}(?<![a-z])(?:add|bring|get|incorporate)(?![a-z])",
+   "i"
   ]
  },
  "early": {

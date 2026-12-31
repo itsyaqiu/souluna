@@ -78,6 +78,7 @@ export function collect(m,charts,{en,by,t}){
  }
  return rows
 }
+export const addsElement=q=>q.trim().length<=(/[一-鿿]/.test(q)?16:60)&&/(?:怎么|怎麼|如何|怎样|用什么|要不要|可以|需要).{0,6}[补補添加][^。]{0,3}[木火土金水](?!星)|^[补補][木火土金水](?!星)|\b(?:how|should|can|what)\b.*\b(?:add|get|bring|balance|increase|boost|need)\b.*\b(?:wood|fire|earth|metal|water)\b(?! sign)/i.test(q)
 const bodies='Sun Moon Mercury Venus Mars Jupiter Saturn Uranus Neptune Pluto'.split(' ')
 // Link public-domain passages to the evidence in use so readers can check them.
 // They are shown as sources, not sent to the model: in testing it copied them into answers.
@@ -148,7 +149,7 @@ export function evidence(m,charts,env){
  if(lean!=null)add('tarot',t('大方向：'+['阻力偏多，不容易，要换个做法','有好有坏，看接下来怎么做','有机会，但要自己推一把','偏顺，值得去争取'][lean]+'。','Overall: '+['an uphill climb, so a different approach is needed','mixed, and what you do next matters','possible, but you will have to push for it','leaning your way, worth going for'][lean]+'.'))
  if(m.keys.length&&(charts[1]||charts[2])){
   const rows=findings(m,charts,env).rows
-  for(const [s,n] of m.reply?[['bazi',2],['astro',2]]:[['bazi',6],['astro',6]])for(const r of rows.filter(r=>r.source===s).slice(0,n))
+  for(const [s,n] of m.reply?[['bazi',2],['astro',2]]:[['bazi',8],['astro',6]])for(const r of rows.filter(r=>r.source===s&&!r.quiet).slice(0,n))
    // What it means comes first and the chart term second, so the model talks about life instead of reciting terms.
    add(s,(r.base?t('说的是你自己：','About you: '):'')+(r.ok===false?r.head+t('。','. ')+r.text:r.text.replace(/[。.]$/,'')+t('（',' (')+r.head+t('）',')')),undefined,{label:r.head,tag:r.tag,src:r.src})
   const f=forecast(m,charts,env)
@@ -191,6 +192,8 @@ export async function compose(state,msg,charts,env){
 
  // The online AI only explains charts and cards. With neither there is nothing to send, which is not a failed answer.
  if(site&&!facts.length)throw Error('nothing')
+ // The sources never say how to add an element. The sourced rows answer this better than an AI that would improvise.
+ if(charts[1]&&!charts[1].near&&addsElement(msg.q))throw Error('nothing')
  const history=historyFor(state.chat,msg)
  const topics=msg.keys.filter(k=>['academics','family','friends','growth'].includes(k))
  const angles=topics.slice(0,2).map(k=>{

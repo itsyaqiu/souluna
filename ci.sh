@@ -27,10 +27,14 @@ node test-findings.cjs
 node test-forecast.cjs
 node test-places.cjs
 node test-cast.cjs
+node test-clock.cjs
+PYTHON=$PY node ../knowledge/clock/build.cjs --check
 node test-bet.cjs
+node test-lived.cjs
 echo '== page build'
-cp ../index.html "$T/index.html"
+cp ../index.html ../library.js "$T/"
 node build.cjs
 cmp ../index.html "$T/index.html" || { echo 'index.html was out of date. Commit the rebuilt file.';exit 1; }
+cmp ../library.js "$T/library.js" || { echo 'library.js was out of date. Commit the rebuilt file.';exit 1; }
 [ "${SKIP_BROWSER:-}" ] || node test-offline.cjs
 echo 'ALL PASS'

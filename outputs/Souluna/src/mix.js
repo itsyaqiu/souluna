@@ -1,6 +1,6 @@
 import {strategy} from './intent.js'
 import {detect,readTopic} from './reading.js'
-const sources=[/塔罗|塔羅|牌面|第[一二三四五1-5]张|tarot|(?<!\b(?:green|credit|debit|bank|gift|id|sim|business|report)[ -])\bcards?\b/i,/八字|四柱|日主|日干|day master|day stem|ba\s*zi|four pillars|华盖|華蓋|将星|將星/i,/星盘|星盤|占星|宫主|house ruler|astrolog|natal chart|birth chart/i]
+const sources=[/塔罗|塔羅|牌面|第[一二三四五1-5]张|tarot|(?<!\b(?:green|credit|debit|bank|gift|id|sim|business|report)[ -])\bcards?\b/i,/八字|四柱|日主|日干|day master|day stem|ba\s*zi|four pillars|华盖|華蓋|将星|將星|用神|喜神|忌神|身[强弱旺]|五行|[补缺][木火土金水](?!星)|(?:add|need|get|boost|balance|increase)\b[^.?!]{0,14}\b(?:wood|fire|earth|metal|water)\b(?! sign)|my elements|favou?rable elements?|useful god|balancing elements?/i,/星盘|星盤|占星|宫主|house ruler|astrolog|natal chart|birth chart/i]
 export function requested(q){return sources.flatMap((r,i)=>r.test(q)?[i]:[])}
 // Cards are drawn only when the words ask for a draw. Everything else is read from the birth charts.
 const NODRAW=/(?:不|别|没|不要|不想|不用|不是|不需要|没让你|没叫你|没说要?)\s*(?:再|给我|帮我|想|要)?\s*[抽翻]|no cards|(?:don't|do not|not|without) (?:draw|pull)/i

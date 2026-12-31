@@ -1,17 +1,17 @@
 // Where each traditional meaning comes from, with a link the reader can open.
 // The wording on the page is our own. A source here means another author says something similar, not that it is accurate.
+import kept from './practice.json'
 const W='first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth'.split(' '),N='1st 2nd 3rd 4th 5th 6th 7th 8th 9th 10th 11th 12th'.split(' ')
 const kery=x=>['Kerykeion','https://kerykeion.net/content/learn-astrology/'+x]
 const wiki=(z,e,p)=>[[z,e],'https://zh.wikisource.org/wiki/'+encodeURI(p)]
 const books={
  DT:wiki('《滴天髓阐微》','Di Tian Sui (classic)','滴天髓闡微'),YH:wiki('《渊海子平》','Yuan Hai Zi Ping (classic)','淵海子平'),SM:wiki('《三命通会》卷二','San Ming Tong Hui, vol. 2 (classic)','三命通會/卷二'),
- Y:['Skillon · Peter Yap','https://www.skillon.com/bazi-feng-shui.cfm/topic/2733/BaZi-A-Deeper-Understanding-of-the-Ten-Gods'],
- V:[['看中国 · 十神详解','Secret China · Ten Gods'],'https://www.secretchina.com/news/b5/2014/04/11/536903.html'],
- N:[['新浪 · 十天干','Sina · Ten Stems'],'https://sina.cn/news/detail/5273589855290252.html'],
- D:['DEV · Day Masters','https://dev.to/han_han_31f4e9c28f1c00b8e/how-to-find-your-day-master-the-10-types-explained-n90'],
- E:[['网易号 · 日坐十神','NetEase · Partner palace'],'https://www.163.com/dy/article/F29VGDF305483PLJ.html'],
  YX:wiki('《玉匣记》李淳风六壬时课','Yu Xia Ji (almanac)','玉匣記'),MH1:wiki('《梅花易数》卷一','Mei Hua Yi Shu, vol. 1','梅花易數/卷一'),MH2:wiki('《梅花易数》卷二','Mei Hua Yi Shu, vol. 2','梅花易數/卷二'),DX:wiki('《周易》大象','I Ching, Great Image','周易/大象'),TZ:wiki('《奇门遁甲统宗》','Qi Men Dun Jia Tong Zong','奇門遁甲統宗'),YB:wiki('《烟波钓叟歌》','Song of the Misty Waves','煙波釣叟歌'),
  WT:[['韦特《塔罗图解》','Waite, Pictorial Key to the Tarot'],'https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot']}
+// Practitioners who publish on their own sites, by line: Day Masters, Ten Gods, partner palace, stars and methods.
+const by={dyq:['董易奇','Dong Yiqi'],czx:['陈卓贤','Destiny Solver'],tmy:['提摩扬','Timoyang'],sky:'Skillon · Peter Yap',sc:'Sean Chan',zym:['紫阳门','Zi Yang Men']}
+const order={master:'甲乙丙丁戊己庚辛壬癸'.split(''),god:'比肩 劫财 食神 伤官 偏财 正财 七杀 正官 偏印 正印'.split(' ')};order.palace=order.god
+export const practice=(kind,i)=>(kept[kind+'.'+(typeof i==='number'?order[kind][i]:i)]||[]).map(([k,url])=>[by[k],url])
 export const fromBooks=s=>s.split(' ').map(k=>books[k])
 export const fromHouses=(n,h,s)=>s.split(' ').map(k=>({
  A:['Astrofix','https://astrofix.net/ruler-of-the-'+N[n-1]+'-house-in-houses-astrology/'],

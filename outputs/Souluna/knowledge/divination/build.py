@@ -37,7 +37,7 @@ for l in (P/'qimen.txt').read_text(encoding='utf8').splitlines():
  kind,z,e,tone,q,zh,en,*name=l.split('|');s=source(q,'TZ','YB');qm[kind][z]=[e,int(tone or 0),zh,en,*name,s] if kind=='sign' else [e,int(tone or 0),zh,en]
  title=name[0] if name else z if kind!='use' else zh
  row(f'qimen.{kind}.'+re.sub('[^a-z]+','-',e.lower()).strip('-')+('.'+z if kind=='use' else ''),'奇门遁甲',title+'·奇门遁甲',e+', Qi Men Dun Jia' if kind!='use' else 'For '+z+', '+e,zh,en,q,s,title,'奇门')
-assert [len(v) for v in qm.values()]==[8,9,8,15,3],[len(v) for v in qm.values()]
+assert [len(v) for v in qm.values()]==[8,9,8,18,3],[len(v) for v in qm.values()]
 assert len({r['id'] for r in rows})==len(rows)
 (P.parents[1]/'src/divination.json').write_text(json.dumps(dict(small=small,tri=tri,bear=bear,topics=topics,hexa=hexa,qm=qm,rows=rows),ensure_ascii=False,indent=0)+'\n',encoding='utf8')
 print(len(rows),'divination entries')

@@ -55,10 +55,10 @@ def answer(payload):
     return out.strip()
 class Handler(BaseHTTPRequestHandler):
     timeout=15
-    def reply(self,value,status=200):
+    def reply(self,value,status=200,kind=''):
         raw=value if isinstance(value,bytes) else json.dumps(value,ensure_ascii=False).encode()
         self.send_response(status)
-        self.send_header('Content-Type',('text/html' if isinstance(value,bytes) else 'application/json')+'; charset=utf-8')
+        self.send_header('Content-Type',kind or ('text/html' if isinstance(value,bytes) else 'application/json')+'; charset=utf-8')
         self.send_header('Content-Length',str(len(raw)))
         self.send_header('Cache-Control','no-store')
         self.send_header('X-Frame-Options','DENY')
@@ -67,6 +67,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get('Host')!=host:return self.reply({},403)
         if self.path in ('/','/index.html'):return self.reply((root.parent/'index.html').read_bytes())
+        if self.path=='/library.js':return self.reply((root.parent/'library.js').read_bytes(),kind='text/javascript; charset=utf-8')
         if self.path=='/status':return self.reply(dict(model=True,local=True,synthesis=creative,version=4 if creative else 1,reading=creative,ratings=True,stale=stamp()>STARTED))
         if self.path=='/ratings':return self.reply(ratings.listing())
         self.reply({},404)

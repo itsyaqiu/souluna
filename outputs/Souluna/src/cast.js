@@ -1,6 +1,7 @@
 // Works out 小六壬, 梅花易数 and 奇门遁甲 from a moment or from numbers. Only arithmetic here, no meanings.
 // Rules and their sources: knowledge/divination/README.md
 import {Solar} from 'lunar-javascript'
+import {offset,saving} from './clock.js'
 const S='甲乙丙丁戊己庚辛壬癸',B='子丑寅卯辰巳午未申酉戌亥',mod=(n,m)=>((n%m)+m)%m
 export const LUCK=['大安','留连','速喜','赤口','小吉','空亡']
 // 先天 numbers 1-8. Lines run from the bottom up, 1 is a solid line.
@@ -70,4 +71,6 @@ export function board({yang,ju,time,day,...rest}){
 }
 export const cast=c=>({xlr:small,mh:plum,qm:gates})[c.kind](c.at,c.nums)
 // The clock where the reader is, plus the exact instant for solar terms.
-export const moment=(ts=Date.now())=>{const d=new Date(ts);return {ts,y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate(),h:d.getHours(),n:d.getMinutes()}}
+// Daylight saving time is taken off, because the twelve hours follow the sun and not the law.
+const here=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'
+export const moment=(ts=Date.now(),zone=here())=>{const dst=saving(ts,zone),d=new Date(ts+(offset(ts,zone)-dst)*6e4);return {ts,y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),n:d.getUTCMinutes(),...(dst>0?{dst}:{})}}

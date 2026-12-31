@@ -38,6 +38,9 @@ sign|still|Everything in Place|-1|就中伏吟最为凶|全盘都没动，事情
 sign|against|Everything Reversed|-1|天蓬若到天英上，须知即是返吟宫|全盘对冲，来得快变得也快，容易反复|everything faces its opposite: fast, changeable and likely to go back and forth|反吟
 sign|clash|Mismatched Hour|-1|五不遇时龙不精，号为日月损光明|时机有点拧，劲使不上，缓一缓再办|the timing is off and effort does not take, so give it a little while|五不遇时
 sign|press|Gate Under Strain|-1|宫制其门不迫门，门制其宫是迫雄|好处要打折，难处会加重|good points count for less and hard ones for more|门迫
+sign|punish|Stem in Conflict|-2|六仪击刑为大凶|里头有股劲在互相顶，硬推会有摩擦|something inside is pulling against itself, so forcing it brings friction|六仪击刑
+sign|tomb|Buried Wonder|-1|三奇入墓可推详|好的那股力气被收起来了，暂时使不出，适合等和准备|the helpful part is shut away for now, which suits waiting and preparing|三奇入墓
+sign|late|Buried Hour|-1|又有时干入墓中|起的这个时辰本身就沉，事情容易拖|the hour itself is a heavy one, so things tend to drag|时干入墓
 use|money|Life Gate||欲求财利往生方|求财看生门|for money, the old rule looks at the Life Gate
 use|travel|Open Gate||征战远行开门吉|出远门看开门|for going far, the old rule looks at the Open Gate
 use|people|Rest Gate||休门见贵最为良|见人求人看休门|for meeting or asking people, the old rule looks at the Rest Gate
