@@ -9,7 +9,7 @@ main{padding:32px 0}
 .combined{padding:0;min-width:0}
 .landing{width:100%;max-width:none;display:grid;grid-template-columns:minmax(0,51%) minmax(0,45%);justify-content:space-between;grid-template-rows:auto auto auto;align-content:center}
 .welcome,.landing .follow{padding-inline:2%;grid-column:1}
-.welcome{align-self:end}.welcome i{font:italic clamp(26px,2.8vw,38px) Baskerville,Georgia,serif;color:#193bcd}
+.welcome{align-self:end}.welcome i{font:italic clamp(26px,2.8vw,38px) Baskerville,Georgia,serif;color:#193bcd}html[lang=zh] .welcome i{font-family:"Songti SC",STSong,serif;font-style:normal;letter-spacing:3px}
 .welcome h1{display:block;font:500 clamp(44px,5.15vw,78px)/1.19 "Songti SC",STSong,serif;letter-spacing:1px;margin:16px 0 14px;text-shadow:none;color:var(--ink)}
 .welcome h1:before,.welcome h1:after{display:none}.welcome h1 span{background:linear-gradient(transparent 74%,#ffe271 74% 92%,transparent 92%)}.welcome em{color:var(--blue);font-style:normal}
 .en .welcome h1{font-family:Baskerville,Georgia,serif;line-height:1.05;letter-spacing:-.02em}

@@ -369,7 +369,7 @@ function mixPage(){
  main.innerHTML=`<article class="report combined ${home?'landing':'conversation'}">
  ${outdated?'<p class="outdated" role="status">'+t('灵犀更新了，但还在用旧程序回答。请双击“打开灵犀.command”换上新版，再刷新网页。','Souluna has been updated, but the old version is still answering. Double-click “打开灵犀.command” to switch, then refresh this page.')+'</p>':''}
  ${home?'':'<div class="chat-heading"><h1>'+t('与你的对话','Your conversation')+'</h1><button id="fresh" type="button">＋ '+t('新对话','New chat')+'</button></div>'}
- ${home?`<div class="welcome"><i>Ask Souluna</i>
+ ${home?`<div class="welcome"><i>${t('心有灵犀·一点通','Ask Souluna')}</i>
  <h1>${headline(state.hello,userName(),en,esc)}</h1>
  <p>${t(...greeting)}</p></div>
  <aside class="moon-path" aria-hidden="true">${moonPath}</aside>`:''}

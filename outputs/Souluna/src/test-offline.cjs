@@ -4,6 +4,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
 try{
  const p=await b.newPage({viewport:{width:390,height:844}}),errs=[];p.setDefaultTimeout(8000);p.on('pageerror',e=>errs.push(e.message))
  await p.goto('file://'+path.resolve(__dirname,'../index.html'))
+ assert.equal(await p.textContent('.welcome i'),'心有灵犀·一点通');await p.click('#lang');assert.equal(await p.textContent('.welcome i'),'Ask Souluna');await p.click('#lang')
  const last=p.locator('.mixed-answer').last()
  const ask=async q=>{const n=await p.locator('.mixed-answer').count();await p.fill('#follow input',q);await p.click('#follow button');if(await p.locator('#skipBirth').isVisible()){await p.click('#skipBirth');await p.waitForFunction(()=>!/等你填好|Waiting for your birth/.test(document.querySelector('#chat').textContent))}await p.waitForFunction(n=>document.querySelectorAll('.mixed-answer').length>n,n);const s=await last.textContent();assert(!/undefined|NaN/.test(s),q);return s}
  assert.match(await ask('我适合换工作吗'),/换|工作|公司/)
