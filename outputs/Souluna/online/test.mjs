@@ -31,10 +31,10 @@ burst=false;assert.deepEqual((await ask(good)).slice(0,2),[429,{reason:'busy'}])
 reply=()=>{throw Error('4006: you have used up your daily free allocation of 10,000 neurons')};assert.deepEqual((await ask(good)).slice(0,2),[503,{reason:'daily'}])
 reply=()=>({response:'How is my career?'});assert.equal((await ask({translate:{question:'我的事业怎么样？'},language:'English'}))[1].answer,'How is my career?')
 // A bet: checked like the local one, costs the same as a reading, and refused topics never reach the AI.
-{const b={goal:'跑完一次半程马拉松',by:'2027-03-15',now:'',block:''},j={bet:b,today:'2026-12-31',language:'中文'},text=JSON.parse((await import('node:fs')).readFileSync(new URL('./shared.json',import.meta.url),'utf8')).bet.sample[0][0][1]
-reply=()=>({response:text});used=0;const r=await ask(j);assert.equal(r[0],200,JSON.stringify(r[1]));assert.deepEqual([r[1].bet.side,r[1].bet.odds,r[1].bet.steps.length],[true,7,3]);assert.equal(used,5)
-const n=calls.length;assert.deepEqual((await ask({...j,bet:{...b,goal:'我的签证能下来'}})).slice(0,2),[422,{reason:'topic'}]);for(const x of [{by:'2026-12-31'},{by:'soon'},{goal:''}])assert((await ask({...j,bet:{...b,...x}}))[0]>=400,JSON.stringify(x));assert.equal(calls.length,n,'a refused bet must not reach the AI')
-reply=()=>({response:'x'});assert.deepEqual((await ask(j)).slice(0,2),[422,{reason:'check'}]);used=0}
+{const cs=(...n)=>['xlr','mh','qm'].map((kind,i)=>({kind,lean:n[i],facts:[i?'开门，门是开着的':'小吉：能成，多半有人搭把手']})),b={goal:'能过 3 号的 OA',by:'2027-01-08',now:'',casts:cs(2,3,1)},j={bet:b,today:'2026-12-31',language:'中文'},text=JSON.parse((await import('node:fs')).readFileSync(new URL('./shared.json',import.meta.url),'utf8')).bet.sample[0][0][1]
+reply=()=>({response:text});used=0;const r=await ask(j);assert.equal(r[0],200,JSON.stringify(r[1]));assert.deepEqual([r[1].bet.side,r[1].bet.votes,r[1].bet.reads.length],[true,[true,true,false],3]);assert.equal(used,5)
+const n=calls.length;assert.deepEqual((await ask({...j,bet:{...b,goal:'我的签证能下来'}})).slice(0,2),[422,{reason:'topic'}]);for(const x of [{by:'2026-12-31'},{by:'soon'},{goal:''},{casts:null},{casts:cs(2,3,9)},{casts:cs(2,3,1).slice(1)}])assert.equal((await ask({...j,bet:{...b,...x}}))[0],422,JSON.stringify(x));assert.equal(calls.length,n,'a refused bet must not reach the AI')
+assert.deepEqual((await ask({...j,bet:{...b,casts:cs(0,1,1)}})).slice(0,2),[422,{reason:'check'}],'the AI cannot change the side');used=0}
 // Ratings: words are kept only when shared, unknown values are dropped, and only the owner can read them.
 {const id='a'.repeat(36),rate=(b,o)=>ask({id,...b},{path:'/rate',...o}),n=calls.length,before=used
 assert.equal((await rate({rating:'good',topics:['career','<b>'],reasons:['vague'],question:'secret',answer:'secret',language:'zh'}))[0],200)

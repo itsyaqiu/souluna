@@ -131,16 +131,19 @@ assert reading.check('起到的是大安，先别动。',C,'','面试顺不顺',
 assert reading.check('起到的是空亡，说明容易落空。',C,'','我的签证能不能下来',False,True,True)[1]=='outside','a cast must not hint at a visa result'
 assert reading.check('起到的是空亡，说明容易落空。',C,'','这周出门顺不顺',False,True,True)[1]!='outside'
 assert '起出来的结果要叫出名字' in reading.prompt('顺不顺',C,False)[0]['content'] and '每张牌都叫出名字' not in reading.prompt('顺不顺',C,False)[0]['content']
-# A bet: seven checked lines, never money, and nothing nobody should bet on.
+# A bet: the casts take the side, the model may not change it or hedge, and nothing nobody should bet on.
 import bet as bets
-B=dict(language='中文',today='2026-08-04',bet=dict(goal='跑完一次半程马拉松',by='2026-10-18',now='最长跑过 14 公里',block=''))
-good=bets.SAMPLE[0][0][1];g=(fake(good),bets.bet(None,None,B))[1]['bet'];assert g['side'] is True and g['odds']==7 and len(g['steps'])==3,g
-g=(fake(bets.SAMPLE[1][1][1]),bets.bet(None,None,{**B,'language':'English'}))[1]['bet'];assert g['side'] is False and g['odds']==8,g
-for a,b in (('把握：7成','把握：3成'),('给自己放一个','给自己 500 元，放一个'),('关键：','其他：'),('理由：你','理由：你一定会赢。你'),('赌：成','赌：看情况')):
- assert a in good and bets.betparse(good.replace(a,b),False)[0] is None,b
+def cs(*n,first='小吉：能成，多半有人搭把手'):return [dict(kind=k,lean=x,facts=[first] if k=='xlr' else ['开门，门是开着的']) for k,x in zip(bets.KINDS,n)]
+B=dict(language='中文',today='2026-09-03',bet=dict(goal='能过 3 号的 OA',by='2026-09-09',now='',casts=cs(2,3,1)))
+good=bets.SAMPLE[0][0][1];g=(fake(good),bets.bet(None,None,B))[1]['bet'];assert g['side'] is True and g['votes']==[True,True,False] and len(g['reads'])==3 and len(g['steps'])==2,g
+g=(fake(bets.SAMPLE[1][1][1]),bets.bet(None,None,{**B,'language':'English','bet':{**B['bet'],'casts':cs(1,1,0,first='Lingering: Dragging on')}}))[1]['bet'];assert g['side'] is False and g['votes']==[False]*3,g
+for a,b in (('断语：能过。这把我押你拿本。','断语：过不了。'),('断语：能过。','断语：大概能过。'),('起到小吉','起到空亡'),('写着合格','写着不合格'),('梅花：','其他：'),('奇门：它','奇门：你一定会过。它')):
+ assert a in good and bets.betparse(good.replace(a,b),cs(2,3,1),False)[0] is None,b
  assert (fake(good.replace(a,b),good),bets.bet(None,None,B))[1]['bet'],'a bad draft is written again'
-for x in ('我的签证能下来','中彩票','靠网赌赚一万','让他后悔，报复他','停药'):assert bets.bet(None,None,{**B,'bet':{**B['bet'],'goal':x}})==dict(bet=None,reason='topic'),x
-for x in (dict(goal=''),dict(by='2026-08-04'),dict(by='2020-01-01'),dict(by='soon'),dict(by='2036-01-01')):
+assert bets.betparse(good,cs(0,1,1),False)[0] is None,'the call must follow the casts'
+for x in ('我的签证能下来','中彩票','靠网赌赚一万','让他后悔，报复他','停药','一个月瘦 15 公斤','我爸的手术能成功'):assert bets.bet(None,None,{**B,'bet':{**B['bet'],'goal':x}})==dict(bet=None,reason='topic'),x
+for x in ('过亚麻 OA','考上公务员','拿到这家的 offer'):assert not bets.REFUSE.search(x) and not reading.limit(x,False),x
+for x in (dict(goal=''),dict(by='2026-09-03'),dict(by='2020-01-01'),dict(by='soon'),dict(casts=cs(2,3)),dict(casts=cs(2,3,9)),dict(casts=cs(2,3,True))):
  try:bets.bet(None,None,{**B,'bet':{**B['bet'],**x}});assert False,x
- except ValueError:pass
+ except (ValueError,TypeError):pass
 print('PASS engine')

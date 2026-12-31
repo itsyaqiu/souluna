@@ -32,9 +32,12 @@ for x in ('去年 2023 年还行，去年 2025 年也行','明年（2028 年）�
 src='有机会，但要自己推。\n\n2028 年机会多，权杖八说的是进展快，这件事要慢慢来，不要着急，先把手上的做完。';ok='There is a chance, but push for it.\n\n2028 opens doors, and the Eight of Wands is about things moving fast, so finish what is on your desk first and take your time.'
 for o in (ok,ok.replace('2028','2029'),ok.replace('Eight of Wands','card'),ok+' 加油','short','',ok*9):rows.append(['bad',[src,o,True,[['权杖八','Eight of Wands']]],translate.bad(src,o,True,[('权杖八','Eight of Wands')])])
 for e in (0,1):
- for d in (['跑半马','2027-03-01','',''],['Learn to swim','2027-03-01','two lessons','cold water']):
-  for r in ('','x'):rows.append(['betprompt',[d,60,bool(e),r],bet.betprompt(d,60,bool(e),r)])
- good=bet.SAMPLE[e][0][1];K=bet.KEYS[e];L=good.split('\n')
- odd=[good,bet.SAMPLE[e][1][1],good.replace('\n','\n\n'),'**'+L[0]+'**\n'+'\n'.join('- '+x for x in L[1:]),'\n'.join(L[:5]),'']+[good.replace(L[i],K[i]+': '+v) for i,v in ((0,'maybe'),(0,'“成”'),(0,'No, sorry'),(1,'3成'),(1,'30%'),(1,'65%'),(1,'六成'),(1,'6.5成'),(1,'85% sure'),(5,'one; two'),(5,'\n1. 一件\n2. 两件\n3. 三件。'),(3,'short'),(6,'输了给我转账'),(6,'you pay me $20'),(4,'你一定能做成'),(4,'this will definitely work'),(4,'宇宙会帮你'),(2,'中文 mixed'),(3,'x'*600))]
- for o in odd:rows.append(['betparse',[o,bool(e)],bet.betparse(o,bool(e))])
+ first=[['小吉：能成，多半有人搭把手'],['Small Luck: It can work out']][e];sets=[[dict(lean=n,facts=f) for n,f in zip(ns,(first,['a','b'],['c']))] for ns in ((2,3,1),(1,1,1),(3,2,2),(0,3,1))]
+ for d in (['过路考','2027-03-01',''],['Pass my test','2027-03-01','two lessons']):
+  for r in ('','x'):
+   for c in sets:rows.append(['betprompt',[d,60,c,bool(e),r],bet.betprompt(d,60,c,bool(e),r)])
+ yes,no=bet.SAMPLE[e][0][1],bet.SAMPLE[e][1][1];K=bet.KEYS[e];L=yes.split('\n')
+ odd=[yes,no,yes.replace('\n','\n\n'),'**'+L[0]+'**\n'+'\n'.join('- '+x for x in L[1:]),'\n'.join(L[:5]),'']+[yes.replace(L[i],K[i]+': '+v) for i,v in ((0,'可能能过'),(0,'maybe you pass'),(0,'过不了，别想了'),(0,"No, you won't pass"),(0,'能过，'*20),(0,'Yes. '*40),(0,'拿下。'),(0,'Yes, it is yours.'),(2,'起到空亡，这次白忙，别抱希望了，先放放。'),(2,'Void came up, and it says there is nothing here for you.'),(1,'1 月 3 日收到没通过的邮件。'),(1,'The examiner says you fail.'),(2,'短'),(3,'你一定能做成，这件事跑不了，放心大胆去做吧。'),(3,'this will definitely work out for you in the end, so go.'),(4,'宇宙会帮你，这件事跑不了，放心大胆去做。'),(5,'中文 mixed'),(4,'x'*600),(6,'one'),(6,'one; two'),(6,'\n1. 一件\n2. 两件\n3. 三件。'))]
+ for o in odd:
+  for c in sets:rows.append(['betparse',[o,c,bool(e)],bet.betparse(o,c,bool(e))])
 json.dump(rows,sys.stdout,ensure_ascii=False)

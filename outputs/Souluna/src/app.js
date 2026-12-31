@@ -12,7 +12,7 @@ import baseDB from './db.json'
 import classics from './classics.json'
 import plain from './plain.json'
 import {picker,place,upgrade,fullName} from './places.js'
-import {wantsBet,goalOf,betUI,bets,due} from './bet.js'
+import {wantsBet,betUI,bets,due} from './bet.js'
 import {castRows,wantsCast,bareCast,numbersIn,newCast,castHTML,castText,METHODS,METHODNOTE} from './castread.js'
 import {SPREADS,size,layout} from './spread.js'
 import {cap} from './names.js'
@@ -424,7 +424,7 @@ function mixPage(){
    modal.close();submit(v,false,newCast(k,n))
   }
  }
- $('#mixBet').onclick=()=>{if(state.busy)return;if(editing)saveForm();betBox.form(goalOf(form.q.value.trim()))}
+ $('#mixBet').onclick=()=>{if(state.busy)return;if(editing)saveForm();betBox.form(form.q.value.trim())}
  if($('#dueBets'))$('#dueBets').onclick=()=>betBox.list()
  $('#mixCast').onclick=()=>{if(state.busy)return;if(editing)saveForm();openCast('xlr',form.q.value.trim())}
  document.querySelectorAll('[data-mix-topic]').forEach(btn=>btn.onclick=()=>{
@@ -488,7 +488,7 @@ function mixPage(){
  function kindFor(n){return size(spread)===n||n===4?spread:String(n)}
  function submit(q,drawn=false,cast=null){
   if(!q||state.busy)return
-  if(!drawn&&!cast&&wantsBet(q)){betBox.form(goalOf(q));state.draft=form.q.value='';return}
+  if(!drawn&&!cast&&wantsBet(q)){betBox.form(q);state.draft=form.q.value='';return}
   const named=drawn||cast?'':wantsCast(q)
   if(named&&bareCast(q)){openCast(named);state.draft=form.q.value='';return}
   const last=state.chat.at(-1),deal=drawCount(q),asked=!drawn&&!cast&&!named&&wantsDraw(q)
@@ -554,6 +554,6 @@ function mixPage(){
 }
 
 function render(){head();mixPage()}
-const betBox=betUI({pop,modal,t,esc,isEn:()=>en,ready:()=>creative,ask:q=>{const f=$('#follow');f.q.value=q;f.requestSubmit()},changed:()=>{saveForm();render()}})
+const betBox=betUI({pop,modal,t,esc,isEn:()=>en,ready:()=>creative,ask:q=>{const f=$('#follow');f.q.value=q;f.requestSubmit()},topics:q=>detect(q),changed:()=>{saveForm();render()}})
 openMix()
 if(hasAI)fetch(api+'/status').then(r=>r.json()).then(r=>{model=r.model===true;localModel=r.local===true;creative=(localModel||site&&r.online===true)&&r.synthesis===true;canRate=(local||site)&&r.ratings===true;outdated=local&&creative&&(r.reading!==true||r.stale===true);if(model){saveForm();render()}}).catch(()=>{if(site){unreachable=true;saveForm();render()}})

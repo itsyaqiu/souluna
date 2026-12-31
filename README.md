@@ -12,7 +12,7 @@ Souluna is a bilingual web app for exploring BaZi (Four Pillars), Western astrol
 
 - **Charts by default.** Questions are read from the BaZi and birth charts. Cards are drawn only when you press Draw or ask for them, for example “draw three cards”.
 - **Three casting methods.** Xiao Liu Ren, Plum Blossom (Mei Hua Yi Shu) and Qi Men Dun Jia run only when you press Cast or name one in your question. They use the time you ask, or numbers you give for the first two, and need no birth details. The meanings come from [public-domain books](outputs/Souluna/knowledge/divination/), and the overall lean is scored with rules written for this project.
-- **Bet with Souluna.** Press Bet, or say “bet me that I can…”, and name a goal and a date. The AI picks a side, says how sure it is and why, and suggests three steps. No money is involved. It is an estimate from what you write, not a prediction from your chart. You record the result, and the page keeps count of how often Souluna was right.
+- **Bet with Souluna.** Press Bet, or dare it in your own words, and name one thing that will have a result soon. The page casts Xiao Liu Ren, Plum Blossom and Qi Men on the spot, and the majority of the three decides yes or no. The AI has to say it outright and cannot change the side. You record the result, and the page keeps score for Souluna and for each method. It is a traditional pastime, not a real forecast, and no money is involved.
 - **Calculated facts, written by AI.** The page works out the charts, cards, casts and years. The model only puts them into words, and code checks names, houses and years before an answer is shown.
 - **Clear about its limits.** Visas, court cases, lotteries, markets, pregnancy, lost pets and belongings, and results decided by examiners, reviewers or employers cannot be read from a chart, a card or a cast. The answer says so first, then covers strengths and what to do.
 - **References.** Small numbers in an answer open a list of what each paragraph draws on, with links. Most chart lines link to their own sources.
@@ -39,7 +39,7 @@ Later training rounds did not replace v4. Round 7 was a tie on using all sources
 
 The page sends the question, earlier messages in the chat and the chart, card or casting results used. It does not send the birth date, time or place from the form. Souluna does not store or log any of this unless a visitor chooses to share it with a rating. To count use, the service keeps a scrambled form of the visitor's address for about a day.
 
-For a bet, the page sends the goal, date, progress and obstacle you typed, and Souluna does not store or log them. Your bets are kept only in your own browser.
+For a bet, the page sends what you typed about it, the date and the three casts, and Souluna does not store or log them. What you promise to do if Souluna wins is not sent. Your bets are kept only in your own browser.
 
 The 👍 and 👎 buttons under each AI answer save the rating, reasons, topics, language and day. The question, answer and any suggestion are saved only when the visitor ticks the box to share them. Only the owner can read or delete these ratings.
 

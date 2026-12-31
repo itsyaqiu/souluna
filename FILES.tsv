@@ -1,13 +1,13 @@
 Relative path	Bytes
 .github/workflows/ci.yml	1282
 .gitignore	242
-README.md	14734
+README.md	14887
 ci.sh	1309
 outputs/Souluna/README.en.md	1058
-outputs/Souluna/README.md	5968
+outputs/Souluna/README.md	6078
 outputs/Souluna/boundary.jsonl	1743003
 outputs/Souluna/home.jpg	111847
-outputs/Souluna/index.html	10674566
+outputs/Souluna/index.html	10678181
 outputs/Souluna/knowledge/build.py	9151
 outputs/Souluna/knowledge/climate.txt	976
 outputs/Souluna/knowledge/concepts.txt	16352
@@ -96,7 +96,7 @@ outputs/Souluna/model/synthesis/bench7.py	3598
 outputs/Souluna/model/synthesis/bench8-results.jsonl	84282
 outputs/Souluna/model/synthesis/bench8.py	2318
 outputs/Souluna/model/synthesis/bench9-results.jsonl	183014
-outputs/Souluna/model/synthesis/bet.py	11359
+outputs/Souluna/model/synthesis/bet.py	15641
 outputs/Souluna/model/synthesis/blind9-votes.txt	966
 outputs/Souluna/model/synthesis/build-new.py	4352
 outputs/Souluna/model/synthesis/build6.py	1026
@@ -224,7 +224,7 @@ outputs/Souluna/model/synthesis/six/train.jsonl	125195
 outputs/Souluna/model/synthesis/six/valid.jsonl	15704
 outputs/Souluna/model/synthesis/sixth/adapter_config.json	961
 outputs/Souluna/model/synthesis/test_bind.py	416
-outputs/Souluna/model/synthesis/test_engine.py	18813
+outputs/Souluna/model/synthesis/test_engine.py	19519
 outputs/Souluna/model/synthesis/third/adapter_config.json	970
 outputs/Souluna/model/synthesis/train.log	2985
 outputs/Souluna/model/synthesis/train.sh	363
@@ -262,18 +262,18 @@ outputs/Souluna/model/train.log	2107
 outputs/Souluna/model/valid_topics.txt	2291
 outputs/Souluna/model/专题续训.md	4872
 outputs/Souluna/online/README.md	1614
-outputs/Souluna/online/bet.js	3824
+outputs/Souluna/online/bet.js	4883
 outputs/Souluna/online/counter.js	748
-outputs/Souluna/online/export.py	1456
+outputs/Souluna/online/export.py	1524
 outputs/Souluna/online/index.js	110
 outputs/Souluna/online/package-lock.json	54484
 outputs/Souluna/online/package.json	74
-outputs/Souluna/online/parity.py	8172
+outputs/Souluna/online/parity.py	8750
 outputs/Souluna/online/ratings.js	1468
 outputs/Souluna/online/reading.js	22560
 outputs/Souluna/online/results.js	4154
-outputs/Souluna/online/shared.json	40985
-outputs/Souluna/online/test.mjs	7990
+outputs/Souluna/online/shared.json	44246
+outputs/Souluna/online/test.mjs	8247
 outputs/Souluna/online/worker.js	6004
 outputs/Souluna/online/wrangler.jsonc	675
 outputs/Souluna/preview.png	1393442
@@ -294,8 +294,8 @@ outputs/Souluna/screens/lunaChat.jpg	72334
 outputs/Souluna/server.mjs	2374
 outputs/Souluna/sources.md	13971
 outputs/Souluna/src/account.js	7308
-outputs/Souluna/src/app.js	59815
-outputs/Souluna/src/bet.js	10560
+outputs/Souluna/src/app.js	59812
+outputs/Souluna/src/bet.js	14383
 outputs/Souluna/src/build.cjs	926
 outputs/Souluna/src/cast.js	6485
 outputs/Souluna/src/castread.js	14770
@@ -314,7 +314,7 @@ outputs/Souluna/src/intent.js	3470
 outputs/Souluna/src/mix.js	24945
 outputs/Souluna/src/moon-logo.svg	710
 outputs/Souluna/src/moon-path.svg	9883
-outputs/Souluna/src/moon.css	29117
+outputs/Souluna/src/moon.css	29858
 outputs/Souluna/src/names.js	3102
 outputs/Souluna/src/night.png	1698532
 outputs/Souluna/src/online.json	87
@@ -332,7 +332,7 @@ outputs/Souluna/src/synthesis.js	17506
 outputs/Souluna/src/test-abroad.cjs	1023
 outputs/Souluna/src/test-account.cjs	1350
 outputs/Souluna/src/test-auto.cjs	2219
-outputs/Souluna/src/test-bet.cjs	1669
+outputs/Souluna/src/test-bet.cjs	3249
 outputs/Souluna/src/test-cast.cjs	4316
 outputs/Souluna/src/test-context.cjs	8099
 outputs/Souluna/src/test-findings.cjs	6728
@@ -343,7 +343,7 @@ outputs/Souluna/src/test-gold.cjs	2401
 outputs/Souluna/src/test-live-topics.cjs	1185
 outputs/Souluna/src/test-mix.cjs	2881
 outputs/Souluna/src/test-new-topics.cjs	1168
-outputs/Souluna/src/test-offline.cjs	33370
+outputs/Souluna/src/test-offline.cjs	34840
 outputs/Souluna/src/test-places.cjs	3436
 outputs/Souluna/src/test-reading.mjs	2257
 outputs/Souluna/src/test-single.cjs	1679
