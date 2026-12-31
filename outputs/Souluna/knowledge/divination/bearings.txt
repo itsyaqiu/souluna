@@ -1,0 +1,5 @@
+feed|2|用生体，有进益之喜|它在帮你，顺着走就有收获|it is working in your favor, so going along with it brings something in
+same|1|体用比和，则百事顺遂|你和这件事合得来，不费劲|you and the matter are well matched, and it takes little effort
+rule|1|体克用，诸事吉|你拿得住它，能成，不过要出力，也会慢一点|you have the upper hand, so it can be done, though it takes work and some time
+drain|-1|体生用，有耗失之患|你一直在往里贴，花的力气比得到的多|you keep putting in more than you get out
+ruled|-2|用克体，诸事凶|它压着你，硬来容易吃亏|it has the upper hand over you, and forcing it tends to cost you

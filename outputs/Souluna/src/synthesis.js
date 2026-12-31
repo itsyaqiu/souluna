@@ -5,6 +5,7 @@ import {findings} from './findings.js'
 import {forecast,serious,levels,looksBack} from './forecast.js'
 import {cap} from './names.js'
 import {mark,cite as sourceLine,fromBooks} from './cites.js'
+import {castFacts} from './castread.js'
 const pad=x=>String(x).padStart(3,'0')
 // Send chart facts and definitions only. The model never receives suggested answers.
 export function collect(m,charts,{en,by,t}){
@@ -108,7 +109,7 @@ export function generated(m,{esc,t,proof,by,en}){
  const facts=v.facts?v.facts.map(x=>x.text):v.clues.map((x,i)=>'['+(i+1)+'] '+x.text)
  if(!facts.length)facts.push(t('仅根据你的问题和相关上文，尚未使用个人盘面。','Only your question and relevant prior context were used. No chart or cards were used.'))
  const used=v.facts?v.clues:v.clues.filter((x,i)=>v.citations.includes(i+1))
- const caution=m.wellness?t('只讨论作息和感受，不作医学诊断。','This reflection on routines and feelings is not a medical assessment.'):v.facts?t('盘面、牌面和年份由程序算出，AI 只负责讲解。这是传统说法，不保证会发生。','The app works out the charts, cards and years. The AI only explains them. This is a traditional reading, not a guarantee.'):t('引号里是资料原文，其余是模型的解读，不能预测结果。','Words in quotation marks come from your chart or cards. The rest is the AI’s interpretation and cannot predict outcomes.')
+ const caution=m.wellness?t('只讨论作息和感受，不作医学诊断。','This reflection on routines and feelings is not a medical assessment.'):v.facts?t('盘面、牌面、卦和年份由程序算出，AI 只负责讲解。这是传统说法，不保证会发生。','The app works out the charts, cards, casts and years. The AI only explains them. This is a traditional reading, not a guarantee.'):t('引号里是资料原文，其余是模型的解读，不能预测结果。','Words in quotation marks come from your chart or cards. The rest is the AI’s interpretation and cannot predict outcomes.')
  const refs=[...used.flatMap(x=>x.refs),...(m.factRefs||[])]
  const why=[]
  for(const [j,k] of m.keys.entries()){
@@ -139,7 +140,8 @@ export function tilt(draw){
 // Plain facts for a direct reading: the cards, what the charts show, and the calculated outlook.
 export function evidence(m,charts,env){
  const {t,en}=env,facts=[],add=(source,text,card,ref)=>facts.push({source,text:text.slice(0,420),...(card?{card}:{}),...ref})
- if(serious(m.q+' '+(m.context||''))||!m.keys.length&&!charts[0])return []
+ if(serious(m.q+' '+(m.context||''))||!m.keys.length&&!charts[0]&&!m.cast)return []
+ if(m.cast)facts.push(...castFacts(m.cast,m.keys,env).map(f=>({...f,text:f.text.slice(0,420)})))
  for(const c of charts[0]?.draw||[]){const [,name]=c.label.split(' · ');add('tarot',c.label+(en?': ':'：')+c.say+t('。牌上画的是：','. On the card: ')+c.pic+(c.about?t('。这个位置看的是：','. This position shows ')+c.about:''),name.replace(/ (正位|逆位|upright|reversed)$/,''),{label:c.label,src:fromBooks('WT'),note:t('白话牌意由本项目撰写，画面和背景参考韦特。','Plain-language meanings were written for this app, with Waite as background.')})}
  // How the cards lean overall, so the first sentence does not promise more than the cards do.
  const lean=tilt(charts[0]?.draw)

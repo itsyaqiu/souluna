@@ -1,0 +1,43 @@
+gate|开门|Open Gate|2|开门宜征讨、谋望、入官见贵、应举、远行、嫁娶、移徙、商贾、营建|门是开着的，适合开始、公开谈、往外走|the door is open: good for starting, talking openly and heading out
+gate|休门|Rest Gate|2|休门宜面君谒贵、上官到任、嫁娶、移徙、商贾、营建，诸事皆吉|不赶不急，适合见人、求助、把关系处好|unhurried: good for meeting people, asking for help and mending relationships
+gate|生门|Life Gate|2|生门宜征讨、谋望、入官见贵、嫁娶、移徙，诸事皆吉|有生发的劲，适合求财、做能长起来的事|things can grow: good for earning and for anything you build up
+gate|伤门|Harm Gate|-1|伤门宜渔猎、讨捕索债、博戏、收敛货财，余俱不宜|带着冲劲，也容易碰伤，只适合讨债、争取该拿回来的|forceful and easily bruising, only good for claiming what you are owed
+gate|杜门|Shut Gate|-1|杜门宜捕盗、剪凶、决隐、狱形、填塞沟壑，余俱不宜|门关着，消息不通，适合躲清静、保密、闷头准备|closed, with little news getting through: good for privacy and quiet preparation
+gate|景门|View Gate|0|景门宜上书献策、招贤谒贵、拜职遣使|热闹、好看，适合递方案、发表、面谈，实际好处要打个折|bright and showy: good for proposals, publishing and interviews, with less behind it than it looks
+gate|死门|Still Gate|-2|死门宜决断、刑狱、吊丧、埋葬等事|动不了，适合了结旧事，不适合开新头|nothing moves: good for closing old matters, not for starting new ones
+gate|惊门|Alarm Gate|-1|惊门宜掩捕盗贼、恐惑乱众等事|容易虚惊、口角，话要核实了再信|false alarms and arguments are likely, so check what you hear
+star|天蓬|Canopy Star|-2|蓬星宜安抚边境，修筑城池，不宜入官见贵、嫁娶、移徙、商贾、营建|胆子大、风险也大，守得住比冲出去好|bold and risky, and holding ground beats charging out
+star|天芮|Grass Star|-2|芮星宜崇尚道德、尊师亲友、入官见贵，不宜嫁娶移徙、商贾、营建|有毛病要先治，适合求教、结交，不适合大动作|something needs fixing first: good for learning and making friends, not for big moves
+star|天冲|Rush Star|1|冲星宜征伐战斗、报怨酬恩，不宜上官见贵、嫁娶、移徙、商贾、营建|说干就干，快，但是毛躁|quick to act, and a little rash
+star|天辅|Aid Star|2|辅星宜修道设教、诛凶伐暴、入官见贵、嫁娶、移徙、商贾、营建、应举、谋望|有人教、有人扶，读书、求职、谈事都合适|someone teaches and supports you: good for study, work and negotiations
+star|天禽|Center Star|2|禽星宜祭祀、祈福、断灭群凶、入官见贵、赐爵赏功、应举、谋望、嫁娶、移徙、商贾、营建|坐在正中，四面都照应得到，稳|sits in the middle and looks after every side, steady
+star|天心|Heart Star|2|心星宜兴师陈旅、诛暴伐恶、入官见贵、应举、求谋、嫁娶、移徙、商贾、营建|有主意、有办法，适合拿决定、找专业的人|clear plans and know-how: good for decisions and for finding an expert
+star|天柱|Pillar Star|-1|柱星宜修筑营垒、训练士卒，不宜入官见贵、嫁娶移徙、商贾营建|适合守和练，话多容易惹事|good for holding on and practicing, while too much talk causes trouble
+star|天任|Bearing Star|1|任星宜立国邑、化人民、入官见贵、求请应与商贾、嫁娶|踏实肯扛，慢慢来能成|solid and willing to carry the load, and it works out slowly
+star|天英|Bright Star|-1|天英宜上官见贵、应举报书，不宜嫁娶、移徙、商贾、营建、祭祀、远行|亮眼但是急躁，适合露脸、递材料，不适合求稳|eye-catching but impatient: good for being seen and handing things in, not for steadiness
+god|值符|Chief|2|值符：禀中央之土，为贵人之位|上头有人照应，名正言顺|someone senior has your back, and it is all aboveboard
+god|螣蛇|Snake|-1|腾蛇：禀南方之火，为虚耗之神|虚的多，绕来绕去，容易想太多|more smoke than fire, going round in circles, easy to overthink
+god|太阴|Moon|1|太阴：禀西方之金，为阴佑之神|暗中有帮手，适合私下商量、慢慢筹划|quiet help: good for private talks and careful planning
+god|六合|Harmony|1|其于事也，旺相则为爵禄、荣庆、婚姻、和合|人和，适合合作、撮合、谈条件|people get along: good for cooperation and making a deal
+god|白虎|Tiger|-2|勾陈（下有白虎）：禀西方之金，为刚勇之神|硬碰硬，压力大，做事别太冲|a head-on clash and a lot of pressure, so do not come in too hard
+god|玄武|Tortoise|-1|朱雀（下有玄武）：禀北方之水|有没说明白的地方，账目和说法都要核对|something is not being said, so check the numbers and the story
+god|九地|Earth Below|0|九地潜藏可立营|慢、稳、藏得住，适合守和攒|slow, steady and hidden: good for holding and saving up
+god|九天|Sky Above|1|九天之上好扬兵|往高处、远处走，适合放手去做、公开宣布|up and out: good for going all in and announcing it
+sign|dragon|Dragon Looks Back|3|只此二者是吉神，为事如意十八九|少见的好格局，出力就有回应|a rare good pattern: effort gets an answer|青龙返首
+sign|bird|Bird Finds Its Nest|3|只此二者是吉神，为事如意十八九|少见的好格局，不用使蛮劲就能落到实处|a rare good pattern: it lands without force|飞鸟跌穴
+sign|flee|Dragon Runs Off|-2|六乙加辛龙逃走|容易走掉、散掉，自己这边先扛不住|things tend to slip away, and your side gives first|青龙逃走
+sign|wild|Tiger on the Loose|-2|六辛加乙虎猖狂|来势凶，容易伤财伤和气|it comes on strong and can cost money and goodwill|白虎猖狂
+sign|coil|Snake Coils Up|-2|六癸加丁蛇夭矫|心里乱，文件和消息上容易出岔子|a troubled mind, with slips in paperwork or messages|螣蛇夭矫
+sign|river|Sparrow Hits the River|-2|六丁加癸雀投江|话和文件容易石沉大海|words and documents tend to sink without a reply|朱雀投江
+sign|heat|Fire Enters Metal|-1|荧入白兮贼即去|对方那股劲在退，先别追|the opposing push is easing, so do not chase|荧入太白
+sign|frost|Metal Enters Fire|-1|白入荧兮贼即来|麻烦容易找上门，先防着|trouble tends to come to you, so be ready|太白入荧
+sign|block|Great Block|-2|庚加癸兮为大格|路堵得严实，换条路比硬闯好|the way is firmly blocked, and another road beats forcing it|大格
+sign|knot|Upper Block|-2|加壬之时为上格|前后都有阻，进退不太由自己|held up front and back, with little room to move|上格
+sign|cut|Punishing Block|-2|加己为刑最不宜|容易两败俱伤，先别硬碰|both sides tend to get hurt, so do not clash|刑格
+sign|still|Everything in Place|-1|就中伏吟最为凶|全盘都没动，事情停在原地，适合守和收拾，不适合推|nothing has moved: good for holding and tidying up, not for pushing|伏吟
+sign|against|Everything Reversed|-1|天蓬若到天英上，须知即是返吟宫|全盘对冲，来得快变得也快，容易反复|everything faces its opposite: fast, changeable and likely to go back and forth|反吟
+sign|clash|Mismatched Hour|-1|五不遇时龙不精，号为日月损光明|时机有点拧，劲使不上，缓一缓再办|the timing is off and effort does not take, so give it a little while|五不遇时
+sign|press|Gate Under Strain|-1|宫制其门不迫门，门制其宫是迫雄|好处要打折，难处会加重|good points count for less and hard ones for more|门迫
+use|money|Life Gate||欲求财利往生方|求财看生门|for money, the old rule looks at the Life Gate
+use|travel|Open Gate||征战远行开门吉|出远门看开门|for going far, the old rule looks at the Open Gate
+use|people|Rest Gate||休门见贵最为良|见人求人看休门|for meeting or asking people, the old rule looks at the Rest Gate

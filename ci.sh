@@ -10,6 +10,9 @@ echo '== knowledge matches its sources'
 cp $A/src/classics.json "$T/classics.json"
 $PY $A/knowledge/build.py
 cmp $A/src/classics.json "$T/classics.json" || { echo 'classics.json was out of date. Commit the rebuilt file.';exit 1; }
+cp $A/src/divination.json "$T/divination.json"
+$PY $A/knowledge/divination/build.py
+cmp $A/src/divination.json "$T/divination.json" || { echo 'divination.json was out of date. Commit the rebuilt file.';exit 1; }
 echo '== RAG library'
 (cd outputs/rag-v3 && $PY check.py)
 echo '== answer engine'
@@ -22,6 +25,8 @@ node test-new-topics.cjs
 node test-context.cjs
 node test-findings.cjs
 node test-forecast.cjs
+node test-places.cjs
+node test-cast.cjs
 echo '== page build'
 cp ../index.html "$T/index.html"
 node build.cjs

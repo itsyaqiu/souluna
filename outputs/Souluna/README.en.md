@@ -2,7 +2,7 @@
 
 [Full English README and project map](../../README.md) · [English Round 7 report](../../reports/round-7.html) · [Reports by version](../../reports/index.html)
 
-On the original Mac, double-click `打开灵犀.command` in this directory. Keep the terminal open and go to [the local app](http://127.0.0.1:4187/). Full readings come from the original Gemma 4 E4B. The v4 adapter writes the shorter fallback answers. Training rounds 5 to 9 are experiments.
+On the original Mac, double-click `start-local.command` in this directory. Keep the terminal open and go to [the local app](http://127.0.0.1:4187/). Full readings come from the original Gemma 4 E4B. The v4 adapter writes the shorter fallback answers. Training rounds 5 to 9 are experiments.
 
 - [Application source](src/) and [local service](model/serve.py)
 - [Training data](training/) and [Gemma experiments](model/synthesis/)

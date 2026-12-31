@@ -10,6 +10,7 @@ const books={
  N:[['新浪 · 十天干','Sina · Ten Stems'],'https://sina.cn/news/detail/5273589855290252.html'],
  D:['DEV · Day Masters','https://dev.to/han_han_31f4e9c28f1c00b8e/how-to-find-your-day-master-the-10-types-explained-n90'],
  E:[['网易号 · 日坐十神','NetEase · Partner palace'],'https://www.163.com/dy/article/F29VGDF305483PLJ.html'],
+ YX:wiki('《玉匣记》李淳风六壬时课','Yu Xia Ji (almanac)','玉匣記'),MH1:wiki('《梅花易数》卷一','Mei Hua Yi Shu, vol. 1','梅花易數/卷一'),MH2:wiki('《梅花易数》卷二','Mei Hua Yi Shu, vol. 2','梅花易數/卷二'),DX:wiki('《周易》大象','I Ching, Great Image','周易/大象'),TZ:wiki('《奇门遁甲统宗》','Qi Men Dun Jia Tong Zong','奇門遁甲統宗'),YB:wiki('《烟波钓叟歌》','Song of the Misty Waves','煙波釣叟歌'),
  WT:[['韦特《塔罗图解》','Waite, Pictorial Key to the Tarot'],'https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot']}
 export const fromBooks=s=>s.split(' ').map(k=>books[k])
 export const fromHouses=(n,h,s)=>s.split(' ').map(k=>({

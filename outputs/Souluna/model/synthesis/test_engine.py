@@ -72,7 +72,7 @@ for bad in ['2033 年还有一次机会。','你的4宫也很强。','你还抽�
 for good in ['2029 年会比较慢。','2028 年是个好时机。']:assert good in run(fine+good)['answer'],good
 # Too much wrong, too short, or a missing card name asks for a new draft and says why.
 for bad,why in [(fine.replace('星币八','那张牌'),'card'),('有机会，但要自己推，星币八说的是练手。','length'),('他现在觉得很犹豫。'*6+fine[:80],'mind')]:assert run(bad)['reason']==why,why
-fake(fine.replace('星币八','那张牌'),fine);assert reading.read(None,None,D,False)['answer']==fine and '没有写出牌名：星币八' in sent[1],'the retry must name the problem'
+fake(fine.replace('星币八','那张牌'),fine);assert reading.read(None,None,D,False)['answer']==fine and '没有写出名字：星币八' in sent[1],'the retry must name the problem'
 # Results decided elsewhere get a fixed first line, no years, no lean, no verdict and no betting tips.
 visa=fine.replace('有机会，但要自己推。','').replace('按老法子推，2028 年机会比较多，可以放手去冲。2029 年就慢一点，先打基础。','')
 r=direct('能下来，而且会是一个比较好的结果。'+visa,q='我的签证能下来吗？',asked='我的签证能下来吗？');assert r['answer'].startswith('签证和居留能不能批，从盘和牌里看不出来') and '能下来，' not in r['answer'] and '2028' not in sent[0].split('我的签证能下来吗？')[-1] and '大方向' not in sent[0].split('我的签证能下来吗？')[-1],r
@@ -125,4 +125,10 @@ for wrong in (ok.replace('2028','2029'),ok.replace('Eight of Wands','the card'),
 assert turn('x','x','x','x','x','x','x','x',answer=zh,names=card)=='','a bad translation is never shown'
 one,two=ok.split('\n\n');assert turn(one+' '+two,one,two,answer=zh,names=card)==ok,'paragraphs are kept'
 fake(ok);v=tr.translate(None,None,dict(language='English',translate=dict(question='我的签证能下来吗？',answer=reading.limit('我的签证能下来吗？',False)+'\n\n'+zh,names=card)))['answer'];assert v.startswith('A reading cannot tell whether a visa'),v
+assert all(reading.limit(q,e) for q,e in [('我丢的钥匙能不能找到',0),('护照丢了怎么办',0),('Will my lost keys turn up?',1),('Will my passport turn up?',1)]) and not any(reading.limit(q,e) for q,e in [('我能找到好工作吗',0),('换个手机好不好',0),('Will a good job turn up?',1)])
+C=[dict(source='cast',text='空亡：落空的多（小六壬起出来的结果，一共有六种）',card='空亡'),dict(source='cast',text='大方向：阻力偏多。')]
+assert reading.check('起到的是大安，先别动。',C,'','面试顺不顺',False,True,True)[1]=='unlisted','a result that was not cast must be caught'
+assert reading.check('起到的是空亡，说明容易落空。',C,'','我的签证能不能下来',False,True,True)[1]=='outside','a cast must not hint at a visa result'
+assert reading.check('起到的是空亡，说明容易落空。',C,'','这周出门顺不顺',False,True,True)[1]!='outside'
+assert '起出来的结果要叫出名字' in reading.prompt('顺不顺',C,False)[0]['content'] and '每张牌都叫出名字' not in reading.prompt('顺不顺',C,False)[0]['content']
 print('PASS engine')

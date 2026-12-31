@@ -11,11 +11,13 @@ import {situationOf,said as saidSo,choices} from './situation.js'
 import baseDB from './db.json'
 import classics from './classics.json'
 import plain from './plain.json'
+import {picker,place,upgrade,fullName} from './places.js'
+import {castRows,wantsCast,bareCast,numbersIn,newCast,castHTML,castText,METHODS,METHODNOTE} from './castread.js'
 import {SPREADS,size,layout} from './spread.js'
 import {cap} from './names.js'
 import {topicRows,detect,readTopic,topicIndex} from './reading.js'
 import {wellbeing,wellbeingMode,localReflection} from './wellbeing.js'
-const db=[...baseDB,...topicRows,wellbeing,...classics]
+const db=[...baseDB,...topicRows,wellbeing,...classics,...castRows]
 import routing from '../training/router.json'
 function route(q){
  let fs=new Set(),scores=routing.labels.map(()=>0)
@@ -81,8 +83,6 @@ function tarot(){
  let pair=people.length===2?by['tarot.pair.'+stage.pick.map(p=>String(p.i+1).padStart(2,'0')).sort().join('.')]:null
  return `<p>${esc(stage.q)}</p><div class="results" style="flex-wrap:wrap">${people.map(({name,rev,pos},i)=>`<div class="block" style="min-width:73px"><small>${pos}</small><div style="transform:rotate(${rev?180:0}deg)">${face(stage.pick[i].i,i)}</div><b>${name}</b>${rev?t('逆位','Reversed'):t('正位','Upright')}</div>`).join('')}</div>`+text+info(pair,t('查看双牌联读','Pair reading'))
 }
-const cities=[
-['北京','Beijing','Asia/Shanghai',39.904,116.407],['上海','Shanghai','Asia/Shanghai',31.23,121.47],['广州','Guangzhou','Asia/Shanghai',23.13,113.26],['深圳','Shenzhen','Asia/Shanghai',22.54,114.06],['成都','Chengdu','Asia/Shanghai',30.57,104.07],['重庆','Chongqing','Asia/Shanghai',29.56,106.55],['杭州','Hangzhou','Asia/Shanghai',30.27,120.15],['南京','Nanjing','Asia/Shanghai',32.06,118.8],['武汉','Wuhan','Asia/Shanghai',30.59,114.3],['西安','Xi’an','Asia/Shanghai',34.34,108.94],['香港','Hong Kong','Asia/Hong_Kong',22.32,114.17],['台北','Taipei','Asia/Taipei',25.03,121.57],['新加坡','Singapore','Asia/Singapore',1.35,103.82],['吉隆坡','Kuala Lumpur','Asia/Kuala_Lumpur',3.14,101.69],['东京','Tokyo','Asia/Tokyo',35.68,139.69],['伦敦','London','Europe/London',51.507,-.128],['纽约','New York','America/New_York',40.71,-74.01],['旧金山','San Francisco','America/Los_Angeles',37.77,-122.42],['洛杉矶','Los Angeles','America/Los_Angeles',34.05,-118.24],['多伦多','Toronto','America/Toronto',43.65,-79.38],['温哥华','Vancouver','America/Vancouver',49.28,-123.12],['悉尼','Sydney','Australia/Sydney',-33.87,151.21],['自定义','Custom','Asia/Shanghai',0,0]]
 function localTimes(day,time,zone){
  const format=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
  function wall(ts){let x=Object.fromEntries(format.formatToParts(ts).map(o=>[o.type,o.value]));return Date.UTC(x.year,x.month-1,x.day,x.hour,x.minute,x.second)}
@@ -94,7 +94,8 @@ const birthKey='souluna.birth'
 function savedBirth(){
  try{
   const p=JSON.parse(localStorage.getItem(birthKey))
-  const times=p&&cities[p.city]?localTimes(p.day,p.time,p.zone):[]
+  if(p)p.city=upgrade(p.city)
+  const times=p&&place(p.city)?localTimes(p.day,p.time,p.zone):[]
   return times.length?{...p,ts:times[+p.which||0]}:null
  }catch{return null}
 }
@@ -104,18 +105,17 @@ function birth(host='#birthHost'){
  $(host).innerHTML=`<form id="birth" class="form"><div class="fields">
  <label>${t('出生日期 · 公历','Date of birth')}<input required type="date" min="1901-01-02" max="2099-12-31" name="day"></label>
  <label>${t('出生时间 · 当地钟表','Time of birth (local time)')}<input required type="time" name="time"></label>
- <label class="wide">${t('出生城市','City of birth')}<select name="city">${cities.map(([a,b],i)=>'<option value="'+i+'">'+t(a,b)+'</option>').join('')}</select></label>
+ <div class="wide place"></div>
  ${brief?'<details class="wide extra"><summary>'+t('更多设置（一般不用改）','More settings (the defaults usually work)')+'</summary><div class="fields">':''}<label class="wide">${t('历史时区','Time zone at birth')}<input required name="zone" value="Asia/Shanghai" list="zones"><datalist id="zones">${(Intl.supportedValuesOf?.('timeZone')||[]).map(z=>'<option>'+z+'</option>').join('')}</datalist></label>
  ${bz?`<label>${t('换日规则','Day rollover')}<select name="sect"><option value="2">00:00</option><option value="1">23:00</option></select></label><label>${t('大运参数','Luck pillars')}<select name="sex"><option value="">${t('暂不计算','Skip')}</option><option value="1">${t('男命','Male')}</option><option value="0">${t('女命','Female')}</option></select></label>`:`<label>${t('纬度 · 北正南负','Latitude')}<input required type="number" min="-89.99" max="89.99" step="any" name="lat"></label><label>${t('经度 · 东正西负','Longitude')}<input required type="number" min="-180" max="180" step="any" name="lon"></label><label class="wide">${t('宫主星体系','Rulership')}<select name="rule"><option value="traditional">${t('传统守护星','Traditional')}</option><option value="modern">${t('现代守护星','Modern')}</option></select></label>`}
  ${mode===3?'<label>'+t('性别（用来算十年大运）','Sex (for ten-year luck cycles)')+'<select name="sex"><option value="">'+t('暂不计算','Skip')+'</option><option value="1">'+t('男命','Male')+'</option><option value="0">'+t('女命','Female')+'</option></select></label><label>'+t('八字换日','BaZi day starts at')+'<select name="sect"><option value="2">00:00</option><option value="1">23:00</option></select></label>':''}${brief?'</div></details>':''}<div id="fold" class="wide"></div></div>
- <p class="hint">${bz?t('出生瞬间统一换算为北京时间 UTC+8，按立春换年、交节换月。未校正真太阳时。','Uses fixed UTC+8 for all four pillars, Lichun and Jie boundaries. No solar-time correction.'):t('星盘采用热带黄道整宫制，八字按 UTC+8 排盘。','The birth chart uses the tropical zodiac with whole sign houses. BaZi uses UTC+8.')}</p>
+ <p class="hint">${bz?t('出生瞬间统一换算为北京时间 UTC+8，按立春换年、交节换月。未校正真太阳时。','Uses fixed UTC+8 for all four pillars, Lichun and Jie boundaries. No solar-time correction.'):t('星盘采用热带黄道整宫制，八字按 UTC+8 排盘。','The birth chart uses the tropical zodiac with whole sign houses. BaZi uses UTC+8.')} ${t('城市位置来自','City positions from')} <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>${t('（CC BY 4.0，有整理）。',' (CC BY 4.0, adapted).')}</p>
  ${mode===3?'<label class="keep"><input type="checkbox" id="keepBirth" '+(own?'':'checked')+'><span>'+(own?t('用这份替换已保存的生日（看朋友的就别勾）','Replace my saved birthday (leave unchecked if this is for a friend)'):t('记住我的生日，下次不用再填','Remember my birthday for next time'))+'</span></label>'+(own?'<button type="button" id="forgetBirth" class="pill">'+t('删除已保存的生日','Delete saved birthday')+'</button>':''):''}
  <div class="error" role="alert"></div><button class="primary">${icon('spark')}${brief?t('开始解读','Read my chart'):mode===3?t('生成双盘','Calculate both charts'):bz?t('生成八字命盘','Calculate pillars'):t('生成星盘','Calculate chart')}</button></form>`
  let form=$('#birth'),f=form.elements
- function changeCity(){const [,,zone,lat,lon]=cities[f.city.value];f.zone.value=zone;if(!bz){f.lat.value=lat;f.lon.value=lon}if(+f.city.value===cities.length-1){f.zone.value='';if(!bz)f.lat.value=f.lon.value='';if(brief)form.querySelector('.extra').open=true}}
- if(profile.city)f.city.value=profile.city;changeCity()
- for(let k in profile)if(f[k])f[k].value=profile[k]
- f.city.onchange=changeCity
+ function changeCity(c){f.zone.value=c.zone;if(!bz){f.lat.value=c.lat;f.lon.value=c.lon}$('#birth .error').textContent='';$('#fold').innerHTML=''}
+ changeCity(picker($('#birth .place'),en,profile.city||'cn/北京/北京',changeCity))
+ for(let k in profile)if(f[k]&&k!=='city')f[k].value=profile[k]
  if(own)$('#forgetBirth').onclick=()=>{try{localStorage.removeItem(birthKey)}catch{}saveForm();birth(host)}
  if(brief)form.addEventListener('invalid',e=>{const box=e.target.closest('.extra');if(box)box.open=true},true)
  form.oninput=e=>{if(e.target.name==='which')return;$('#birth .error').textContent='';$('#fold').innerHTML=''}
@@ -224,8 +224,8 @@ function hist(){
  if($('#clear'))$('#clear').onclick=()=>{history=[];stage=null;mix=null;editing=false;profile={};modal.close();openMix()}
 }
 function library(){
- const groups=['','tarot','bazi','astro','dialogue']
- const labels=t(['全部','塔罗','八字','星盘','问答'],['All','Tarot','BaZi','Astrology','Q&A'])
+ const groups=['','tarot','bazi','astro','cast','dialogue']
+ const labels=t(['全部','塔罗','八字','星盘','起卦','问答'],['All','Tarot','BaZi','Astrology','Casting','Q&A'])
  pop(t('双语知识库','Bilingual library'),`<form class="row" id="lookup"><input name="q" type="search" aria-label="${t('搜索知识库','Search library')}" placeholder="${t('搜索牌名、十神、宫主星…','Search cards, Ten Gods, house rulers…')}"><button class="primary">${t('查询','Search')}</button></form><div class="shelves">${labels.map((l,i)=>'<button data-group="'+i+'">'+l+'</button>').join('')}</div><p id="library-count" role="status"></p><div id="matches"></div><div id="pages"></div>`)
  let group=0,page=0
  function show(next=0){
@@ -331,14 +331,16 @@ function mixPage(){
    // Chart facts come first. A follow-up on the same topic does not repeat them.
    const mark=JSON.stringify([m.keys,m.specific&&m.ids,m.birth?.ts]),stars=starQuestion(m.q)
    let facts=''
-   if(!m.waiting&&!m.wellness&&m.birth&&(m.keys.length||stars.length)&&(stars.length||!shown.includes(mark))){
+   if(!m.waiting&&!m.wellness&&m.birth&&(!m.cast||m.ids.length)&&(m.keys.length||stars.length)&&(stars.length||!shown.includes(mark))){
     const f=findings(m,m.specific?selected:charts(m.birth,m.deck),env);facts=showFindings(f,m,env);m.factRefs=f.refs;if(facts)shown.push(mark)
    }
    const ahead=!m.waiting&&!m.wellness&&!m.factOnly&&selected.some((c,i)=>i&&c)&&(facts||timing(m.q))?showForecast(forecast(m,selected,env),m,env):''
    const dealt=selected[0]&&!m.waiting&&!m.wellness&&(m.drawn||!shown.includes(m.deck))?spreadHTML(selected[0],shown.length+'-'+state.chat.indexOf(m)):''
    if(selected[0])shown.push(m.deck)
-   const text=m.holding?'<div class="standing first"><p>'+(m.about==='marriage'?t('先问一句：你现在结婚了吗？盘里看不出来，说清楚了才能讲到点子上。','One quick question first: are you married? The chart cannot show it, and the reading depends on it.'):t('先问一句：你现在人在哪？盘里看不出来，说清楚了才能讲到点子上。','One quick question first: where are you now? The chart cannot show it, and the reading depends on it.'))+'</p>'+choices(m.about,t).map(([k,v])=>'<button type="button" data-now="'+k+'">'+v+'</button>').join('')+'<button type="button" class="skip" data-now="ask">'+t('先不说，都讲讲','Skip, cover both')+'</button></div>':m.factOnly&&facts?proof({facts:[],refs:m.factRefs}):m.waiting?'<p role="status">'+t('等你填好出生资料，就开始解读…','Waiting for your birth details…')+'</p>':generated(m,env)||(noAI(m)?'<p class="hint">'+noAI(m)+'</p>'+(m===state.chat.at(-1)&&!['visitor','daily'].includes(m.why)?'<div class="standing"><button type="button" data-again>'+t('再试一次','Try again')+'</button></div>':''):'')+needsData(m)+(m.wellness?localReflection(m,env):'<small>'+(site?t('基础解读 · 预先写好的文字，不是 AI 写的','Basic reading · Prewritten, not by AI'):t('本地参考 · 未使用自由生成','General guidance · Not written by AI'))+'</small>'+combine(m,selected,env))
-   return '<div class="bubble usr">'+esc(shownQ(m))+'</div>'+(m.asking?'<p class="hint turning" role="status">'+(m.want?'Translating into English…':'正在翻译成中文…')+'</p>':'')+'<div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+(m.about&&written(m)?'<div class="standing"><span>'+t('你现在的情况：','Where you are now:')+'</span>'+choices(m.about,t).map(([k,v])=>'<button type="button" data-now="'+k+'" aria-pressed="'+(m.now===k)+'">'+v+'</button>').join('')+(m.now==='ask'?'<small>'+t('选一下，会按你的情况重讲。','Pick one for a reading that fits.')+'</small>':'')+'</div>':'')+dealt+(m.factOnly?facts+text:((facts||dealt||ahead)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+(canRate&&written(m)?'<div class="rate"></div>':'')+'</div>'
+   const thrown=m.cast&&!m.waiting&&!m.wellness&&!shown.includes(m.cast)?castHTML(m.cast,m.keys,env):''
+   if(m.cast)shown.push(m.cast)
+   const text=m.holding?'<div class="standing first"><p>'+(m.about==='marriage'?t('先问一句：你现在结婚了吗？盘里看不出来，说清楚了才能讲到点子上。','One quick question first: are you married? The chart cannot show it, and the reading depends on it.'):t('先问一句：你现在人在哪？盘里看不出来，说清楚了才能讲到点子上。','One quick question first: where are you now? The chart cannot show it, and the reading depends on it.'))+'</p>'+choices(m.about,t).map(([k,v])=>'<button type="button" data-now="'+k+'">'+v+'</button>').join('')+'<button type="button" class="skip" data-now="ask">'+t('先不说，都讲讲','Skip, cover both')+'</button></div>':m.factOnly&&facts?proof({facts:[],refs:m.factRefs}):m.waiting?'<p role="status">'+t('等你填好出生资料，就开始解读…','Waiting for your birth details…')+'</p>':generated(m,env)||(noAI(m)?'<p class="hint">'+noAI(m)+'</p>'+(m===state.chat.at(-1)&&!['visitor','daily'].includes(m.why)?'<div class="standing"><button type="button" data-again>'+t('再试一次','Try again')+'</button></div>':''):'')+needsData(m)+(m.wellness?localReflection(m,env):'<small>'+(site?t('基础解读 · 预先写好的文字，不是 AI 写的','Basic reading · Prewritten, not by AI'):t('本地参考 · 未使用自由生成','General guidance · Not written by AI'))+'</small>'+(m.cast?castText(m.cast,m.keys,env):combine(m,selected,env)))
+   return '<div class="bubble usr">'+esc(shownQ(m))+'</div>'+(m.asking?'<p class="hint turning" role="status">'+(m.want?'Translating into English…':'正在翻译成中文…')+'</p>':'')+'<div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+(m.about&&written(m)?'<div class="standing"><span>'+t('你现在的情况：','Where you are now:')+'</span>'+choices(m.about,t).map(([k,v])=>'<button type="button" data-now="'+k+'" aria-pressed="'+(m.now===k)+'">'+v+'</button>').join('')+(m.now==='ask'?'<small>'+t('选一下，会按你的情况重讲。','Pick one for a reading that fits.')+'</small>':'')+'</div>':'')+dealt+thrown+(m.factOnly?facts+text:((facts||dealt||ahead||thrown)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+(canRate&&written(m)?'<div class="rate"></div>':'')+'</div>'
   })).join('')
   // Remember what the reader opened, because the chat is drawn again after every message.
   const groups=[...document.querySelectorAll('#chat .mixed-answer')]
@@ -375,12 +377,12 @@ function mixPage(){
  <div id="chat" aria-live="polite"></div>
  <div class="composer"><form id="follow" class="row"><input aria-label="${t('提问','Question')}" name="q" required maxlength="500" value="${esc(state.draft)}" placeholder="${t('写下你想问的事…','Ask your question here…')}"><button class="primary" aria-label="Send">${icon('arrow')}</button></form>
  <div class="attachments"><button id="editMix" type="button" class="pill" aria-expanded="${editing}"><span aria-hidden="true">${editing?'−':'＋'}</span>${editing?t('收起资料','Close form'):b?t('修改出生资料','Edit birth details'):t('添加出生资料','Add birth details')}</button>
- <div class="draw-tool"><select id="spread" aria-label="${t('牌阵','Spread')}">${SPREADS.map(([k,,z,e])=>'<option value="'+k+'" '+(spread===k?'selected':'')+'>'+t(z,e)+'</option>').join('')}</select><button id="mixDraw" class="pill">${icon('cards')}${d?t('重新抽牌','Redraw'):t('抽牌','Draw')}</button></div></div>
+ <div class="draw-tool"><select id="spread" aria-label="${t('牌阵','Spread')}">${SPREADS.map(([k,,z,e])=>'<option value="'+k+'" '+(spread===k?'selected':'')+'>'+t(z,e)+'</option>').join('')}</select><button id="mixDraw" class="pill">${icon('cards')}${d?t('重新抽牌','Redraw'):t('抽牌','Draw')}</button><button id="mixCast" type="button" class="pill">${icon('ba')}${t('起卦','Cast')}</button></div></div>
  </div>
- ${site?'<p class="hint notice">'+(creative?t('回答由线上 AI 书写。你的问题、上文和用到的命盘线索会发给 Cloudflare 的 AI，不含出生日期、时间和地点。灵犀不保存问答，除非你评价时勾选分享。请不要写姓名、证件号等隐私。','Answers are written by an online AI. Your question, earlier messages and the chart facts used are sent to Cloudflare’s AI, without your birth date, time or place. Souluna does not store them unless you choose to share one when you rate it. Please leave out names, ID numbers and other private details.'):unreachable?t('没连上线上 AI，可能是网络不稳定，刷新可以再试。现在的回答是预先写好的文字，命盘是按你的资料算的。','Could not reach the online AI. Your connection may be unstable, so refresh to try again. For now, answers use prewritten text, and charts are calculated from your details.'):t('线上版暂时没有 AI，回答是预先写好的文字。命盘、往回看和往后五年都是按你的资料算的。','The online version has no AI for now, so answers use prewritten text. Charts, past years and the next five years are calculated from your details.'))+'</p>':''}
+ ${site?'<p class="hint notice">'+(creative?t('回答由线上 AI 书写。你的问题、上文和用到的命盘、牌面或卦象会发给 Cloudflare 的 AI，不含出生日期、时间和地点。灵犀不保存问答，除非你评价时勾选分享。请不要写姓名、证件号等隐私。','Answers are written by an online AI. Your question, earlier messages and the chart, card or casting results used are sent to Cloudflare’s AI, without your birth date, time or place. Souluna does not store them unless you choose to share one when you rate it. Please leave out names, ID numbers and other private details.'):unreachable?t('没连上线上 AI，可能是网络不稳定，刷新可以再试。现在的回答是预先写好的文字，命盘是按你的资料算的。','Could not reach the online AI. Your connection may be unstable, so refresh to try again. For now, answers use prewritten text, and charts are calculated from your details.'):t('线上版暂时没有 AI，回答是预先写好的文字。命盘、往回看和往后五年都是按你的资料算的。','The online version has no AI for now, so answers use prewritten text. Charts, past years and the next five years are calculated from your details.'))+'</p>':''}
  <div class="topics shortcuts">${topicOrder.map(i=>'<button data-mix-topic="'+i+'">'+topicLabels()[i]+'</button>').join('')}</div>
  </div><div class="more"><div id="birthHost"></div>
- ${b||d?`<details class="sessionData"><summary><b>${t('命盘与牌面','Charts and cards')}</b><span>${esc([b&&b.day+' · '+b.time+' · '+cities[b.city][+en],d&&d.pick.length+t(' 张牌',' cards')].filter(Boolean).join('　'))}</span></summary>
+ ${b||d?`<details class="sessionData"><summary><b>${t('命盘与牌面','Charts and cards')}</b><span>${esc([b&&b.day+' · '+b.time+' · '+fullName(place(b.city),en),d&&d.pick.length+t(' 张牌',' cards')].filter(Boolean).join('　'))}</span></summary>
  ${[0,1,2].filter(i=>src[i]).map(i=>'<details><summary>'+labels[i]+'</summary><div id="full'+i+'">'+src[i].reportHTML+'</div></details>').join('')}</details>`:''}
  ${home&&!b&&!d?'':`<small>${t('同一问题沿用原牌，刷新页面会清空对话。','Follow-ups keep the same cards. Reloading clears the chat.')}</small>`}</div></article>`
  const form=$('#follow')
@@ -408,6 +410,21 @@ function mixPage(){
   $('#drawAsk').onsubmit=e=>{e.preventDefault();const v=e.target.q.value.trim();if(!v)return;modal.close();submit(v,true)}
   $('#drawToday').onclick=()=>{modal.close();submit(t('今天有什么要提醒我的？','What should I keep in mind today?'),true)}
  }
+ // One question, one of three methods. Numbers are optional and only used by the two that can read them.
+ function openCast(kind='xlr',typed=''){
+  const last=!state.chat.length||state.chat.at(-1).waiting?'':shownQ(state.chat.at(-1))
+  pop(t('起卦','Cast a reading'),'<form id="castAsk"><fieldset class="methods"><legend>'+t('用哪种方法','Method')+'</legend>'+Object.keys(METHODS).map(k=>'<label><input type="radio" name="kind" value="'+k+'"'+(k===kind?' checked':'')+'><span>'+METHODS[k][+en]+'</span></label>').join('')+'</fieldset><p class="hint" id="castNote"></p><label>'+t('你想问什么','Your question')+'<input name="q" required maxlength="500" value="'+esc(typed||last)+'" placeholder="'+t('比如：这周面试顺不顺？','For example: how will my interview go this week?')+'"></label><label id="castNums">'+t('报数（可以不填，不填就按现在的时间）','Numbers (optional, otherwise the current time is used)')+'<input name="nums" inputmode="numeric" autocomplete="off"></label><div class="error" role="alert"></div><button class="primary">'+t('起卦并解读','Cast and read')+'</button></form>')
+  const f=$('#castAsk'),kindOf=()=>f.elements.kind.value
+  const show=()=>{const k=kindOf();$('#castNote').textContent=t(...METHODNOTE[k]);$('#castNums').hidden=k==='qm';f.nums.placeholder=k==='xlr'?t('三个数，比如 3 8 5','Three numbers, such as 3 8 5'):t('一到三个数，比如 3 8 5','One to three numbers, such as 3 8 5')}
+  f.onchange=show;show()
+  f.onsubmit=e=>{
+   e.preventDefault();const k=kindOf(),raw=k==='qm'?'':f.nums.value.trim(),n=raw?(raw.match(/\d+/g)||[]).map(Number):null
+   if(n&&(k==='xlr'?n.length!==3:!n.length||n.length>3)||n?.some(x=>x<1||x>999)){f.querySelector('.error').textContent=k==='xlr'?t('请填三个 1 到 999 的数，或者留空。','Enter three numbers from 1 to 999, or leave it empty.'):t('请填一到三个 1 到 999 的数，或者留空。','Enter one to three numbers from 1 to 999, or leave it empty.');return}
+   const v=f.q.value.trim();if(!v)return
+   modal.close();submit(v,false,newCast(k,n))
+  }
+ }
+ $('#mixCast').onclick=()=>{if(state.busy)return;if(editing)saveForm();openCast('xlr',form.q.value.trim())}
  document.querySelectorAll('[data-mix-topic]').forEach(btn=>btn.onclick=()=>{
   if(state.busy)return
   const key=topicList[btn.dataset.mixTopic]
@@ -420,7 +437,7 @@ function mixPage(){
   if(msg.now==='ask'&&!msg.asked&&state.now?.[msg.about]!=='ask'){msg.holding=true;transcript();toLatest();return}
   msg.loading=true;state.busy=true
   form.querySelector('button').disabled=true
-  $('#editMix').disabled=$('#mixDraw').disabled=true
+  $('#editMix').disabled=$('#mixDraw').disabled=$('#mixCast').disabled=true
   transcript()
   try{await inLang(msg.en,()=>compose(state,msg,charts(msg.birth,msg.deck).map((v,i)=>msg.ids.includes(i)?v:null),envNow()))}
   catch(e){msg.generated=null;msg.why=['TypeError','TimeoutError','AbortError'].includes(e?.name)?'network':e?.message}
@@ -429,14 +446,14 @@ function mixPage(){
    if(mix===state){
     if(form.isConnected){
      form.querySelector('button').disabled=false
-     $('#editMix').disabled=$('#mixDraw').disabled=false
+     $('#editMix').disabled=$('#mixDraw').disabled=$('#mixCast').disabled=false
      transcript()
     }else mixPage()
     toLatest()
    }
   }
  }
- if(state.busy)$('#editMix').disabled=$('#mixDraw').disabled=true
+ if(state.busy)$('#editMix').disabled=$('#mixDraw').disabled=$('#mixCast').disabled=true
  transcript()
  state.redraw=transcript
  turnAll()
@@ -467,31 +484,37 @@ function mixPage(){
  form.onsubmit=e=>{e.preventDefault();submit(form.q.value.trim())}
  // The spread on screen is kept when it already has the number of cards asked for.
  function kindFor(n){return size(spread)===n||n===4?spread:String(n)}
- function submit(q,drawn=false){
+ function submit(q,drawn=false,cast=null){
   if(!q||state.busy)return
-  const last=state.chat.at(-1),deal=drawCount(q),asked=!drawn&&wantsDraw(q)
+  const named=drawn||cast?'':wantsCast(q)
+  if(named&&bareCast(q)){openCast(named);state.draft=form.q.value='';return}
+  const last=state.chat.at(-1),deal=drawCount(q),asked=!drawn&&!cast&&!named&&wantsDraw(q)
   if(asked&&bareDraw(q)){if(deal)spread=kindFor(deal);$('#mixDraw').click();return}
   const kind=asked&&deal?kindFor(deal):spread
   if(asked)drawn=true
-  if(!drawn&&last&&/^(为什么|依据呢|怎么判断|why|how did you decide)[？?。!！ ]*$/i.test(q)){
+  if(!drawn&&!cast&&last&&/^(为什么|依据呢|怎么判断|why|how did you decide)[？?。!！ ]*$/i.test(q)){
    const group=$('#chat').lastElementChild
    group.querySelectorAll('.proof').forEach(x=>x.open=true);group.scrollIntoView();state.draft=form.q.value='';return
   }
   let wellness=wellbeingMode(q)
-  if(['limit','danger','crisis'].includes(wellness))drawn=false// Not a matter for cards.
-  if(drawn)wellness=''
+  const closed=['limit','danger','crisis'].includes(wellness)// Not a matter for cards or casting.
+  if(closed){drawn=false;cast=null}else if(named)cast=newCast(named,numbersIn(q,named))
+  if(drawn||cast)wellness=''
   const own=topicsFor(q,[])
-  const reply=!drawn&&isReply(q,last,own)&&!!wellness===!!last.wellness
+  const reply=!drawn&&!cast&&isReply(q,last,own)&&!!wellness===!!last.wellness
   // A reply without its own topic keeps the chart evidence of the turn it answers.
   const inherit=reply&&!wellness&&!own.length&&!requested(q).length&&last.keys.length>0
   let keys=wellness||starQuestion(q).length&&!own.length?[]:inherit?last.keys:topicsFor(q,currentKey())
   if(creative&&!keys.length&&!wellness&&!drawn&&!starQuestion(q).length)keys=anyTopic(q)
   const method=wellness?{ids:[],kind:'wellbeing',specific:true,draw:false}:inherit?{ids:last.ids,kind:last.kind,specific:last.specific,draw:false}:plan(q,keys,last,d)
-  if(creative&&!method.ids.length&&!method.specific){
+  // A follow-up stays with the cast it is about, unless it asks for the charts.
+  if(reply&&last.cast&&!wellness&&!wantsChart(q)&&!requested(q).length)cast=last.cast
+  if(creative&&!method.ids.length&&!method.specific&&!cast){
    if(last&&(reply||/^(那|再|如果|what if|then|so |and )/i.test(q)))method.ids=last.ids
    else method.ids=b?[2,1]:[]
   }
-  if(drawn){
+  if(cast)Object.assign(method,{ids:cast===last?.cast?last.ids:requested(q).filter(i=>i),specific:true,draw:false})
+  else if(drawn){
    const pool=Array.from({length:78},(_,i)=>i)
    state.deck={q,tag:'',kind,pick:Array.from({length:size(kind)},()=>({i:pool.splice(Math.floor(Math.random()*pool.length),1)[0],rev:Math.random()<.5}))}
    Object.assign(method,{ids:[0,...(/命盘/.test(q)?[2,1]:requested(q).filter(i=>i))],specific:true,draw:false})
@@ -509,9 +532,9 @@ function mixPage(){
   const primary=ids.map(i=>actual[i]).find(Boolean)
   const context=last&&/^(那|再|and |what about|how about|when|next year)/i.test(q)&&keys.some(k=>last.keys.includes(k))?last.q+' '+q:q
   const defaults=keys.map(k=>topicIndex(k,q)||(!detect(q).length&&last?.keys.includes(k)?last.defaults[last.keys.indexOf(k)]:0))
-  const msg={q,context,keys,wellness,reply,...method,draw:auto,birth:b,deck:state.deck,pending,defaults,picks:[],a:'answer',drawn,en:/[一-鿿]/.test(q)?false:/[a-z]{2}/i.test(q)?true:en}
+  const msg={q,context,keys,wellness,reply,...method,draw:auto,birth:b,deck:state.deck,pending,defaults,picks:[],a:'answer',drawn,cast,en:/[一-鿿]/.test(q)?false:/[a-z]{2}/i.test(q)?true:en}
   // Whether they are already abroad or married is not in the chart. Remember what they said, and offer a choice if they have not.
-  const about=wellness?undefined:situationOf(keys)
+  const about=wellness||cast&&!method.ids.length?undefined:situationOf(keys)
   if(about){state.now??={};const now=saidSo(q,about);if(now)state.now[about]=now;msg.about=about;msg.now=state.now[about]||'ask'}
   state.chat.push(msg);state.draft=form.q.value=''
   if(!history.includes(state))history.unshift(state)

@@ -92,3 +92,16 @@ These entries record historical traditions. They do not show that a reading is a
 78 张牌的白话牌意、画面说明和好坏分值（src/plain.json）由本项目撰写，未经审校。三张牌默认读作过去、现在、将来，这是最常见的读法，“现状、阻碍、建议”是常见变体，参见 [HowStuffWorks: Three-Card Spread](https://science.howstuffworks.com/science-vs-myth/extrasensory-perceptions/three-card-spread.htm) 和 [Mary K. Greer: Three Card Spreads](https://marykgreer.com/2008/10/23/three-card-spreads-the-essentials/)。
 
 “往后五年的走势”（src/forecast.js）的计分规则由本项目按常见传统说法拟定，未经从业者审校。行星位置由 astronomy-engine 计算，干支和大运由 lunar-javascript 计算。
+
+出生城市列表包括中国 2309 个地点（市、县、直辖市的区，含港澳台 24 个），美国 27189 个城镇，其他 240 个国家和地区 9641 个城市（5 万人以上、首都，或该地最大的五个）。经纬度主要来自 [GeoNames](https://www.geonames.org/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，有整理和修改），美国地名另用人口普查局 2025 年地名表，中文名和少数新设城市用 Wikidata，其他国家的中文名没有逐条核对，查不到的只显示原名。整理方法见 [knowledge/places](knowledge/places/)。
+
+## 小六壬、梅花易数、奇门遁甲
+
+|用在哪里|出处|
+|---|---|
+|小六壬的排法和六种结果|[《玉匣记》李淳风六壬时课](https://zh.wikisource.org/wiki/玉匣記)|
+|梅花易数的起卦、体用和八卦断语|[《梅花易数》卷一](https://zh.wikisource.org/wiki/梅花易數/卷一)、[卷二](https://zh.wikisource.org/wiki/梅花易數/卷二)|
+|六十四卦的意思|[《周易》大象](https://zh.wikisource.org/wiki/周易/大象)|
+|奇门的门、星、神和格局|[《奇门遁甲统宗》](https://zh.wikisource.org/wiki/奇門遁甲統宗)、[《烟波钓叟歌》](https://zh.wikisource.org/wiki/煙波釣叟歌)|
+
+原文取自维基文库，转成了简体。134 条资料的引文由 knowledge/divination/build.py 逐条和原文核对。白话解释和“大方向”的计分由本项目撰写，未经从业者审校。奇门各派排法不同，这里用时家转盘、拆补定局，详见 [knowledge/divination](knowledge/divination/)。

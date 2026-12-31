@@ -8,13 +8,13 @@ NUM='一 二 三 四 五 六 七 八 九 十 十一 十二'.split()
 ORD='first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth'.split()
 CARD=r'(?:权杖|圣杯|宝剑|星币)(?:[一二三四五六七八九十]|侍从|骑士|王后|国王)|(?:Ace|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Page|Knight|Queen|King) of (?:Wands|Cups|Swords|Pentacles)'
 # Whether a lost pet or object turns up.
-LOST=r'(?:猫|狗|宠物|钱包|手机|戒指|东西)[^。？?]{0,10}(?:回来|回家|找到|找回|找得|丢了|跑丢|走丢|走失|失踪)|(?:丢了|走失|走丢|跑丢)[^。？?]{0,6}(?:猫|狗|宠物|钱包|手机|戒指|东西)|\b(?:lost|missing)\b.{0,16}\b(?:cat|dog|pet|wallet|phone|ring)\b|\b(?:cat|dog|pet)\b.{0,30}\b(?:come (?:back|home)|found|lost|missing)\b'
+LOST=r'(?:猫|狗|宠物|钱包|手机|戒指|钥匙|护照|证件|耳机|书包|背包|行李|首饰|项链|电脑|东西)[^。？?]{0,10}(?:回来|回家|找到|找回|找得|丢了|跑丢|走丢|走失|失踪)|(?:丢了|走失|走丢|跑丢)[^。？?]{0,6}(?:猫|狗|宠物|钱包|手机|戒指|钥匙|护照|证件|耳机|书包|背包|行李|首饰|项链|电脑|东西)|\b(?:lost|missing)\b.{0,16}\b(?:cat|dog|pet|wallet|phone|ring|keys?|bag|backpack|luggage|passport|necklace|laptop)\b|\b(?:cat|dog|pet)\b.{0,30}\b(?:come (?:back|home)|found|lost|missing)\b|\b(?:wallet|phone|ring|keys?|bag|backpack|luggage|passport|necklace|laptop)\b.{0,30}\b(?:be found|turn up|lost|missing)\b'
 LOSTTIPS=('对方丢了宠物或东西，正着急。不要分析对方的性格和心情，盘和牌最多提一句，主要讲怎么找。先在走丢的地方附近仔细找，再扩大范围：问邻居和物业，贴启事，发到本小区的群里。是猫就多看车底、楼道、灌木丛这些能躲的地方，夜里安静时带着吃的去叫；是宠物还要联系附近的宠物医院和收容所。不要说会有转机。','They have lost a pet or something they need, and they are worried. Do not analyze their character or mood, and mention the chart or cards once at most. Tell them how to look. Search close to where it went missing first, then widen: ask neighbors, put up notices, post in local groups. For a cat, check under cars, stairwells and bushes, and call with food when it is quiet at night. For any pet, contact nearby vets and shelters. Do not say things will turn around.')
 # Outcomes decided by officials, courts, markets or chance. A research grant (科学基金) is not a fund to trade.
 OUTSIDE=re.compile(LOST+r'|签证|抽签|\bh-?1b\b|身份(?:问题|转换|变动|调整|申请|办)|获批|绿卡|官司|诉讼|判决|彩票|中奖|号码|股票|(?<!科学)(?<!社科)(?<!自然)(?<!青年)基金(?!项目|申请|评审|委)|币圈|比特币|怀孕|visa|permit|green card|lawsuit|court|lottery|stock|crypto|bitcoin|pregnan',re.I)
 MIND=re.compile(r'(?:他|她|对方)(?:现在|目前|最近)?(?:可能|应该|其实|也许|或许)?(?:还|也|是)?(?:在用|在「|觉得|心里|内心|想要|不想|认为|害怕|犹豫|固执|放不下|有点想|对你)|\b(?:he|she|they)(?: is| are|’s|\'s)? (?:may |might |probably |likely |still )*(?:feel|think|want|afraid|confused|torn|stubborn|thinking|feeling)\w*',re.I)
 ASKMIND=re.compile(r'(?:他|她|对方|前任|前男友|前女友).{0,6}(?:心里|内心|爱不爱|爱我|喜欢我|喜不喜欢|想我|想没想|在乎|怎么想|想什么|后悔|放下我)|\b(?:he|she|they|my ex)\b.{0,16}\b(?:love|like|miss|care|think|feel|regret|over me)',re.I)
-VAGUE=re.compile(r'能量|气场|磁[场場]|宇宙|命运(?:的)?轨迹|\b(?:cosmic|vibes?|vibrations?)\b|the universe|\benerg(?:y|ies) (?:of|field|around|shift)',re.I)
+VAGUE=re.compile(r'能量|气场|磁[场場]|宇宙|命运(?:的)?轨迹|\b(?:cosmic|vibes?|vibrations?)\b|the universe|\benerg(?:y|ies) (?:of|field|around|shift)|\bthe energy (?:is|feels|here)|\bmanifest(?:s|ing)?\b',re.I)
 GUESS=re.compile(r'你(?:也|自己|刚才|之前)*(?:说过|提过|提到过)|你(?:其实|心里|应该|大概|肯定)*(?:早就|已经)?.{0,4}(?:盘算|纠结|考虑|犹豫|挣扎)(?:了)?(?:很久|好久|挺久|许久|半天)|(?:感觉|感受|看)(?:得)?(?:到|出)?你(?:现在|目前)的?心情|(?:感受|感觉|体会|理解)(?:得)?到你|你心里(?:头)?的(?:纠结|焦虑|不安)|you(?:’ve|\'ve| have) (?:clearly |probably |already )?been (?:thinking|wrestling|struggling|agonizing)',re.I)
 OVER=re.compile(r'(?:很大|非常大|极大)的?(?:机会|希望|把握|概率)|(?:机会|希望|把握|概率)(?:很|非常|特别)大|\b(?:great|excellent|very good|really good) (?:chance|shot|odds)',re.I)
 # Results that examiners, reviewers or employers decide. The strengths and the years can still be read, the result cannot.
@@ -23,6 +23,10 @@ ASKRESULT=re.compile(r'能不能|能否|可不可以|会不会|是否|有没有(
 JUDGED=[(r'青基|优青|杰青|国自然|国社科|(?:科学|社科|自然|青年)基金|基金(?:项目|申请|评审)|面上项目|课题|本子|职称|副?教授|副高|正高|评上|中标|(?<![a-z])(?:grants?|funding|fellowship|tenure[d]?|professorship)(?![a-z])','能不能成，最后要看评审，盘和牌里看不出来。能看的是你的长处，还有该往哪儿使劲。','Whether it comes through is up to the reviewers, and no reading can tell you that. What it can show is your strengths and where to put your effort.'),
  (r'公务员|考公|国考|省考|考编|编制|上岸|考试|考上|考过|考得上|中考|高考|考研|考证|(?<![a-z])(?:exams?|pass (?:the|my)|bar exam|civil service)(?![a-z])','考不考得上，要看考试和分数线，盘和牌里看不出来。能看的是你的长处，还有该往哪儿使劲。','Whether you pass comes down to the exam, and no reading can tell you that. What it can show is your strengths and where to put your effort.'),
  (r'录取|录用|面试|(?<![a-z])offer(?![a-z])|论文.{0,8}(?:发|中|录|接收)|(?<![a-z])(?:interview|admitted|admissions?|accepted|get into|get hired|get the job)(?![a-z])','结果要等正式通知，盘和牌里看不出来。能看的是你的长处，还有该往哪儿使劲。','That is their decision, and no reading can tell you which way it goes. What it can show is your strengths and where to put your effort.')]
+# The notes of a cast that say how things stand or what to do, not how they end.
+NOWCAST=re.compile(r'可以怎么做|眼下的局面|你自己落在|你和这件事落在同一处|What to do|Where it stands now|You sit in|You and the matter sit')
+# A cast such as 空亡 sounds like an answer to a result nobody can read.
+HINT=re.compile(r'落空|白(?:忙|费|搭|跑)|一场空|(?:结果|最后|到头来)[^。]{0,24}(?:未必|不一定|不会|不太|留不住|没(?:有)?(?:着落|下文|结果)|不稳|稳当|顺利|如愿)|\b(?:end up with nothing|nothing to show|come to nothing|fall through|(?:won|isn)[’\']t (?:going to )?(?:come|happen|work))\b',re.I)
 # A verdict on such a result, either way.
 SURE=re.compile(r'大概率|八九不离十|十拿九稳|板上钉钉|稳了|没跑了|没戏|没希望|(?:^|[，：“])\W*(?:(?:我(?:觉得|看)|其实|放心|说实话|你|它|这次|明年|今年|后年|20\d\d ?年|肯定|应该|大概|多半|是|还是)[，,]?)*(?:(?:能|会|可以)(?:够)?(?:考上|考过|通过|上岸|拿到|拿下|评上|录取|录上|中的|中，|中。|成的|成，|回来|回家|找到|找回)(?!的(?:人|关键|前提)|吗|不|多少)|(?:考|评|拿|中|回|找)不(?:上|到|了|来|回来)(?=[，。！]|$))|\byou(?:[’\']ll| will|[’\']re going to| are going to) (?:probably |likely |definitely |most likely )?(?:pass\b|win (?:it|the)|land (?:it|the|this)|get (?:it|in|accepted|funded|hired|approved|the (?:grant|job|offer|funding|spot|award))\b)|\b(?:most|very|quite) likely\b|\bin the bag\b|\b(?:good|strong|slim|no) chance\b|\byour cat will\b|\b(?:it|he|she)(?:[’\']ll| will) (?:probably |likely )?come (?:back|home)\b',re.I)
 # Said by the program, so it is always there and always first.
@@ -143,6 +147,52 @@ The future card is the one I like. The Queen of Swords is direct without being m
 So the three of them go from stalling, to bickering, to actually talking, and your job is to keep the middle part short. Print the last three bills and settle two things: how you split it from now on, and what day the money gets sent. Send a text first, something like "Free Saturday afternoon? I'd love to figure out how we split utilities," so nobody feels ambushed.
 
 Are you two splitting it evenly right now, or by who uses more?'''))
+CASTED=(('''问题：楼下健身房的年卡，值不值得办？
+
+资料：
+- 眼下的局面，水泽节：定个度，花钱、时间都设上限，太苛刻也不行（起出来的第一个卦）
+- 放到你问的事上：花出去的比进来的多（体生用，你在付出）
+- 中间会经过，山雷颐：看你把什么吃进去、说出来，先把自己养好（互卦，看过程）
+- 最后往这边走，地泽临：机会走近了，亲自到场，多照看（变卦，看结尾）
+- 先难后松，开头这一段熬过去就好办了。
+- 大方向：有机会，但要自己推一把。''',
+'''值得办，不过先别一口气办一年，从三个月的开始。
+
+起出来的第一个卦叫水泽节，说白了就是给自己定个度。用在办卡上特别贴切：花多少钱、一周去几次，先画条线。线也别画得太狠，头一个礼拜就要求自己天天去，第二个礼拜多半就不想动了。
+
+这个卦还有一层意思，眼下是你往里贴得多。钱先出去，时间也先出去，体重秤上的数字一动不动，头一个月最容易觉得亏。心里先有这个准备，到时候就不会一生气把卡扔抽屉里。
+
+中间那一段落在“把自己养好”上。光练不行，吃和睡也得跟上。下班饿着肚子去，练完回家吃一大碗泡面，那真是白折腾。
+
+最后走到地泽临，意思是人要到场，越往后越顺。所以这张卡有没有用，就看你去不去，去着去着就成了习惯，开头那几周是最难熬的。
+
+这周先去试练一次，挑你平时真会去的那个钟点，看看人挤不挤、洗澡要不要排队。再问清楚能不能停卡、能不能转让。都满意了，就先办三个月，每周定死两天。
+
+你是想减重，还是下班了想找个地方出出汗？'''),
+('''Question: Is the yearly pass at the gym downstairs worth it?
+
+Notes:
+- Where it stands now, Limits. Set limits on money and time, but not so tight that they hurt (the first hexagram)
+- For what you asked: More goes out than comes in (you are the one giving)
+- On the way, Nourishment. It is about what you take in and what you say. Look after yourself first (the inner hexagram, for the middle of the story)
+- Where it ends up, Coming Closer. The opening is getting closer. Be there in person and look after it (the changed hexagram, for the ending)
+- It starts hard and eases, so the first stretch is the one to get through.
+- Overall: possible, but you will have to push for it.''',
+'''It's worth it, but don't buy the whole year yet. Start with three months.
+
+The first hexagram that came up is called Limits, and it fits a gym pass almost too well. Decide what you'll spend and how many days a week you'll go. Just don't make the rule so strict that you hate it. If you promise yourself seven days a week, you'll be done by week two.
+
+It also says you're the one putting things in right now. The money goes out first, the evenings go out first, and the scale doesn't move. That first month is when most people feel ripped off, so know it's coming and don't let it end with the card in a drawer.
+
+The middle part is about feeding yourself properly. Training on an empty stomach and then eating instant noodles at eleven won't get you far, so food and sleep count here too.
+
+Where it ends up is Coming Closer, which is about showing up in person. It gets easier the longer you keep at it. Whether this pass pays off comes down to whether you walk in the door, and the first few weeks are the hard ones.
+
+Go for one trial session this week, at the hour you'd really go. See how crowded it is and whether there's a line for the showers. Ask if you can pause the pass or hand it to someone else. If that all checks out, take the three months and pick two fixed days.
+
+Are you hoping to lose weight, or do you mostly want somewhere to sweat after work?'''))
+# Names from 小六壬, 梅花易数 and 奇门遁甲. One that was not cast must not turn up in the answer. Everyday words such as 开门 are left out.
+CASTTERMS='大安 留连 速喜 赤口 小吉 空亡 休门 伤门 杜门 景门 惊门 天蓬 天芮 天冲 天辅 天禽 天心 天柱 天任 天英 值符 螣蛇 太阴 六合 白虎 玄武 九地'.split()+['Great Peace','Swift Joy','Red Mouth','Small Luck','Open Gate','Rest Gate','Life Gate','Harm Gate','Shut Gate','View Gate','Still Gate','Alarm Gate']
 # Whether someone is already abroad or married is not in the chart. The page sends what they said, or 'ask'.
 NOW={('abroad','done'):('对方已经在国外生活了，这是对方自己说的，不是盘里看出来的。不要讲什么时候才能出去，也不要劝先准备好再出去。讲盘里哪几点和“已经走出去了”对得上，对不上的就直说看不出来，不要硬圆。往后几年讲在外面的日子：安顿、工作、搬家换城市、留下还是回来。',
   'They already live abroad. They told you so, the chart did not show it. Do not talk about when they will get to go or tell them to prepare before leaving. Say which points in the chart fit having moved, and say plainly when one does not. The coming years are about life there: settling in, work, moving cities, staying or going back.'),
@@ -174,7 +224,7 @@ def standing(data):
  return key if key in NOW else None
 def prompt(q,facts,en,prior='',retry='',today='',now=None):
  has=lambda *k:any(f['source'] in k for f in facts)
- back=past(facts);cards=[f['card'] for f in facts if f.get('card')];chart=has('bazi','astro','time');s=VOICE[en]
+ back=past(facts);thrown=has('cast');cards=[f['card'] for f in facts if f.get('card') and f['source']!='cast'];chart=has('bazi','astro','time');s=VOICE[en]
  # Sources disagree on a few placements. Left alone, the model keeps the kind half and drops the other.
  both=any(re.search('另一面：|The other side: ',f['text']) for f in facts)
  # A result nobody can read must not open with a verdict.
@@ -183,9 +233,9 @@ def prompt(q,facts,en,prior='',retry='',today='',now=None):
  if en:
   if prior:s+='\n\nYou are already in the middle of a chat. Reply to what they just said, use only the notes that matter here, do not repeat what you already told them, and get to something they can do. About 120 to 220 words, two to four paragraphs.'
   else:
-   s+='\n\nCover: your answer; '+('every card by name, what is on it, which side of this its position covers, and the story they make together; '+('lead with the Future card when they ask how it will turn out, then the Present card; ' if any('Future ·' in f['text'] for f in facts) else '')+'' if cards else '')+('their strengths here and what to watch; '+('a look back at the Past years in the notes, which went well and which were tiring, said with "probably" and inviting them to compare it with what really happened; where they are Now; ' if back else '')+'the next few years, which to push and which to go steady, saying in passing that this is the traditional method; ' if chart and has('time') else 'their strengths here and what to watch; ' if chart else '')+'two or three things they can do now, in detail. '+('About 450 to 650 words, six to eight paragraphs.' if chart else 'About 280 to 420 words, five to seven paragraphs.')
+   s+='\n\nCover: your answer; '+('every card by name, what is on it, which side of this its position covers, and the story they make together; '+('lead with the Future card when they ask how it will turn out, then the Present card; ' if any('Future ·' in f['text'] for f in facts) else '')+'' if cards else '')+('what came up in the cast, by name, and in plain words how it stands now, what happens on the way and where it ends up, saying only what the notes say; ' if thrown else '')+('their strengths here and what to watch; '+('a look back at the Past years in the notes, which went well and which were tiring, said with "probably" and inviting them to compare it with what really happened; where they are Now; ' if back else '')+'the next few years, which to push and which to go steady, saying in passing that this is the traditional method; ' if chart and has('time') else 'their strengths here and what to watch; ' if chart else '')+'two or three things they can do now, in detail. '+('About 450 to 650 words, six to eight paragraphs.' if chart else 'About 280 to 420 words, five to seven paragraphs.')
   s+=' Blank line between paragraphs. No headings, lists, numbering or bold.'
-  if limit(q,en):s+='\nThis one has a result nobody can read from a chart or cards, and they have been told so. Do not judge how it will turn out or repeat that note. Open with where things stand for them, then what to get ready. Keep it to four or five short paragraphs, 200 to 300 words.'
+  if limit(q,en):s+='\nThis one has a result nobody can read from a chart or cards, and they have been told so. Do not judge how it will turn out or repeat that note. Open with where things stand for them, then what to get ready. Keep it to four or five short paragraphs, 200 to 300 words.'+(' What came up in the cast is only about how things feel now and what to do. Never use it to hint at the result, good or bad.' if thrown else '')
   elif judged(q,en):s+='\nOther people decide this result. It cannot be read from a chart or cards, and they have been told so, so do not repeat that. Never say they will or will not get it, or that it is likely or unlikely. Do cover their strengths, which years look easier or harder to work in, and how to prepare, but do not turn a good or bad year into a result.'
   if re.search(LOST,q,re.I):s+=' '+LOSTTIPS[1]
   elif OUTSIDE.search(q):s+=' Never suggest numbers, tickets, bets or trades.'
@@ -193,9 +243,9 @@ def prompt(q,facts,en,prior='',retry='',today='',now=None):
  else:
   if prior:s+='\n\n现在是接着聊。先接住对方刚说的话，只用得上的资料才提，讲过的不要重复，落到能做的事上。两百到三百五十字，两到四段。'
   else:
-   s+='\n\n要聊到的：你的回答；'+('每张牌都叫出名字，说说牌上画的是什么、在这个位置讲的是这件事的哪一面，再把几张牌连成一个故事；'+('能不能成，先看“将来”这张，再看“现在”这张；' if any('将来 ·' in f['text'] for f in facts) else '')+'' if cards else '')+('对方在这件事上的长处和要当心的地方；'+('往回看，资料里“以前”那几年哪年顺、哪年累，用“多半”说，请对方跟真实经历对一对；再说“眼下”；' if back else '')+'接下来几年哪年可以冲、哪年要稳住，顺口提一句是按老法子推的；' if chart and has('time') else '对方在这件事上的长处和要当心的地方；' if chart else '')+'两三件现在就能做的事，讲细一点。'+('写六到八段，七百到一千字。' if chart else '写五到七段，四百五十到七百字。')
+   s+='\n\n要聊到的：你的回答；'+('每张牌都叫出名字，说说牌上画的是什么、在这个位置讲的是这件事的哪一面，再把几张牌连成一个故事；'+('能不能成，先看“将来”这张，再看“现在”这张；' if any('将来 ·' in f['text'] for f in facts) else '')+'' if cards else '')+('起出来的结果要叫出名字，用大白话讲眼下是什么局面、中间会经过什么、最后往哪边走，资料里没写的不要自己加；' if thrown else '')+('对方在这件事上的长处和要当心的地方；'+('往回看，资料里“以前”那几年哪年顺、哪年累，用“多半”说，请对方跟真实经历对一对；再说“眼下”；' if back else '')+'接下来几年哪年可以冲、哪年要稳住，顺口提一句是按老法子推的；' if chart and has('time') else '对方在这件事上的长处和要当心的地方；' if chart else '')+'两三件现在就能做的事，讲细一点。'+('写六到八段，七百到一千字。' if chart else '写五到七段，四百五十到七百字。')
   s+='段与段之间空一行。不用标题、列表、编号和加粗。'
-  if limit(q,en):s+='\n这件事的结果从盘和牌里看不出来，对方已经知道了，不要再判断会不会成，也不用重复。先聊眼下是什么情形，再聊该准备什么。这次写短一点，四五段，三百到五百字。'
+  if limit(q,en):s+='\n这件事的结果从盘和牌里看不出来，对方已经知道了，不要再判断会不会成，也不用重复。先聊眼下是什么情形，再聊该准备什么。这次写短一点，四五段，三百到五百字。'+('起出来的结果只用来讲眼下的状态和该怎么做，不要拿它暗示最后的结果，好的坏的都不提。' if thrown else '')
   elif judged(q,en):s+='\n这件事成不成由别人评定，盘和牌里看不出来，对方已经知道了，不用重复。不要说能考上、能拿到、大概率、稳了，也不要说考不上、没戏。长处、哪年顺哪年紧、怎么准备都照常讲，但不要把哪年顺当成哪年能成。'
   if re.search(LOST,q,re.I):s+=LOSTTIPS[0]
   elif OUTSIDE.search(q):s+='不要建议选号码、买彩票、下注或买卖。'
@@ -206,7 +256,7 @@ def prompt(q,facts,en,prior='',retry='',today='',now=None):
  if back and ASKPAST.search(q):u+='\n- They are asking about the past. Start with the past years and spend most of the answer there. Keep the future to a few sentences.' if en else '\n- 对方问的是以前。开头就讲以前那几年，大半篇幅放在以前和眼下，往后的几句话带过。'
  if now:u+=('\n- About them now: ' if en else '\n- 对方现在的情况：')+NOW[now][en]
  if retry:u+=('\n\nYour last draft did not work: ' if en else '\n\n上一稿不行：')+retry
- ask,say=(CHART if chart else DRAWN)[en]
+ ask,say=(CHART if chart else CASTED if thrown else DRAWN)[en]
  return [dict(role='system',content=s),dict(role='user',content=ask),dict(role='assistant',content=say),dict(role='user',content=u)]
 def tidy(out):
  out=re.sub(r'今年(?:（\d{4} ?年?）)?(?:底)?到明年','明年',out)
@@ -238,7 +288,7 @@ def years(s,text):
   for y in re.findall(r'20\d\d',span):
    if up and not down and level.get(y) in ('阻力较多','Uphill') or down and not up and level.get(y) in ('机会较多','Strong'):return y
  return ''
-def wrong(s,text,known,q,en):
+def wrong(s,text,known,q,en,thrown=False):
  """What is wrong with one sentence, as (name, note for a retry)."""
  note=lambda z,e:e if en else z
  if MIND.search(s):return 'mind',note('不要写对方在想什么、是什么样的人，只写两人之间的状态和你能做的事。','do not describe the other person’s thoughts or character.')
@@ -258,21 +308,25 @@ def wrong(s,text,known,q,en):
  if extra:return 'placement',note('资料里没有%d宫。'%min(extra),'house %d is not in the facts.'%min(extra))
  for term in engine.TERMS:
   if term in s and term not in known:return 'unlisted',note('资料里没有'+term+'。',term+' is not in the facts.')
+ if thrown:
+  for term in CASTTERMS:
+   if term in s and term not in known:return 'unlisted',note('没有起到'+term+'。',term+' did not come up in the cast.')
  for zh,e in STARS:
   none=('没有'+zh in text) or ('No '+e in text);have=('有'+zh+'：' in text) or ('You have the '+e in text)
   if none and re.search(r'(?<!没)(?<!没有)(?:你|盘里|八字里|命里)(?:也|就|是|正好|确实)?(?:有|带着?)[“「]?'+zh+r'|\byou(?:r chart)? (?:have|has) (?:the |a )?'+e,s,re.I):return 'contradiction',note('盘里没有'+zh+'。','the chart has no '+e+'.')
   if have and re.search(r'没有[“「]?'+zh+r'|\bno '+e+r'|not have (?:the |a )?'+e,s,re.I):return 'contradiction',note('盘里有'+zh+'。','the chart does have the '+e+'.')
  if limit(q,en) and re.search(r'^\W*(?:我(?:觉得|看)|其实|放心|说实话|，)*(?:肯定|应该|大概|多半)?(?:能|会|可以)(?:下来|批|过|成|赢|中|涨|怀)|能下来|下得来|很大的?可能|可能性(?:很|比较|非常)?大|(?:好的?|不错的?|满意的?)结果|^\W*(?:yes|i think (?:it|you) will)|\b(?:be approved|come through|work out|good (?:result|outcome))',s,re.I):return 'outside',note('不要判断这件事的结果，只讲现在的状态和该准备什么。','do not judge the result. Only cover the present and what to prepare.')
  if limit(q,en) and re.search(r'(?:签证|获批|官司|中奖|号码|怀孕)[^。]{0,16}(?:偏顺|机会(?:比较|很)?[多大]|能下来|能过|会过|顺利)|\b(?:visa|permit|case|lottery|win|pregnan\w*)\b[^.]{0,40}\b(?:likely|favou?rable|leans|good chance)',s,re.I):return 'outside',note('不要判断这件事的结果，只讲现在的状态和该准备什么。','do not judge the result. Only cover the present and what to prepare.')
+ if thrown and limit(q,en) and HINT.search(s):return 'outside',note('不要拿起出来的结果暗示这件事最后会怎样，只讲现在的状态和该准备什么。','do not use the cast to hint at the result. Only cover the present and what to prepare.')
  if opening(q,en) and SURE.search(s):return 'sure',note('成不成不由盘和牌说了算，不要说能成、大概率，也不要说成不了。','do not say whether it will or will not happen, or how likely it is.')
  if OUTSIDE.search(q) and re.search(r'号码组合|选(?:几个|一组|个)?号|买(?:几|一|两)?(?:注|张)|(?:pick|choose|list|play)\w* (?:\w+ ){0,3}numbers|buy (?:a |some )?tickets?',s,re.I):return 'outside',note('不要建议选号或买彩票。','do not suggest numbers or tickets.')
  return '',''
 def check(out,facts,known,q,en,follow=False,last=False,now=None):
  """The answer with bad sentences removed, the first problem that remains, and a note for the retry."""
  text=' '.join(f['text'] for f in facts);known=text+' '+known;note=lambda z,e:e if en else z
- kept='';first=('','');lost=0
+ kept='';first=('','');lost=0;thrown=any(f['source']=='cast' for f in facts)
  for s in split(out):
-  bad=wrong(s,text,known,q,en)
+  bad=wrong(s,text,known,q,en,thrown)
   if not bad[0] and now and now[1] in ('done','settled') and (EARLY[now[0]].search(s) or CREDIT.search(s) or now[1]=='settled' and SETTLED.search(s)):bad=('now',NOW[now][en])
   if bad[0]:
    first=first if first[0] else bad;lost+=len(s)
@@ -285,22 +339,22 @@ def check(out,facts,known,q,en,follow=False,last=False,now=None):
  if past(facts) and not follow and not last and not any(y in kept for y in past(facts)):return kept,'past',note('没有往回看。讲一两个以前的年份，再说眼下。','you skipped the past. Cover one or two past years, then where they are now.')
  cards=[f['card'] for f in facts if f.get('card')];left=[c for c in cards if c.lower() not in kept.lower()]
  # One unnamed card is fine on the last try, because the page shows the cards above the answer.
- if left and not(last and len(left)<2 and len(cards)>2):return kept,'card',note('没有写出牌名：'+'、'.join(left)+'。每张牌都要写出牌名来讲。','you left out '+', '.join(left)+'. Name every card.')
+ if left and not(last and len(left)<2 and len(cards)>2):return kept,'card',note('没有写出名字：'+'、'.join(left)+'。抽到的牌、起到的结果都要写出名字来讲。','you left out '+', '.join(left)+'. Name every card and every result of the cast.')
  if re.search(r'[<>]|(.{4,30})\1\1|(.)\2{6}',kept):return kept,'garbled',note('不要重复字句。','do not repeat yourself.')
  if not re.search(r'[.?!。？！][”’"」）)]*$',kept):return kept,'cut',note('句子要写完整。','finish every sentence.')
  if (en and re.search('[一-鿿]',kept)) or (not en and not re.search('[一-鿿]',kept)):return kept,'language',note('只用中文。','write in English only.')
- low=60 if follow else 130 if limit(q,en) or all(f['source']=='tarot' for f in facts) else 300
+ low=60 if follow else 130 if limit(q,en) or all(f['source'] in('tarot','cast') for f in facts) else 300
  if len(kept)<low*(2.6 if en else 1):return kept,'length',note('写得太短，每一条都要展开讲，讲清楚是什么意思、对这件事有什么影响。','too short. Develop every point: what it means and how it affects the question.')
  return kept,'',''
 def read(model,t,data,en,prior=''):
  """A checked direct reading, or an empty answer with the reason."""
  q=engine.clean(data.get('asked') or data['question'],500);facts=[]
  for f in data['facts'][:28]:
-  if f.get('source') not in('tarot','bazi','astro','time') or not f.get('text'):raise ValueError()
+  if f.get('source') not in('tarot','bazi','astro','time','cast') or not f.get('text'):raise ValueError()
   facts.append(dict(source=f['source'],text=engine.clean(f['text'],420),**({'card':engine.clean(f['card'],40)} if f.get('card') else {})))
  # Years or a lean would read as an answer to a result that cannot be read.
  if OUTSIDE.search(q):facts=[f for f in facts if f['source']!='time']
- if limit(q,en):facts=[f for f in facts if f['source']=='time' or not re.match('大方向：|Overall: ',f['text'])]
+ if limit(q,en):facts=[f for f in facts if (NOWCAST.match(f['text']) if f['source']=='cast' else f['source']=='time' or not re.match('大方向：|Overall: ',f['text']))]
  now=standing(data);retry='';why='';today=data.get('today') if re.fullmatch(r'20\d\d-\d\d-\d\d',str(data.get('today'))) else ''
  known=q+' '+prior+(' %d %s'%(int(today[:4])+1,today) if today else '')+(' 今年快过完了' if today and int(today[5:7])>10 and not any(NOWYEAR.match(f['text']) for f in facts) else '')
  for turn in range(2):

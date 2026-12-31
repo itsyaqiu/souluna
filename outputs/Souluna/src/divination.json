@@ -1,0 +1,4030 @@
+{
+"small": [
+[
+"大安",
+"Great Peace",
+2,
+"稳稳当当，事情没有大变动，按现在的步子走就好",
+"Steady. Nothing is about to change much, and your current pace is the right one",
+"别急着换做法，把手上的做扎实。东西丢了，先在近处找",
+"Do not rush to change your approach. Do what is in front of you well. If something is missing, look close by first"
+],
+[
+"留连",
+"Lingering",
+-1,
+"拖着、绕着，一时半会儿没有结果，催也催不快",
+"Dragging on. No result for a while, and pushing will not speed it up",
+"先别催，把能准备的备好，给自己定一个最晚等到什么时候的日子。说话留点余地，少惹口角",
+"Stop pushing, get ready what you can, and set yourself a date after which you stop waiting. Go easy with words"
+],
+[
+"速喜",
+"Swift Joy",
+2,
+"来得快，消息和转机往往就在眼前，动作要跟上",
+"Fast. News or an opening tends to be close, so keep up with it",
+"这几天就动手，有消息马上回。来得快的也容易散，趁热定下来",
+"Act in the next few days and answer messages at once. What comes fast can also cool fast, so settle it while it is warm"
+],
+[
+"赤口",
+"Red Mouth",
+-2,
+"容易起争执，话赶话就吵起来，事情坏在一张嘴上",
+"Arguments. One sharp word leads to another, and that is what spoils things",
+"先别在气头上谈。要紧的话写下来再说，钱和约定留好凭据",
+"Do not talk it out while angry. Write the important things down first, and keep records of money and agreements"
+],
+[
+"小吉",
+"Small Luck",
+1,
+"能成，多半有人搭把手，好好商量最管用",
+"It can work out, most likely with a hand from someone, and talking it over is what helps",
+"主动找人商量，把想法说清楚。好处不算大，别要价太高",
+"Go and talk to people, and say plainly what you want. The gain is modest, so do not ask for too much"
+],
+[
+"空亡",
+"Void",
+-2,
+"落空的多，花了力气也不一定有东西留下来",
+"Likely to come to nothing, with little to show for the effort",
+"先别投大钱、大力气。换个方向，或者等条件变了再问",
+"Hold off on big money or effort. Try another direction, or ask again once things have changed"
+]
+],
+"tri": [
+[
+"乾",
+"天",
+"Heaven",
+"帮忙的多半是长辈、上级或正规单位",
+"help tends to come from elders, a boss or an established organization",
+"压力多半来自上级、规矩或长辈",
+"pressure tends to come from a boss, rules or elders"
+],
+[
+"兑",
+"泽",
+"Lake",
+"帮忙的多半是朋友、会说话的人，聚一聚、聊一聊就有进展",
+"help tends to come from friends and good talkers, so meeting up moves things along",
+"麻烦多半出在话没说好，容易拌嘴",
+"trouble tends to come from how things are said, with quarrels likely"
+],
+[
+"离",
+"火",
+"Fire",
+"好消息多半跟文件、证书、发表出来的东西有关",
+"good news tends to involve documents, certificates or published work",
+"要当心文件、合同、手续上的疏漏",
+"watch for slips in documents, contracts and formalities"
+],
+[
+"震",
+"雷",
+"Thunder",
+"动起来才有好事，坐着等不来",
+"good things come from getting moving, not from waiting",
+"容易自己吓自己，虚惊一场的多",
+"false alarms are likely, and worry runs ahead of the facts"
+],
+[
+"巽",
+"风",
+"Wind",
+"慢慢渗透最有用，多跑几趟、多打听，消息就来了",
+"slow and steady works, and asking around brings news",
+"态度摇摆、说法变来变去最耗人",
+"wavering and changing stories are what wear you down"
+],
+[
+"坎",
+"水",
+"Water",
+"帮忙的人多半在暗处，私下沟通比公开谈有用",
+"help tends to work in the background, and a private word does more than a public one",
+"路上有坑，容易低估难度，先探清楚再走",
+"there are pitfalls and the difficulty is easy to underestimate, so test the ground first"
+],
+[
+"艮",
+"山",
+"Mountain",
+"慢，但是稳，守得住的才算自己的",
+"slow but solid, and what you can hold on to is what counts",
+"会卡在半路，有人或有事挡着",
+"it tends to get stuck halfway, with someone or something in the way"
+],
+[
+"坤",
+"地",
+"Earth",
+"帮忙的多半是家里人、女性长辈或踏实的老熟人",
+"help tends to come from family, older women or steady old friends",
+"容易被琐事和人情拖住",
+"small chores and favors owed tend to slow you down"
+]
+],
+"bear": {
+"feed": [
+2,
+"它在帮你，顺着走就有收获",
+"it is working in your favor, so going along with it brings something in"
+],
+"same": [
+1,
+"你和这件事合得来，不费劲",
+"you and the matter are well matched, and it takes little effort"
+],
+"rule": [
+1,
+"你拿得住它，能成，不过要出力，也会慢一点",
+"you have the upper hand, so it can be done, though it takes work and some time"
+],
+"drain": [
+-1,
+"你一直在往里贴，花的力气比得到的多",
+"you keep putting in more than you get out"
+],
+"ruled": [
+-2,
+"它压着你，硬来容易吃亏",
+"it has the upper hand over you, and forcing it tends to cost you"
+]
+},
+"topics": {
+"work": [
+"求谋",
+[
+"不用使多大劲就能谈成",
+"it can come together without much of a push"
+],
+[
+"谋划对路，能如愿",
+"the plan fits and can go the way you want"
+],
+[
+"能成，但会来得慢",
+"it can be done, but slowly"
+],
+[
+"想法多，落地的少",
+"many ideas, few that land"
+],
+[
+"现在去争，容易白忙还惹麻烦",
+"fighting for it now tends to waste effort and cause trouble"
+]
+],
+"study": [
+"求名",
+[
+"用功容易见到成果",
+"effort tends to show results"
+],
+[
+"学得进去，发挥得出来",
+"you take it in and can show what you know"
+],
+[
+"能有成果，但要多熬一阵",
+"results come, but after a longer stretch"
+],
+[
+"花的精力多，见效慢，先看看方法对不对",
+"a lot of energy for slow results, so check the method first"
+],
+[
+"压力太大，容易学不进去，先把目标拆小",
+"the pressure is too high to learn well, so break the goal down"
+]
+],
+"money": [
+"求财",
+[
+"有进账的机会",
+"there is a chance of money coming in"
+],
+[
+"进出顺当，心里踏实",
+"money comes and goes smoothly"
+],
+[
+"能赚到，靠自己出力",
+"you can earn it, by your own work"
+],
+[
+"花出去的比进来的多",
+"more goes out than comes in"
+],
+[
+"这阵子别指望靠它进账，先守住手里的",
+"do not count on this for income now, and protect what you have"
+]
+],
+"love": [
+"婚姻",
+[
+"这段关系对你是滋养，容易往前走",
+"this relationship is good for you and moves forward easily"
+],
+[
+"两边差不多用心，谈得来",
+"both sides put in about the same, and you get along"
+],
+[
+"能往前走，但是慢，多半要你来带节奏",
+"it can move forward, but slowly, and you probably set the pace"
+],
+[
+"你付出得多，容易觉得累",
+"you give more than you get, and it can wear you out"
+],
+[
+"相处起来压力大，勉强往前走会伤到自己",
+"being together is a strain, and forcing it forward hurts you"
+]
+],
+"travel": [
+"出行",
+[
+"出去容易有意外的收获",
+"going tends to bring something you did not expect"
+],
+[
+"路上顺，走得轻松",
+"the way is smooth"
+],
+[
+"可以走，去了多半有收获",
+"you can go, and it tends to pay off"
+],
+[
+"花费会比想的多，先把预算留宽",
+"it costs more than you think, so leave room in the budget"
+],
+[
+"现在动身不太顺，先把没落实的事办好",
+"setting off now is not smooth, so sort out what is still open first"
+]
+],
+"home": [
+"家宅",
+[
+"家里在给你添力气",
+"home gives you strength"
+],
+[
+"家里安稳",
+"home is settled"
+],
+[
+"家里的事你撑得住，也理得顺",
+"you can handle things at home and sort them out"
+],
+[
+"家里花钱花精力的地方多",
+"home takes a lot of money and energy"
+],
+[
+"家里的事压着你，别一个人扛",
+"home weighs on you, so do not carry it alone"
+]
+],
+"people": [
+"谒见",
+[
+"肯帮你的人就在里面，见了面有收获",
+"someone there is willing to help, and meeting pays off"
+],
+[
+"聊得来，见面就热络",
+"you get along as soon as you meet"
+],
+[
+"约得到，话也说得上",
+"you can get the meeting and be heard"
+],
+[
+"见了也不一定有结果，别太费心",
+"meeting may lead nowhere, so do not spend too much on it"
+],
+[
+"对方强势，先别硬碰",
+"the other side is forceful, so do not clash head on"
+]
+],
+"matter": [
+"人事",
+[
+"它在帮你，顺着走就有收获",
+"it is working in your favor, so going along with it brings something in"
+],
+[
+"你和这件事合得来，不费劲",
+"you and the matter are well matched, and it takes little effort"
+],
+[
+"你拿得住它，能成，不过要出力，也会慢一点",
+"you have the upper hand, so it can be done, though it takes work and some time"
+],
+[
+"你一直在往里贴，花的力气比得到的多",
+"you keep putting in more than you get out"
+],
+[
+"它压着你，硬来容易吃亏",
+"it has the upper hand over you, and forcing it tends to cost you"
+]
+]
+},
+"hexa": {
+"乾": [
+"Drive",
+"劲头足，自己发动最要紧，也要懂得收",
+"Full of drive. You are the one who sets it going, and you also need to know when to ease off"
+],
+"坤": [
+"Support",
+"跟着走、托着底，比抢着带头合适",
+"Following and holding things up suits this better than taking the lead"
+],
+"屯": [
+"First Steps",
+"万事开头难，乱是正常的，先理出头绪",
+"Beginnings are hard and messy. Start by sorting out the threads"
+],
+"蒙": [
+"Learning",
+"还没看明白，先请教、先学，别急着下手",
+"You do not see it clearly yet. Ask and learn before you act"
+],
+"需": [
+"Waiting",
+"时候没到，边等边准备，该吃吃该喝喝",
+"Not yet. Prepare while you wait, and look after yourself meanwhile"
+],
+"讼": [
+"Dispute",
+"各说各的理，争下去两边都累，一开始就讲清楚最省事",
+"Everyone has a point and arguing tires both sides. Getting it clear at the start saves the most"
+],
+"师": [
+"Organizing",
+"要把人和事组织起来，靠纪律，不靠一时的劲头",
+"People and tasks need organizing. Discipline does it, not a burst of energy"
+],
+"比": [
+"Closeness",
+"找对的人靠近，早一点表态比观望好",
+"Get close to the right people, and saying so early beats standing by"
+],
+"小畜": [
+"Small Savings",
+"攒得还不够，先做小的，养一养",
+"You have not saved up enough yet. Do the small version and let it grow"
+],
+"履": [
+"Careful Steps",
+"像踩着老虎尾巴走路，守规矩、有分寸就没事",
+"Like walking behind a tiger. Keep to the rules and your manners and you will be fine"
+],
+"泰": [
+"Flow",
+"上下通气，事情顺，趁顺把根基打好",
+"Both sides are talking and things flow. Use the good stretch to build a base"
+],
+"否": [
+"Blocked",
+"两边不通气，说了也白说，先收着，保住自己",
+"The two sides are not getting through to each other. Hold back and protect yourself"
+],
+"同人": [
+"Common Ground",
+"和想法一样的人一起做，公开、坦荡最好",
+"Work with people who want the same thing, openly"
+],
+"大有": [
+"Plenty",
+"手里有东西，好用在明处，别张扬",
+"You have a lot to work with. Use it in the open and do not show off"
+],
+"谦": [
+"Modesty",
+"放低一点，反而走得远",
+"Keep a lower profile and you get further"
+],
+"豫": [
+"Good Mood",
+"气氛热起来了，可以带动大家，别光顾着高兴",
+"The mood is lifting and you can carry people with it, but do not just enjoy it"
+],
+"随": [
+"Going Along",
+"顺着形势走，该歇就歇",
+"Go with how things are moving, and rest when it is time to rest"
+],
+"蛊": [
+"Repair",
+"旧账没清，里面坏了，动手修才会好",
+"Something old was left to rot. It gets better only when you fix it"
+],
+"临": [
+"Coming Closer",
+"机会走近了，亲自到场，多照看",
+"The opening is getting closer. Be there in person and look after it"
+],
+"观": [
+"Watching",
+"先站高一点看清楚，别急着动",
+"Step back and look first, before you move"
+],
+"噬嗑": [
+"Biting Through",
+"中间卡着一根刺，要咬断它才能合上",
+"Something is stuck in the middle, and it has to be bitten through"
+],
+"贲": [
+"Polish",
+"外表好看了，里面也要跟上",
+"It looks good on the outside. The inside has to match"
+],
+"剥": [
+"Wearing Away",
+"一层层在掉，先别扩张，守住底子",
+"It is wearing away layer by layer. Do not expand, protect the base"
+],
+"复": [
+"Return",
+"转回来了，刚冒头，慢慢养",
+"It is turning back, only just. Let it grow slowly"
+],
+"无妄": [
+"Without Pretense",
+"老老实实做，别打歪主意，也别指望意外的好处",
+"Do it honestly, with no tricks, and do not count on a windfall"
+],
+"大畜": [
+"Big Savings",
+"先囤本事、囤资源，攒够了再用",
+"Store up skills and resources, and use them when there is enough"
+],
+"颐": [
+"Nourishment",
+"看你把什么吃进去、说出来，先把自己养好",
+"It is about what you take in and what you say. Look after yourself first"
+],
+"大过": [
+"Overload",
+"担子太重，梁都压弯了，要减负或加支撑",
+"The load is too heavy and the beam is bending. Take weight off or add support"
+],
+"坎": [
+"Rough Water",
+"一坑接一坑，稳住心，一步一步过",
+"One pit after another. Stay steady and cross one step at a time"
+],
+"离": [
+"Clarity",
+"看得清、照得亮，也要有东西可以依附",
+"You see clearly and light things up, but a flame needs something to hold on to"
+],
+"咸": [
+"Mutual Pull",
+"两边有感应，虚心听对方的，自然就近了",
+"There is a pull both ways. Listen openly and you grow closer"
+],
+"恒": [
+"Staying Power",
+"贵在长久，别三天两头换方向",
+"Lasting is the point. Do not change direction every few days"
+],
+"遯": [
+"Stepping Back",
+"退一步不丢人，拉开距离更好办",
+"Stepping back is no shame, and some distance makes it easier"
+],
+"大壮": [
+"Full Strength",
+"力气很大，越是这样越别蛮干",
+"You have a lot of strength, which is exactly when not to bulldoze"
+],
+"晋": [
+"Moving Up",
+"太阳出来了，往上走，把长处亮出来",
+"The sun is up and you are rising. Show what you are good at"
+],
+"明夷": [
+"Dimmed Light",
+"光被盖住了，心里明白，嘴上收着",
+"The light is covered. Know it inside and keep it to yourself"
+],
+"家人": [
+"Household",
+"先把自家人和分工理顺，说话算话",
+"Sort out your own people and who does what, and keep your word"
+],
+"睽": [
+"At Odds",
+"看法不一样，大事谈不拢，小事还能一起做",
+"You see things differently. The big things will not be agreed, but small ones can still be done together"
+],
+"蹇": [
+"Hard Going",
+"前面是坎后面是山，先停下，找人帮忙",
+"Water ahead and a mountain behind. Stop, and find help"
+],
+"解": [
+"Release",
+"绷着的松开了，该放的放，该办的早办",
+"The tension lets go. Drop what can be dropped and do the rest early"
+],
+"损": [
+"Letting Go",
+"先舍一点，少一点反而好",
+"Give something up first. Less turns out better"
+],
+"益": [
+"Gain",
+"有添头，看到好的就学，有错就改，趁势往前",
+"Something is being added. Learn from what works, fix what does not, and move while you can"
+],
+"夬": [
+"Decision",
+"该摊牌了，说清楚、别动粗",
+"Time to decide. Say it plainly, without a fight"
+],
+"姤": [
+"Chance Meeting",
+"突然碰上的，新鲜，但别急着定",
+"It came out of nowhere and feels fresh, but do not commit in a hurry"
+],
+"萃": [
+"Gathering",
+"人和东西都聚过来了，也要防着出乱子",
+"People and things are coming together. Plan for something going wrong"
+],
+"升": [
+"Growing Up",
+"像苗往上长，一点一点来，别嫌慢",
+"Like a seedling growing, bit by bit. Do not mind the pace"
+],
+"困": [
+"Boxed In",
+"水漏光了，手头紧、话没人信，咬住自己要的那件事",
+"The lake has run dry. Resources are short and words carry little weight. Hold on to the one thing you want"
+],
+"井": [
+"The Well",
+"底子一直在，要常打理，才能一直有水",
+"The source is always there, but it needs upkeep to keep giving"
+],
+"革": [
+"Renewal",
+"旧办法走到头了，该换就换，挑准时候",
+"The old way has run its course. Change it, and choose the moment well"
+],
+"鼎": [
+"New Order",
+"旧的倒掉，端上新的，位子要摆正",
+"Out with the old and in with the new. Put things in their proper place"
+],
+"震": [
+"Shake-up",
+"吓一跳，回过神来反而更清醒",
+"A jolt. Once it passes you are more awake than before"
+],
+"艮": [
+"Stillness",
+"该停就停，管好自己这一块",
+"Stop when it is time to stop, and mind your own part"
+],
+"渐": [
+"Step by Step",
+"像树在山上慢慢长，按顺序来最稳",
+"Like a tree growing on a hill. Taking it in order is the steadiest way"
+],
+"归妹": [
+"Out of Order",
+"顺序有点乱，开头太急，要看长远",
+"The order is a little off and it started too fast. Think long term"
+],
+"丰": [
+"Peak",
+"最热闹的时候，趁亮把事办了",
+"The busiest, brightest moment. Get it done while the light is good"
+],
+"旅": [
+"On the Road",
+"人在路上，别把临时的当长久，守规矩、少惹事",
+"You are in transit. Do not treat the temporary as permanent, and keep out of trouble"
+],
+"巽": [
+"Gentle Wind",
+"像风一样慢慢吹进去，反复讲，别硬推",
+"Like wind working its way in. Say it more than once and do not shove"
+],
+"兑": [
+"Open Talk",
+"高高兴兴聊开，互相学，别光说好听的",
+"Talk it over in good spirits and learn from each other, beyond the pleasant words"
+],
+"涣": [
+"Scattering",
+"散开了，要有一件事把人心重新聚起来",
+"Things have scattered, and it takes one shared thing to bring people back together"
+],
+"节": [
+"Limits",
+"定个度，花钱、时间都设上限，太苛刻也不行",
+"Set limits on money and time, but not so tight that they hurt"
+],
+"中孚": [
+"Good Faith",
+"说到做到，对方感觉得到",
+"Do what you say. The other person can feel it"
+],
+"小过": [
+"Small Steps",
+"小事可以多做一点，大事先放放",
+"Do a little extra on small things and leave the big one for now"
+],
+"既济": [
+"Done, for Now",
+"差不多成了，越到这时候越要防着松劲",
+"Nearly done, which is exactly when to guard against slacking off"
+],
+"未济": [
+"Not Yet",
+"还差一口气，分清先后，别在最后一步湿了尾巴",
+"One last stretch to go. Get the order right and do not slip at the final step"
+]
+},
+"qm": {
+"gate": {
+"开门": [
+"Open Gate",
+2,
+"门是开着的，适合开始、公开谈、往外走",
+"the door is open: good for starting, talking openly and heading out"
+],
+"休门": [
+"Rest Gate",
+2,
+"不赶不急，适合见人、求助、把关系处好",
+"unhurried: good for meeting people, asking for help and mending relationships"
+],
+"生门": [
+"Life Gate",
+2,
+"有生发的劲，适合求财、做能长起来的事",
+"things can grow: good for earning and for anything you build up"
+],
+"伤门": [
+"Harm Gate",
+-1,
+"带着冲劲，也容易碰伤，只适合讨债、争取该拿回来的",
+"forceful and easily bruising, only good for claiming what you are owed"
+],
+"杜门": [
+"Shut Gate",
+-1,
+"门关着，消息不通，适合躲清静、保密、闷头准备",
+"closed, with little news getting through: good for privacy and quiet preparation"
+],
+"景门": [
+"View Gate",
+0,
+"热闹、好看，适合递方案、发表、面谈，实际好处要打个折",
+"bright and showy: good for proposals, publishing and interviews, with less behind it than it looks"
+],
+"死门": [
+"Still Gate",
+-2,
+"动不了，适合了结旧事，不适合开新头",
+"nothing moves: good for closing old matters, not for starting new ones"
+],
+"惊门": [
+"Alarm Gate",
+-1,
+"容易虚惊、口角，话要核实了再信",
+"false alarms and arguments are likely, so check what you hear"
+]
+},
+"star": {
+"天蓬": [
+"Canopy Star",
+-2,
+"胆子大、风险也大，守得住比冲出去好",
+"bold and risky, and holding ground beats charging out"
+],
+"天芮": [
+"Grass Star",
+-2,
+"有毛病要先治，适合求教、结交，不适合大动作",
+"something needs fixing first: good for learning and making friends, not for big moves"
+],
+"天冲": [
+"Rush Star",
+1,
+"说干就干，快，但是毛躁",
+"quick to act, and a little rash"
+],
+"天辅": [
+"Aid Star",
+2,
+"有人教、有人扶，读书、求职、谈事都合适",
+"someone teaches and supports you: good for study, work and negotiations"
+],
+"天禽": [
+"Center Star",
+2,
+"坐在正中，四面都照应得到，稳",
+"sits in the middle and looks after every side, steady"
+],
+"天心": [
+"Heart Star",
+2,
+"有主意、有办法，适合拿决定、找专业的人",
+"clear plans and know-how: good for decisions and for finding an expert"
+],
+"天柱": [
+"Pillar Star",
+-1,
+"适合守和练，话多容易惹事",
+"good for holding on and practicing, while too much talk causes trouble"
+],
+"天任": [
+"Bearing Star",
+1,
+"踏实肯扛，慢慢来能成",
+"solid and willing to carry the load, and it works out slowly"
+],
+"天英": [
+"Bright Star",
+-1,
+"亮眼但是急躁，适合露脸、递材料，不适合求稳",
+"eye-catching but impatient: good for being seen and handing things in, not for steadiness"
+]
+},
+"god": {
+"值符": [
+"Chief",
+2,
+"上头有人照应，名正言顺",
+"someone senior has your back, and it is all aboveboard"
+],
+"螣蛇": [
+"Snake",
+-1,
+"虚的多，绕来绕去，容易想太多",
+"more smoke than fire, going round in circles, easy to overthink"
+],
+"太阴": [
+"Moon",
+1,
+"暗中有帮手，适合私下商量、慢慢筹划",
+"quiet help: good for private talks and careful planning"
+],
+"六合": [
+"Harmony",
+1,
+"人和，适合合作、撮合、谈条件",
+"people get along: good for cooperation and making a deal"
+],
+"白虎": [
+"Tiger",
+-2,
+"硬碰硬，压力大，做事别太冲",
+"a head-on clash and a lot of pressure, so do not come in too hard"
+],
+"玄武": [
+"Tortoise",
+-1,
+"有没说明白的地方，账目和说法都要核对",
+"something is not being said, so check the numbers and the story"
+],
+"九地": [
+"Earth Below",
+0,
+"慢、稳、藏得住，适合守和攒",
+"slow, steady and hidden: good for holding and saving up"
+],
+"九天": [
+"Sky Above",
+1,
+"往高处、远处走，适合放手去做、公开宣布",
+"up and out: good for going all in and announcing it"
+]
+},
+"sign": {
+"dragon": [
+"Dragon Looks Back",
+3,
+"少见的好格局，出力就有回应",
+"a rare good pattern: effort gets an answer",
+"青龙返首",
+"YB"
+],
+"bird": [
+"Bird Finds Its Nest",
+3,
+"少见的好格局，不用使蛮劲就能落到实处",
+"a rare good pattern: it lands without force",
+"飞鸟跌穴",
+"YB"
+],
+"flee": [
+"Dragon Runs Off",
+-2,
+"容易走掉、散掉，自己这边先扛不住",
+"things tend to slip away, and your side gives first",
+"青龙逃走",
+"TZ"
+],
+"wild": [
+"Tiger on the Loose",
+-2,
+"来势凶，容易伤财伤和气",
+"it comes on strong and can cost money and goodwill",
+"白虎猖狂",
+"TZ"
+],
+"coil": [
+"Snake Coils Up",
+-2,
+"心里乱，文件和消息上容易出岔子",
+"a troubled mind, with slips in paperwork or messages",
+"螣蛇夭矫",
+"YB"
+],
+"river": [
+"Sparrow Hits the River",
+-2,
+"话和文件容易石沉大海",
+"words and documents tend to sink without a reply",
+"朱雀投江",
+"YB"
+],
+"heat": [
+"Fire Enters Metal",
+-1,
+"对方那股劲在退，先别追",
+"the opposing push is easing, so do not chase",
+"荧入太白",
+"YB"
+],
+"frost": [
+"Metal Enters Fire",
+-1,
+"麻烦容易找上门，先防着",
+"trouble tends to come to you, so be ready",
+"太白入荧",
+"TZ"
+],
+"block": [
+"Great Block",
+-2,
+"路堵得严实，换条路比硬闯好",
+"the way is firmly blocked, and another road beats forcing it",
+"大格",
+"TZ"
+],
+"knot": [
+"Upper Block",
+-2,
+"前后都有阻，进退不太由自己",
+"held up front and back, with little room to move",
+"上格",
+"YB"
+],
+"cut": [
+"Punishing Block",
+-2,
+"容易两败俱伤，先别硬碰",
+"both sides tend to get hurt, so do not clash",
+"刑格",
+"YB"
+],
+"still": [
+"Everything in Place",
+-1,
+"全盘都没动，事情停在原地，适合守和收拾，不适合推",
+"nothing has moved: good for holding and tidying up, not for pushing",
+"伏吟",
+"YB"
+],
+"against": [
+"Everything Reversed",
+-1,
+"全盘对冲，来得快变得也快，容易反复",
+"everything faces its opposite: fast, changeable and likely to go back and forth",
+"反吟",
+"YB"
+],
+"clash": [
+"Mismatched Hour",
+-1,
+"时机有点拧，劲使不上，缓一缓再办",
+"the timing is off and effort does not take, so give it a little while",
+"五不遇时",
+"YB"
+],
+"press": [
+"Gate Under Strain",
+-1,
+"好处要打折，难处会加重",
+"good points count for less and hard ones for more",
+"门迫",
+"YB"
+]
+},
+"use": {
+"money": [
+"Life Gate",
+0,
+"求财看生门",
+"for money, the old rule looks at the Life Gate"
+],
+"travel": [
+"Open Gate",
+0,
+"出远门看开门",
+"for going far, the old rule looks at the Open Gate"
+],
+"people": [
+"Rest Gate",
+0,
+"见人求人看休门",
+"for meeting or asking people, the old rule looks at the Rest Gate"
+]
+}
+},
+"rows": [
+{
+"id": "cast.small.1",
+"domain": "cast",
+"category": "小六壬",
+"school": "公版典籍 / Public-domain classic",
+"title": "大安·小六壬",
+"title_en": "Great Peace, Xiao Liu Ren",
+"text": "大安·小六壬｜稳稳当当，事情没有大变动，按现在的步子走就好。别急着换做法，把手上的做扎实。东西丢了，先在近处找。原文：「大安事事昌，求谋在神方，失物去不远，宅舍保安康」",
+"text_en": "Great Peace, Xiao Liu Ren | Steady. Nothing is about to change much, and your current pace is the right one. Do not rush to change your approach. Do what is in front of you well. If something is missing, look close by first.",
+"quote": "大安事事昌，求谋在神方，失物去不远，宅舍保安康",
+"refs": [
+"YX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/玉匣記"
+],
+"aliases": [
+"大安",
+"小六壬"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.small.2",
+"domain": "cast",
+"category": "小六壬",
+"school": "公版典籍 / Public-domain classic",
+"title": "留连·小六壬",
+"title_en": "Lingering, Xiao Liu Ren",
+"text": "留连·小六壬｜拖着、绕着，一时半会儿没有结果，催也催不快。先别催，把能准备的备好，给自己定一个最晚等到什么时候的日子。说话留点余地，少惹口角。原文：「留连事难成，求谋日示明，官事只宜缓，去者未回程」",
+"text_en": "Lingering, Xiao Liu Ren | Dragging on. No result for a while, and pushing will not speed it up. Stop pushing, get ready what you can, and set yourself a date after which you stop waiting. Go easy with words.",
+"quote": "留连事难成，求谋日示明，官事只宜缓，去者未回程",
+"refs": [
+"YX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/玉匣記"
+],
+"aliases": [
+"留连",
+"小六壬"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.small.3",
+"domain": "cast",
+"category": "小六壬",
+"school": "公版典籍 / Public-domain classic",
+"title": "速喜·小六壬",
+"title_en": "Swift Joy, Xiao Liu Ren",
+"text": "速喜·小六壬｜来得快，消息和转机往往就在眼前，动作要跟上。这几天就动手，有消息马上回。来得快的也容易散，趁热定下来。原文：「速喜喜来临，求财向南行」",
+"text_en": "Swift Joy, Xiao Liu Ren | Fast. News or an opening tends to be close, so keep up with it. Act in the next few days and answer messages at once. What comes fast can also cool fast, so settle it while it is warm.",
+"quote": "速喜喜来临，求财向南行",
+"refs": [
+"YX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/玉匣記"
+],
+"aliases": [
+"速喜",
+"小六壬"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.small.4",
+"domain": "cast",
+"category": "小六壬",
+"school": "公版典籍 / Public-domain classic",
+"title": "赤口·小六壬",
+"title_en": "Red Mouth, Xiao Liu Ren",
+"text": "赤口·小六壬｜容易起争执，话赶话就吵起来，事情坏在一张嘴上。先别在气头上谈。要紧的话写下来再说，钱和约定留好凭据。原文：「赤日主口舌，官非切要防，失物急去寻，行人有惊慌」",
+"text_en": "Red Mouth, Xiao Liu Ren | Arguments. One sharp word leads to another, and that is what spoils things. Do not talk it out while angry. Write the important things down first, and keep records of money and agreements.",
+"quote": "赤日主口舌，官非切要防，失物急去寻，行人有惊慌",
+"refs": [
+"YX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/玉匣記"
+],
+"aliases": [
+"赤口",
+"小六壬"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.small.5",
+"domain": "cast",
+"category": "小六壬",
+"school": "公版典籍 / Public-domain classic",
+"title": "小吉·小六壬",
+"title_en": "Small Luck, Xiao Liu Ren",
+"text": "小吉·小六壬｜能成，多半有人搭把手，好好商量最管用。主动找人商量，把想法说清楚。好处不算大，别要价太高。原文：「小吉最吉昌，路上好商量，阴人来报喜」",
+"text_en": "Small Luck, Xiao Liu Ren | It can work out, most likely with a hand from someone, and talking it over is what helps. Go and talk to people, and say plainly what you want. The gain is modest, so do not ask for too much.",
+"quote": "小吉最吉昌，路上好商量，阴人来报喜",
+"refs": [
+"YX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/玉匣記"
+],
+"aliases": [
+"小吉",
+"小六壬"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.small.6",
+"domain": "cast",
+"category": "小六壬",
+"school": "公版典籍 / Public-domain classic",
+"title": "空亡·小六壬",
+"title_en": "Void, Xiao Liu Ren",
+"text": "空亡·小六壬｜落空的多，花了力气也不一定有东西留下来。先别投大钱、大力气。换个方向，或者等条件变了再问。原文：「空亡事不长，阴人小乖张，求财无利益」",
+"text_en": "Void, Xiao Liu Ren | Likely to come to nothing, with little to show for the effort. Hold off on big money or effort. Try another direction, or ask again once things have changed.",
+"quote": "空亡事不长，阴人小乖张，求财无利益",
+"refs": [
+"YX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/玉匣記"
+],
+"aliases": [
+"空亡",
+"小六壬"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.trigram.heaven",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "乾卦（天）生体与克体",
+"title_en": "Heaven helping or pressing you",
+"text": "乾卦（天）生体与克体｜来帮你时：帮忙的多半是长辈、上级或正规单位。压着你时：压力多半来自上级、规矩或长辈。原文：「乾卦生体，则主公门中有喜益，或功名上有喜……乾卦克体，主有公事之忧」",
+"text_en": "Heaven helping or pressing you | When it helps: help tends to come from elders, a boss or an established organization. When it presses: pressure tends to come from a boss, rules or elders.",
+"quote": "乾卦生体，则主公门中有喜益，或功名上有喜……乾卦克体，主有公事之忧",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"乾卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.trigram.lake",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "兑卦（泽）生体与克体",
+"title_en": "Lake helping or pressing you",
+"text": "兑卦（泽）生体与克体｜来帮你时：帮忙的多半是朋友、会说话的人，聚一聚、聊一聊就有进展。压着你时：麻烦多半出在话没说好，容易拌嘴。原文：「兑卦生体，有西方之财，或喜悦事……兑卦克体，不利西方，主口舌事之纷争」",
+"text_en": "Lake helping or pressing you | When it helps: help tends to come from friends and good talkers, so meeting up moves things along. When it presses: trouble tends to come from how things are said, with quarrels likely.",
+"quote": "兑卦生体，有西方之财，或喜悦事……兑卦克体，不利西方，主口舌事之纷争",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"兑卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.trigram.fire",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "离卦（火）生体与克体",
+"title_en": "Fire helping or pressing you",
+"text": "离卦（火）生体与克体｜来帮你时：好消息多半跟文件、证书、发表出来的东西有关。压着你时：要当心文件、合同、手续上的疏漏。原文：「离卦生体，主有南方之财，或有文书之喜……离卦克体，主文书之忧」",
+"text_en": "Fire helping or pressing you | When it helps: good news tends to involve documents, certificates or published work. When it presses: watch for slips in documents, contracts and formalities.",
+"quote": "离卦生体，主有南方之财，或有文书之喜……离卦克体，主文书之忧",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"离卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.trigram.thunder",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "震卦（雷）生体与克体",
+"title_en": "Thunder helping or pressing you",
+"text": "震卦（雷）生体与克体｜来帮你时：动起来才有好事，坐着等不来。压着你时：容易自己吓自己，虚惊一场的多。原文：「震卦生体，则主山林之益，或因山林得财，或进东方之财，或因动中有喜……震卦克体，主有虚惊，常多恐惧」",
+"text_en": "Thunder helping or pressing you | When it helps: good things come from getting moving, not from waiting. When it presses: false alarms are likely, and worry runs ahead of the facts.",
+"quote": "震卦生体，则主山林之益，或因山林得财，或进东方之财，或因动中有喜……震卦克体，主有虚惊，常多恐惧",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"震卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.trigram.wind",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "巽卦（风）生体与克体",
+"title_en": "Wind helping or pressing you",
+"text": "巽卦（风）生体与克体｜来帮你时：慢慢渗透最有用，多跑几趟、多打听，消息就来了。压着你时：态度摇摆、说法变来变去最耗人。原文：「巽卦生体，亦主山林之益，或因山林得财，或于东南得财……巽卦克体，亦有草木姓人相害，或于山林上生忧」",
+"text_en": "Wind helping or pressing you | When it helps: slow and steady works, and asking around brings news. When it presses: wavering and changing stories are what wear you down.",
+"quote": "巽卦生体，亦主山林之益，或因山林得财，或于东南得财……巽卦克体，亦有草木姓人相害，或于山林上生忧",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"巽卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.trigram.water",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "坎卦（水）生体与克体",
+"title_en": "Water helping or pressing you",
+"text": "坎卦（水）生体与克体｜来帮你时：帮忙的人多半在暗处，私下沟通比公开谈有用。压着你时：路上有坑，容易低估难度，先探清楚再走。原文：「坎卦生体，有北方之喜，或受北方之财……坎卦克体，主有险陷之事」",
+"text_en": "Water helping or pressing you | When it helps: help tends to work in the background, and a private word does more than a public one. When it presses: there are pitfalls and the difficulty is easy to underestimate, so test the ground first.",
+"quote": "坎卦生体，有北方之喜，或受北方之财……坎卦克体，主有险陷之事",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"坎卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.trigram.mountain",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "艮卦（山）生体与克体",
+"title_en": "Mountain helping or pressing you",
+"text": "艮卦（山）生体与克体｜来帮你时：慢，但是稳，守得住的才算自己的。压着你时：会卡在半路，有人或有事挡着。原文：「艮卦生体，有东北方之财，或山田之喜……艮卦克体，诸事多违，百谋中阻」",
+"text_en": "Mountain helping or pressing you | When it helps: slow but solid, and what you can hold on to is what counts. When it presses: it tends to get stuck halfway, with someone or something in the way.",
+"quote": "艮卦生体，有东北方之财，或山田之喜……艮卦克体，诸事多违，百谋中阻",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"艮卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.trigram.earth",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "坤卦（地）生体与克体",
+"title_en": "Earth helping or pressing you",
+"text": "坤卦（地）生体与克体｜来帮你时：帮忙的多半是家里人、女性长辈或踏实的老熟人。压着你时：容易被琐事和人情拖住。原文：「坤卦生体，主有田土之喜，或有田土进财，或得乡人之益……坤卦克体，主有田土之忧」",
+"text_en": "Earth helping or pressing you | When it helps: help tends to come from family, older women or steady old friends. When it presses: small chores and favors owed tend to slow you down.",
+"quote": "坤卦生体，主有田土之喜，或有田土进财，或得乡人之益……坤卦克体，主有田土之忧",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"坤卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.bearing.feed",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "用生体",
+"title_en": "The matter helps you",
+"text": "用生体｜它在帮你，顺着走就有收获。原文：「用生体，有进益之喜」",
+"text_en": "The matter helps you | It is working in your favor, so going along with it brings something in.",
+"quote": "用生体，有进益之喜",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"体用"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.bearing.same",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "体用比和",
+"title_en": "You and the matter match",
+"text": "体用比和｜你和这件事合得来，不费劲。原文：「体用比和，则百事顺遂」",
+"text_en": "You and the matter match | You and the matter are well matched, and it takes little effort.",
+"quote": "体用比和，则百事顺遂",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"体用"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.bearing.rule",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "体克用",
+"title_en": "You have the upper hand",
+"text": "体克用｜你拿得住它，能成，不过要出力，也会慢一点。原文：「体克用，诸事吉」",
+"text_en": "You have the upper hand | You have the upper hand, so it can be done, though it takes work and some time.",
+"quote": "体克用，诸事吉",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"体用"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.bearing.drain",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "体生用",
+"title_en": "You keep giving",
+"text": "体生用｜你一直在往里贴，花的力气比得到的多。原文：「体生用，有耗失之患」",
+"text_en": "You keep giving | You keep putting in more than you get out.",
+"quote": "体生用，有耗失之患",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"体用"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.bearing.ruled",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "用克体",
+"title_en": "The matter presses you",
+"text": "用克体｜它压着你，硬来容易吃亏。原文：「用克体，诸事凶」",
+"text_en": "The matter presses you | It has the upper hand over you, and forcing it tends to cost you.",
+"quote": "用克体，诸事凶",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"体用"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.topic.work",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "占求谋·体用五种情形",
+"title_en": "Plans and work, five cases",
+"text": "占求谋·体用五种情形｜用生体：不用使多大劲就能谈成；比和：谋划对路，能如愿；体克用：能成，但会来得慢；体生用：想法多，落地的少；用克体：现在去争，容易白忙还惹麻烦。原文：「占求谋，以体为主，用为所谋之事」",
+"text_en": "Plans and work, five cases | It helps you: it can come together without much of a push; you match: the plan fits and can go the way you want; upper hand: it can be done, but slowly; you give: many ideas, few that land; it presses: fighting for it now tends to waste effort and cause trouble.",
+"quote": "占求谋，以体为主，用为所谋之事",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"占求谋"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.topic.study",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "占求名·体用五种情形",
+"title_en": "Study and recognition, five cases",
+"text": "占求名·体用五种情形｜用生体：用功容易见到成果；比和：学得进去，发挥得出来；体克用：能有成果，但要多熬一阵；体生用：花的精力多，见效慢，先看看方法对不对；用克体：压力太大，容易学不进去，先把目标拆小。原文：「凡占求名，以体为主，用为名」",
+"text_en": "Study and recognition, five cases | It helps you: effort tends to show results; you match: you take it in and can show what you know; upper hand: results come, but after a longer stretch; you give: a lot of energy for slow results, so check the method first; it presses: the pressure is too high to learn well, so break the goal down.",
+"quote": "凡占求名，以体为主，用为名",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"占求名"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.topic.money",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "占求财·体用五种情形",
+"title_en": "Money, five cases",
+"text": "占求财·体用五种情形｜用生体：有进账的机会；比和：进出顺当，心里踏实；体克用：能赚到，靠自己出力；体生用：花出去的比进来的多；用克体：这阵子别指望靠它进账，先守住手里的。原文：「占求财，以体为主，以用为财」",
+"text_en": "Money, five cases | It helps you: there is a chance of money coming in; you match: money comes and goes smoothly; upper hand: you can earn it, by your own work; you give: more goes out than comes in; it presses: do not count on this for income now, and protect what you have.",
+"quote": "占求财，以体为主，以用为财",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"占求财"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.topic.love",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "占婚姻·体用五种情形",
+"title_en": "Love and marriage, five cases",
+"text": "占婚姻·体用五种情形｜用生体：这段关系对你是滋养，容易往前走；比和：两边差不多用心，谈得来；体克用：能往前走，但是慢，多半要你来带节奏；体生用：你付出得多，容易觉得累；用克体：相处起来压力大，勉强往前走会伤到自己。原文：「占婚姻以体为主，用为婚姻」",
+"text_en": "Love and marriage, five cases | It helps you: this relationship is good for you and moves forward easily; you match: both sides put in about the same, and you get along; upper hand: it can move forward, but slowly, and you probably set the pace; you give: you give more than you get, and it can wear you out; it presses: being together is a strain, and forcing it forward hurts you.",
+"quote": "占婚姻以体为主，用为婚姻",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"占婚姻"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.topic.travel",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "占出行·体用五种情形",
+"title_en": "Travel, five cases",
+"text": "占出行·体用五种情形｜用生体：出去容易有意外的收获；比和：路上顺，走得轻松；体克用：可以走，去了多半有收获；体生用：花费会比想的多，先把预算留宽；用克体：现在动身不太顺，先把没落实的事办好。原文：「占出行，以体为主，用为所行之应」",
+"text_en": "Travel, five cases | It helps you: going tends to bring something you did not expect; you match: the way is smooth; upper hand: you can go, and it tends to pay off; you give: it costs more than you think, so leave room in the budget; it presses: setting off now is not smooth, so sort out what is still open first.",
+"quote": "占出行，以体为主，用为所行之应",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"占出行"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.topic.home",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "占家宅·体用五种情形",
+"title_en": "Home, five cases",
+"text": "占家宅·体用五种情形｜用生体：家里在给你添力气；比和：家里安稳；体克用：家里的事你撑得住，也理得顺；体生用：家里花钱花精力的地方多；用克体：家里的事压着你，别一个人扛。原文：「凡占家宅，以体为主，用为家宅」",
+"text_en": "Home, five cases | It helps you: home gives you strength; you match: home is settled; upper hand: you can handle things at home and sort them out; you give: home takes a lot of money and energy; it presses: home weighs on you, so do not carry it alone.",
+"quote": "凡占家宅，以体为主，用为家宅",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"占家宅"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.topic.people",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "占谒见·体用五种情形",
+"title_en": "Meeting people, five cases",
+"text": "占谒见·体用五种情形｜用生体：肯帮你的人就在里面，见了面有收获；比和：聊得来，见面就热络；体克用：约得到，话也说得上；体生用：见了也不一定有结果，别太费心；用克体：对方强势，先别硬碰。原文：「占谒见，以体为主，用为所见之人」",
+"text_en": "Meeting people, five cases | It helps you: someone there is willing to help, and meeting pays off; you match: you get along as soon as you meet; upper hand: you can get the meeting and be heard; you give: meeting may lead nowhere, so do not spend too much on it; it presses: the other side is forceful, so do not clash head on.",
+"quote": "占谒见，以体为主，用为所见之人",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"占谒见"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.topic.matter",
+"domain": "cast",
+"category": "梅花易数",
+"school": "公版典籍 / Public-domain classic",
+"title": "占人事·体用五种情形",
+"title_en": "Any matter, five cases",
+"text": "占人事·体用五种情形｜用生体：它在帮你，顺着走就有收获；比和：你和这件事合得来，不费劲；体克用：你拿得住它，能成，不过要出力，也会慢一点；体生用：你一直在往里贴，花的力气比得到的多；用克体：它压着你，硬来容易吃亏。原文：「人事之占，详观体用。体卦为主，用卦为宾」",
+"text_en": "Any matter, five cases | It helps you: it is working in your favor, so going along with it brings something in; you match: you and the matter are well matched, and it takes little effort; upper hand: you have the upper hand, so it can be done, though it takes work and some time; you give: you keep putting in more than you get out; it presses: it has the upper hand over you, and forcing it tends to cost you.",
+"quote": "人事之占，详观体用。体卦为主，用卦为宾",
+"refs": [
+"MH2"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/梅花易數/卷二"
+],
+"aliases": [
+"占人事"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.01",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "乾卦",
+"title_en": "Hexagram 1, Drive",
+"text": "乾卦｜劲头足，自己发动最要紧，也要懂得收。原文：「天行健，君子以自强不息」",
+"text_en": "Hexagram 1, Drive | Full of drive. You are the one who sets it going, and you also need to know when to ease off.",
+"quote": "天行健，君子以自强不息",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"乾",
+"第1卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.02",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "坤卦",
+"title_en": "Hexagram 2, Support",
+"text": "坤卦｜跟着走、托着底，比抢着带头合适。原文：「地势坤，君子以厚德载物」",
+"text_en": "Hexagram 2, Support | Following and holding things up suits this better than taking the lead.",
+"quote": "地势坤，君子以厚德载物",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"坤",
+"第2卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.03",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "屯卦",
+"title_en": "Hexagram 3, First Steps",
+"text": "屯卦｜万事开头难，乱是正常的，先理出头绪。原文：「云雷，屯；君子以经纶」",
+"text_en": "Hexagram 3, First Steps | Beginnings are hard and messy. Start by sorting out the threads.",
+"quote": "云雷，屯；君子以经纶",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"屯",
+"第3卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.04",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "蒙卦",
+"title_en": "Hexagram 4, Learning",
+"text": "蒙卦｜还没看明白，先请教、先学，别急着下手。原文：「山下出泉，蒙；君子以果行育德」",
+"text_en": "Hexagram 4, Learning | You do not see it clearly yet. Ask and learn before you act.",
+"quote": "山下出泉，蒙；君子以果行育德",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"蒙",
+"第4卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.05",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "需卦",
+"title_en": "Hexagram 5, Waiting",
+"text": "需卦｜时候没到，边等边准备，该吃吃该喝喝。原文：「云上于天，需；君子以饮食宴乐」",
+"text_en": "Hexagram 5, Waiting | Not yet. Prepare while you wait, and look after yourself meanwhile.",
+"quote": "云上于天，需；君子以饮食宴乐",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"需",
+"第5卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.06",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "讼卦",
+"title_en": "Hexagram 6, Dispute",
+"text": "讼卦｜各说各的理，争下去两边都累，一开始就讲清楚最省事。原文：「天与水违行，讼；君子以作事谋始」",
+"text_en": "Hexagram 6, Dispute | Everyone has a point and arguing tires both sides. Getting it clear at the start saves the most.",
+"quote": "天与水违行，讼；君子以作事谋始",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"讼",
+"第6卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.07",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "师卦",
+"title_en": "Hexagram 7, Organizing",
+"text": "师卦｜要把人和事组织起来，靠纪律，不靠一时的劲头。原文：「地中有水，师；君子以容民畜众」",
+"text_en": "Hexagram 7, Organizing | People and tasks need organizing. Discipline does it, not a burst of energy.",
+"quote": "地中有水，师；君子以容民畜众",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"师",
+"第7卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.08",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "比卦",
+"title_en": "Hexagram 8, Closeness",
+"text": "比卦｜找对的人靠近，早一点表态比观望好。原文：「地上有水，比；先王以建万国，亲诸侯」",
+"text_en": "Hexagram 8, Closeness | Get close to the right people, and saying so early beats standing by.",
+"quote": "地上有水，比；先王以建万国，亲诸侯",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"比",
+"第8卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.09",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "小畜卦",
+"title_en": "Hexagram 9, Small Savings",
+"text": "小畜卦｜攒得还不够，先做小的，养一养。原文：「风行天上，小畜；君子以懿文德」",
+"text_en": "Hexagram 9, Small Savings | You have not saved up enough yet. Do the small version and let it grow.",
+"quote": "风行天上，小畜；君子以懿文德",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"小畜",
+"第9卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.10",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "履卦",
+"title_en": "Hexagram 10, Careful Steps",
+"text": "履卦｜像踩着老虎尾巴走路，守规矩、有分寸就没事。原文：「上天下泽，履；君子以辨上下，定民志」",
+"text_en": "Hexagram 10, Careful Steps | Like walking behind a tiger. Keep to the rules and your manners and you will be fine.",
+"quote": "上天下泽，履；君子以辨上下，定民志",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"履",
+"第10卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.11",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "泰卦",
+"title_en": "Hexagram 11, Flow",
+"text": "泰卦｜上下通气，事情顺，趁顺把根基打好。原文：「天地交，泰；后以财成天地之道，辅相天地之宜，以左右民」",
+"text_en": "Hexagram 11, Flow | Both sides are talking and things flow. Use the good stretch to build a base.",
+"quote": "天地交，泰；后以财成天地之道，辅相天地之宜，以左右民",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"泰",
+"第11卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.12",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "否卦",
+"title_en": "Hexagram 12, Blocked",
+"text": "否卦｜两边不通气，说了也白说，先收着，保住自己。原文：「天地不交，否；君子以俭德辟难，不可荣以禄」",
+"text_en": "Hexagram 12, Blocked | The two sides are not getting through to each other. Hold back and protect yourself.",
+"quote": "天地不交，否；君子以俭德辟难，不可荣以禄",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"否",
+"第12卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.13",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "同人卦",
+"title_en": "Hexagram 13, Common Ground",
+"text": "同人卦｜和想法一样的人一起做，公开、坦荡最好。原文：「天与火，同人；君子以类族辨物」",
+"text_en": "Hexagram 13, Common Ground | Work with people who want the same thing, openly.",
+"quote": "天与火，同人；君子以类族辨物",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"同人",
+"第13卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.14",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "大有卦",
+"title_en": "Hexagram 14, Plenty",
+"text": "大有卦｜手里有东西，好用在明处，别张扬。原文：「火在天上，大有；君子以遏恶扬善，顺天休命」",
+"text_en": "Hexagram 14, Plenty | You have a lot to work with. Use it in the open and do not show off.",
+"quote": "火在天上，大有；君子以遏恶扬善，顺天休命",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"大有",
+"第14卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.15",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "谦卦",
+"title_en": "Hexagram 15, Modesty",
+"text": "谦卦｜放低一点，反而走得远。原文：「地中有山，谦；君子以裒多益寡，称物平施」",
+"text_en": "Hexagram 15, Modesty | Keep a lower profile and you get further.",
+"quote": "地中有山，谦；君子以裒多益寡，称物平施",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"谦",
+"第15卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.16",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "豫卦",
+"title_en": "Hexagram 16, Good Mood",
+"text": "豫卦｜气氛热起来了，可以带动大家，别光顾着高兴。原文：「雷出地奋，豫；先王以作乐崇德，殷荐之上帝，以配祖考」",
+"text_en": "Hexagram 16, Good Mood | The mood is lifting and you can carry people with it, but do not just enjoy it.",
+"quote": "雷出地奋，豫；先王以作乐崇德，殷荐之上帝，以配祖考",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"豫",
+"第16卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.17",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "随卦",
+"title_en": "Hexagram 17, Going Along",
+"text": "随卦｜顺着形势走，该歇就歇。原文：「泽中有雷，随；君子以向晦入宴息」",
+"text_en": "Hexagram 17, Going Along | Go with how things are moving, and rest when it is time to rest.",
+"quote": "泽中有雷，随；君子以向晦入宴息",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"随",
+"第17卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.18",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "蛊卦",
+"title_en": "Hexagram 18, Repair",
+"text": "蛊卦｜旧账没清，里面坏了，动手修才会好。原文：「山下有风，蛊；君子以振民育德」",
+"text_en": "Hexagram 18, Repair | Something old was left to rot. It gets better only when you fix it.",
+"quote": "山下有风，蛊；君子以振民育德",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"蛊",
+"第18卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.19",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "临卦",
+"title_en": "Hexagram 19, Coming Closer",
+"text": "临卦｜机会走近了，亲自到场，多照看。原文：「泽上有地，临；君子以教思无穷，容保民无疆」",
+"text_en": "Hexagram 19, Coming Closer | The opening is getting closer. Be there in person and look after it.",
+"quote": "泽上有地，临；君子以教思无穷，容保民无疆",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"临",
+"第19卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.20",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "观卦",
+"title_en": "Hexagram 20, Watching",
+"text": "观卦｜先站高一点看清楚，别急着动。原文：「风行地上，观；先王以省方，观民设教」",
+"text_en": "Hexagram 20, Watching | Step back and look first, before you move.",
+"quote": "风行地上，观；先王以省方，观民设教",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"观",
+"第20卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.21",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "噬嗑卦",
+"title_en": "Hexagram 21, Biting Through",
+"text": "噬嗑卦｜中间卡着一根刺，要咬断它才能合上。原文：「雷电，噬嗑；先王以明罚敕法」",
+"text_en": "Hexagram 21, Biting Through | Something is stuck in the middle, and it has to be bitten through.",
+"quote": "雷电，噬嗑；先王以明罚敕法",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"噬嗑",
+"第21卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.22",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "贲卦",
+"title_en": "Hexagram 22, Polish",
+"text": "贲卦｜外表好看了，里面也要跟上。原文：「山下有火，贲；君子以明庶政，无敢折狱」",
+"text_en": "Hexagram 22, Polish | It looks good on the outside. The inside has to match.",
+"quote": "山下有火，贲；君子以明庶政，无敢折狱",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"贲",
+"第22卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.23",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "剥卦",
+"title_en": "Hexagram 23, Wearing Away",
+"text": "剥卦｜一层层在掉，先别扩张，守住底子。原文：「山附于地，剥；上以厚下安宅」",
+"text_en": "Hexagram 23, Wearing Away | It is wearing away layer by layer. Do not expand, protect the base.",
+"quote": "山附于地，剥；上以厚下安宅",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"剥",
+"第23卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.24",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "复卦",
+"title_en": "Hexagram 24, Return",
+"text": "复卦｜转回来了，刚冒头，慢慢养。原文：「雷在地中，复；先王以至日闭关，商旅不行，后不省方」",
+"text_en": "Hexagram 24, Return | It is turning back, only just. Let it grow slowly.",
+"quote": "雷在地中，复；先王以至日闭关，商旅不行，后不省方",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"复",
+"第24卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.25",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "无妄卦",
+"title_en": "Hexagram 25, Without Pretense",
+"text": "无妄卦｜老老实实做，别打歪主意，也别指望意外的好处。原文：「天下雷行，物与无妄；先王以茂对时，育万物」",
+"text_en": "Hexagram 25, Without Pretense | Do it honestly, with no tricks, and do not count on a windfall.",
+"quote": "天下雷行，物与无妄；先王以茂对时，育万物",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"无妄",
+"第25卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.26",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "大畜卦",
+"title_en": "Hexagram 26, Big Savings",
+"text": "大畜卦｜先囤本事、囤资源，攒够了再用。原文：「天在山中，大畜；君子以多识前言往行，以畜其德」",
+"text_en": "Hexagram 26, Big Savings | Store up skills and resources, and use them when there is enough.",
+"quote": "天在山中，大畜；君子以多识前言往行，以畜其德",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"大畜",
+"第26卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.27",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "颐卦",
+"title_en": "Hexagram 27, Nourishment",
+"text": "颐卦｜看你把什么吃进去、说出来，先把自己养好。原文：「山下有雷，颐；君子以慎言语，节饮食」",
+"text_en": "Hexagram 27, Nourishment | It is about what you take in and what you say. Look after yourself first.",
+"quote": "山下有雷，颐；君子以慎言语，节饮食",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"颐",
+"第27卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.28",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "大过卦",
+"title_en": "Hexagram 28, Overload",
+"text": "大过卦｜担子太重，梁都压弯了，要减负或加支撑。原文：「泽灭木，大过；君子以独立不惧，遯世无闷」",
+"text_en": "Hexagram 28, Overload | The load is too heavy and the beam is bending. Take weight off or add support.",
+"quote": "泽灭木，大过；君子以独立不惧，遯世无闷",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"大过",
+"第28卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.29",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "坎卦",
+"title_en": "Hexagram 29, Rough Water",
+"text": "坎卦｜一坑接一坑，稳住心，一步一步过。原文：「水洊至，习坎；君子以常德行，习教事」",
+"text_en": "Hexagram 29, Rough Water | One pit after another. Stay steady and cross one step at a time.",
+"quote": "水洊至，习坎；君子以常德行，习教事",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"坎",
+"第29卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.30",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "离卦",
+"title_en": "Hexagram 30, Clarity",
+"text": "离卦｜看得清、照得亮，也要有东西可以依附。原文：「明两作，离；大人以继明照于四方」",
+"text_en": "Hexagram 30, Clarity | You see clearly and light things up, but a flame needs something to hold on to.",
+"quote": "明两作，离；大人以继明照于四方",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"离",
+"第30卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.31",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "咸卦",
+"title_en": "Hexagram 31, Mutual Pull",
+"text": "咸卦｜两边有感应，虚心听对方的，自然就近了。原文：「山上有泽，咸；君子以虚受人」",
+"text_en": "Hexagram 31, Mutual Pull | There is a pull both ways. Listen openly and you grow closer.",
+"quote": "山上有泽，咸；君子以虚受人",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"咸",
+"第31卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.32",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "恒卦",
+"title_en": "Hexagram 32, Staying Power",
+"text": "恒卦｜贵在长久，别三天两头换方向。原文：「雷风，恒；君子以立不易方」",
+"text_en": "Hexagram 32, Staying Power | Lasting is the point. Do not change direction every few days.",
+"quote": "雷风，恒；君子以立不易方",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"恒",
+"第32卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.33",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "遯卦",
+"title_en": "Hexagram 33, Stepping Back",
+"text": "遯卦｜退一步不丢人，拉开距离更好办。原文：「天下有山，遯；君子以远小人，不恶而严」",
+"text_en": "Hexagram 33, Stepping Back | Stepping back is no shame, and some distance makes it easier.",
+"quote": "天下有山，遯；君子以远小人，不恶而严",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"遯",
+"第33卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.34",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "大壮卦",
+"title_en": "Hexagram 34, Full Strength",
+"text": "大壮卦｜力气很大，越是这样越别蛮干。原文：「雷在天上，大壮；君子以非礼弗履」",
+"text_en": "Hexagram 34, Full Strength | You have a lot of strength, which is exactly when not to bulldoze.",
+"quote": "雷在天上，大壮；君子以非礼弗履",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"大壮",
+"第34卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.35",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "晋卦",
+"title_en": "Hexagram 35, Moving Up",
+"text": "晋卦｜太阳出来了，往上走，把长处亮出来。原文：「明出地上，晋；君子以自昭明德」",
+"text_en": "Hexagram 35, Moving Up | The sun is up and you are rising. Show what you are good at.",
+"quote": "明出地上，晋；君子以自昭明德",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"晋",
+"第35卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.36",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "明夷卦",
+"title_en": "Hexagram 36, Dimmed Light",
+"text": "明夷卦｜光被盖住了，心里明白，嘴上收着。原文：「明入地中，明夷；君子以莅众，用晦而明」",
+"text_en": "Hexagram 36, Dimmed Light | The light is covered. Know it inside and keep it to yourself.",
+"quote": "明入地中，明夷；君子以莅众，用晦而明",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"明夷",
+"第36卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.37",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "家人卦",
+"title_en": "Hexagram 37, Household",
+"text": "家人卦｜先把自家人和分工理顺，说话算话。原文：「风自火出，家人；君子以言有物，而行有恒」",
+"text_en": "Hexagram 37, Household | Sort out your own people and who does what, and keep your word.",
+"quote": "风自火出，家人；君子以言有物，而行有恒",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"家人",
+"第37卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.38",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "睽卦",
+"title_en": "Hexagram 38, At Odds",
+"text": "睽卦｜看法不一样，大事谈不拢，小事还能一起做。原文：「上火下泽，睽；君子以同而异」",
+"text_en": "Hexagram 38, At Odds | You see things differently. The big things will not be agreed, but small ones can still be done together.",
+"quote": "上火下泽，睽；君子以同而异",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"睽",
+"第38卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.39",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "蹇卦",
+"title_en": "Hexagram 39, Hard Going",
+"text": "蹇卦｜前面是坎后面是山，先停下，找人帮忙。原文：「山上有水，蹇；君子以反身修德」",
+"text_en": "Hexagram 39, Hard Going | Water ahead and a mountain behind. Stop, and find help.",
+"quote": "山上有水，蹇；君子以反身修德",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"蹇",
+"第39卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.40",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "解卦",
+"title_en": "Hexagram 40, Release",
+"text": "解卦｜绷着的松开了，该放的放，该办的早办。原文：「雷雨作，解；君子以赦过宥罪」",
+"text_en": "Hexagram 40, Release | The tension lets go. Drop what can be dropped and do the rest early.",
+"quote": "雷雨作，解；君子以赦过宥罪",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"解",
+"第40卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.41",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "损卦",
+"title_en": "Hexagram 41, Letting Go",
+"text": "损卦｜先舍一点，少一点反而好。原文：「山下有泽，损；君子以惩忿窒欲」",
+"text_en": "Hexagram 41, Letting Go | Give something up first. Less turns out better.",
+"quote": "山下有泽，损；君子以惩忿窒欲",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"损",
+"第41卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.42",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "益卦",
+"title_en": "Hexagram 42, Gain",
+"text": "益卦｜有添头，看到好的就学，有错就改，趁势往前。原文：「风雷，益；君子以见善则迁，有过则改」",
+"text_en": "Hexagram 42, Gain | Something is being added. Learn from what works, fix what does not, and move while you can.",
+"quote": "风雷，益；君子以见善则迁，有过则改",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"益",
+"第42卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.43",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "夬卦",
+"title_en": "Hexagram 43, Decision",
+"text": "夬卦｜该摊牌了，说清楚、别动粗。原文：「泽上于天，夬；君子以施禄及下，居德则忌」",
+"text_en": "Hexagram 43, Decision | Time to decide. Say it plainly, without a fight.",
+"quote": "泽上于天，夬；君子以施禄及下，居德则忌",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"夬",
+"第43卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.44",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "姤卦",
+"title_en": "Hexagram 44, Chance Meeting",
+"text": "姤卦｜突然碰上的，新鲜，但别急着定。原文：「天下有风，姤；后以施命诰四方」",
+"text_en": "Hexagram 44, Chance Meeting | It came out of nowhere and feels fresh, but do not commit in a hurry.",
+"quote": "天下有风，姤；后以施命诰四方",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"姤",
+"第44卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.45",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "萃卦",
+"title_en": "Hexagram 45, Gathering",
+"text": "萃卦｜人和东西都聚过来了，也要防着出乱子。原文：「泽上于地，萃；君子以除戎器，戒不虞」",
+"text_en": "Hexagram 45, Gathering | People and things are coming together. Plan for something going wrong.",
+"quote": "泽上于地，萃；君子以除戎器，戒不虞",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"萃",
+"第45卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.46",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "升卦",
+"title_en": "Hexagram 46, Growing Up",
+"text": "升卦｜像苗往上长，一点一点来，别嫌慢。原文：「地中生木，升；君子以顺德，积小以高大」",
+"text_en": "Hexagram 46, Growing Up | Like a seedling growing, bit by bit. Do not mind the pace.",
+"quote": "地中生木，升；君子以顺德，积小以高大",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"升",
+"第46卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.47",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "困卦",
+"title_en": "Hexagram 47, Boxed In",
+"text": "困卦｜水漏光了，手头紧、话没人信，咬住自己要的那件事。原文：「泽无水，困；君子以致命遂志」",
+"text_en": "Hexagram 47, Boxed In | The lake has run dry. Resources are short and words carry little weight. Hold on to the one thing you want.",
+"quote": "泽无水，困；君子以致命遂志",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"困",
+"第47卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.48",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "井卦",
+"title_en": "Hexagram 48, The Well",
+"text": "井卦｜底子一直在，要常打理，才能一直有水。原文：「木上有水，井；君子以劳民劝相」",
+"text_en": "Hexagram 48, The Well | The source is always there, but it needs upkeep to keep giving.",
+"quote": "木上有水，井；君子以劳民劝相",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"井",
+"第48卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.49",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "革卦",
+"title_en": "Hexagram 49, Renewal",
+"text": "革卦｜旧办法走到头了，该换就换，挑准时候。原文：「泽中有火，革；君子以治历明时」",
+"text_en": "Hexagram 49, Renewal | The old way has run its course. Change it, and choose the moment well.",
+"quote": "泽中有火，革；君子以治历明时",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"革",
+"第49卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.50",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "鼎卦",
+"title_en": "Hexagram 50, New Order",
+"text": "鼎卦｜旧的倒掉，端上新的，位子要摆正。原文：「木上有火，鼎；君子以正位凝命」",
+"text_en": "Hexagram 50, New Order | Out with the old and in with the new. Put things in their proper place.",
+"quote": "木上有火，鼎；君子以正位凝命",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"鼎",
+"第50卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.51",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "震卦",
+"title_en": "Hexagram 51, Shake-up",
+"text": "震卦｜吓一跳，回过神来反而更清醒。原文：「洊雷，震；君子以恐惧修省」",
+"text_en": "Hexagram 51, Shake-up | A jolt. Once it passes you are more awake than before.",
+"quote": "洊雷，震；君子以恐惧修省",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"震",
+"第51卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.52",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "艮卦",
+"title_en": "Hexagram 52, Stillness",
+"text": "艮卦｜该停就停，管好自己这一块。原文：「兼山，艮；君子以思不出其位」",
+"text_en": "Hexagram 52, Stillness | Stop when it is time to stop, and mind your own part.",
+"quote": "兼山，艮；君子以思不出其位",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"艮",
+"第52卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.53",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "渐卦",
+"title_en": "Hexagram 53, Step by Step",
+"text": "渐卦｜像树在山上慢慢长，按顺序来最稳。原文：「山上有木，渐；君子以居贤德善俗」",
+"text_en": "Hexagram 53, Step by Step | Like a tree growing on a hill. Taking it in order is the steadiest way.",
+"quote": "山上有木，渐；君子以居贤德善俗",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"渐",
+"第53卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.54",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "归妹卦",
+"title_en": "Hexagram 54, Out of Order",
+"text": "归妹卦｜顺序有点乱，开头太急，要看长远。原文：「泽上有雷，归妹；君子以永终知敝」",
+"text_en": "Hexagram 54, Out of Order | The order is a little off and it started too fast. Think long term.",
+"quote": "泽上有雷，归妹；君子以永终知敝",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"归妹",
+"第54卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.55",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "丰卦",
+"title_en": "Hexagram 55, Peak",
+"text": "丰卦｜最热闹的时候，趁亮把事办了。原文：「雷电皆至，丰；君子以折狱致刑」",
+"text_en": "Hexagram 55, Peak | The busiest, brightest moment. Get it done while the light is good.",
+"quote": "雷电皆至，丰；君子以折狱致刑",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"丰",
+"第55卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.56",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "旅卦",
+"title_en": "Hexagram 56, On the Road",
+"text": "旅卦｜人在路上，别把临时的当长久，守规矩、少惹事。原文：「山上有火，旅；君子以明慎用刑，而不留狱」",
+"text_en": "Hexagram 56, On the Road | You are in transit. Do not treat the temporary as permanent, and keep out of trouble.",
+"quote": "山上有火，旅；君子以明慎用刑，而不留狱",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"旅",
+"第56卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.57",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "巽卦",
+"title_en": "Hexagram 57, Gentle Wind",
+"text": "巽卦｜像风一样慢慢吹进去，反复讲，别硬推。原文：「随风，巽；君子以申命行事」",
+"text_en": "Hexagram 57, Gentle Wind | Like wind working its way in. Say it more than once and do not shove.",
+"quote": "随风，巽；君子以申命行事",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"巽",
+"第57卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.58",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "兑卦",
+"title_en": "Hexagram 58, Open Talk",
+"text": "兑卦｜高高兴兴聊开，互相学，别光说好听的。原文：「丽泽，兑；君子以朋友讲习」",
+"text_en": "Hexagram 58, Open Talk | Talk it over in good spirits and learn from each other, beyond the pleasant words.",
+"quote": "丽泽，兑；君子以朋友讲习",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"兑",
+"第58卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.59",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "涣卦",
+"title_en": "Hexagram 59, Scattering",
+"text": "涣卦｜散开了，要有一件事把人心重新聚起来。原文：「风行水上，涣；先王以享于帝立庙」",
+"text_en": "Hexagram 59, Scattering | Things have scattered, and it takes one shared thing to bring people back together.",
+"quote": "风行水上，涣；先王以享于帝立庙",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"涣",
+"第59卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.60",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "节卦",
+"title_en": "Hexagram 60, Limits",
+"text": "节卦｜定个度，花钱、时间都设上限，太苛刻也不行。原文：「泽上有水，节；君子以制数度，议德行」",
+"text_en": "Hexagram 60, Limits | Set limits on money and time, but not so tight that they hurt.",
+"quote": "泽上有水，节；君子以制数度，议德行",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"节",
+"第60卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.61",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "中孚卦",
+"title_en": "Hexagram 61, Good Faith",
+"text": "中孚卦｜说到做到，对方感觉得到。原文：「泽上有风，中孚；君子以议狱缓死」",
+"text_en": "Hexagram 61, Good Faith | Do what you say. The other person can feel it.",
+"quote": "泽上有风，中孚；君子以议狱缓死",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"中孚",
+"第61卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.62",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "小过卦",
+"title_en": "Hexagram 62, Small Steps",
+"text": "小过卦｜小事可以多做一点，大事先放放。原文：「山上有雷，小过；君子以行过乎恭，丧过乎哀，用过乎俭」",
+"text_en": "Hexagram 62, Small Steps | Do a little extra on small things and leave the big one for now.",
+"quote": "山上有雷，小过；君子以行过乎恭，丧过乎哀，用过乎俭",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"小过",
+"第62卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.63",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "既济卦",
+"title_en": "Hexagram 63, Done, for Now",
+"text": "既济卦｜差不多成了，越到这时候越要防着松劲。原文：「水在火上，既济；君子以思患而豫防之」",
+"text_en": "Hexagram 63, Done, for Now | Nearly done, which is exactly when to guard against slacking off.",
+"quote": "水在火上，既济；君子以思患而豫防之",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"既济",
+"第63卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.hexagram.64",
+"domain": "cast",
+"category": "周易六十四卦",
+"school": "公版典籍 / Public-domain classic",
+"title": "未济卦",
+"title_en": "Hexagram 64, Not Yet",
+"text": "未济卦｜还差一口气，分清先后，别在最后一步湿了尾巴。原文：「火在水上，未济；君子以慎辨物居方」",
+"text_en": "Hexagram 64, Not Yet | One last stretch to go. Get the order right and do not slip at the final step.",
+"quote": "火在水上，未济；君子以慎辨物居方",
+"refs": [
+"DX"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/周易/大象"
+],
+"aliases": [
+"未济",
+"第64卦"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.gate.open-gate",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "开门·奇门遁甲",
+"title_en": "Open Gate, Qi Men Dun Jia",
+"text": "开门·奇门遁甲｜门是开着的，适合开始、公开谈、往外走。原文：「开门宜征讨、谋望、入官见贵、应举、远行、嫁娶、移徙、商贾、营建」",
+"text_en": "Open Gate, Qi Men Dun Jia | The door is open: good for starting, talking openly and heading out.",
+"quote": "开门宜征讨、谋望、入官见贵、应举、远行、嫁娶、移徙、商贾、营建",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"开门",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.gate.rest-gate",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "休门·奇门遁甲",
+"title_en": "Rest Gate, Qi Men Dun Jia",
+"text": "休门·奇门遁甲｜不赶不急，适合见人、求助、把关系处好。原文：「休门宜面君谒贵、上官到任、嫁娶、移徙、商贾、营建，诸事皆吉」",
+"text_en": "Rest Gate, Qi Men Dun Jia | Unhurried: good for meeting people, asking for help and mending relationships.",
+"quote": "休门宜面君谒贵、上官到任、嫁娶、移徙、商贾、营建，诸事皆吉",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"休门",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.gate.life-gate",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "生门·奇门遁甲",
+"title_en": "Life Gate, Qi Men Dun Jia",
+"text": "生门·奇门遁甲｜有生发的劲，适合求财、做能长起来的事。原文：「生门宜征讨、谋望、入官见贵、嫁娶、移徙，诸事皆吉」",
+"text_en": "Life Gate, Qi Men Dun Jia | Things can grow: good for earning and for anything you build up.",
+"quote": "生门宜征讨、谋望、入官见贵、嫁娶、移徙，诸事皆吉",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"生门",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.gate.harm-gate",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "伤门·奇门遁甲",
+"title_en": "Harm Gate, Qi Men Dun Jia",
+"text": "伤门·奇门遁甲｜带着冲劲，也容易碰伤，只适合讨债、争取该拿回来的。原文：「伤门宜渔猎、讨捕索债、博戏、收敛货财，余俱不宜」",
+"text_en": "Harm Gate, Qi Men Dun Jia | Forceful and easily bruising, only good for claiming what you are owed.",
+"quote": "伤门宜渔猎、讨捕索债、博戏、收敛货财，余俱不宜",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"伤门",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.gate.shut-gate",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "杜门·奇门遁甲",
+"title_en": "Shut Gate, Qi Men Dun Jia",
+"text": "杜门·奇门遁甲｜门关着，消息不通，适合躲清静、保密、闷头准备。原文：「杜门宜捕盗、剪凶、决隐、狱形、填塞沟壑，余俱不宜」",
+"text_en": "Shut Gate, Qi Men Dun Jia | Closed, with little news getting through: good for privacy and quiet preparation.",
+"quote": "杜门宜捕盗、剪凶、决隐、狱形、填塞沟壑，余俱不宜",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"杜门",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.gate.view-gate",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "景门·奇门遁甲",
+"title_en": "View Gate, Qi Men Dun Jia",
+"text": "景门·奇门遁甲｜热闹、好看，适合递方案、发表、面谈，实际好处要打个折。原文：「景门宜上书献策、招贤谒贵、拜职遣使」",
+"text_en": "View Gate, Qi Men Dun Jia | Bright and showy: good for proposals, publishing and interviews, with less behind it than it looks.",
+"quote": "景门宜上书献策、招贤谒贵、拜职遣使",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"景门",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.gate.still-gate",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "死门·奇门遁甲",
+"title_en": "Still Gate, Qi Men Dun Jia",
+"text": "死门·奇门遁甲｜动不了，适合了结旧事，不适合开新头。原文：「死门宜决断、刑狱、吊丧、埋葬等事」",
+"text_en": "Still Gate, Qi Men Dun Jia | Nothing moves: good for closing old matters, not for starting new ones.",
+"quote": "死门宜决断、刑狱、吊丧、埋葬等事",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"死门",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.gate.alarm-gate",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "惊门·奇门遁甲",
+"title_en": "Alarm Gate, Qi Men Dun Jia",
+"text": "惊门·奇门遁甲｜容易虚惊、口角，话要核实了再信。原文：「惊门宜掩捕盗贼、恐惑乱众等事」",
+"text_en": "Alarm Gate, Qi Men Dun Jia | False alarms and arguments are likely, so check what you hear.",
+"quote": "惊门宜掩捕盗贼、恐惑乱众等事",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"惊门",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.star.canopy-star",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "天蓬·奇门遁甲",
+"title_en": "Canopy Star, Qi Men Dun Jia",
+"text": "天蓬·奇门遁甲｜胆子大、风险也大，守得住比冲出去好。原文：「蓬星宜安抚边境，修筑城池，不宜入官见贵、嫁娶、移徙、商贾、营建」",
+"text_en": "Canopy Star, Qi Men Dun Jia | Bold and risky, and holding ground beats charging out.",
+"quote": "蓬星宜安抚边境，修筑城池，不宜入官见贵、嫁娶、移徙、商贾、营建",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"天蓬",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.star.grass-star",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "天芮·奇门遁甲",
+"title_en": "Grass Star, Qi Men Dun Jia",
+"text": "天芮·奇门遁甲｜有毛病要先治，适合求教、结交，不适合大动作。原文：「芮星宜崇尚道德、尊师亲友、入官见贵，不宜嫁娶移徙、商贾、营建」",
+"text_en": "Grass Star, Qi Men Dun Jia | Something needs fixing first: good for learning and making friends, not for big moves.",
+"quote": "芮星宜崇尚道德、尊师亲友、入官见贵，不宜嫁娶移徙、商贾、营建",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"天芮",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.star.rush-star",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "天冲·奇门遁甲",
+"title_en": "Rush Star, Qi Men Dun Jia",
+"text": "天冲·奇门遁甲｜说干就干，快，但是毛躁。原文：「冲星宜征伐战斗、报怨酬恩，不宜上官见贵、嫁娶、移徙、商贾、营建」",
+"text_en": "Rush Star, Qi Men Dun Jia | Quick to act, and a little rash.",
+"quote": "冲星宜征伐战斗、报怨酬恩，不宜上官见贵、嫁娶、移徙、商贾、营建",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"天冲",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.star.aid-star",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "天辅·奇门遁甲",
+"title_en": "Aid Star, Qi Men Dun Jia",
+"text": "天辅·奇门遁甲｜有人教、有人扶，读书、求职、谈事都合适。原文：「辅星宜修道设教、诛凶伐暴、入官见贵、嫁娶、移徙、商贾、营建、应举、谋望」",
+"text_en": "Aid Star, Qi Men Dun Jia | Someone teaches and supports you: good for study, work and negotiations.",
+"quote": "辅星宜修道设教、诛凶伐暴、入官见贵、嫁娶、移徙、商贾、营建、应举、谋望",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"天辅",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.star.center-star",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "天禽·奇门遁甲",
+"title_en": "Center Star, Qi Men Dun Jia",
+"text": "天禽·奇门遁甲｜坐在正中，四面都照应得到，稳。原文：「禽星宜祭祀、祈福、断灭群凶、入官见贵、赐爵赏功、应举、谋望、嫁娶、移徙、商贾、营建」",
+"text_en": "Center Star, Qi Men Dun Jia | Sits in the middle and looks after every side, steady.",
+"quote": "禽星宜祭祀、祈福、断灭群凶、入官见贵、赐爵赏功、应举、谋望、嫁娶、移徙、商贾、营建",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"天禽",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.star.heart-star",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "天心·奇门遁甲",
+"title_en": "Heart Star, Qi Men Dun Jia",
+"text": "天心·奇门遁甲｜有主意、有办法，适合拿决定、找专业的人。原文：「心星宜兴师陈旅、诛暴伐恶、入官见贵、应举、求谋、嫁娶、移徙、商贾、营建」",
+"text_en": "Heart Star, Qi Men Dun Jia | Clear plans and know-how: good for decisions and for finding an expert.",
+"quote": "心星宜兴师陈旅、诛暴伐恶、入官见贵、应举、求谋、嫁娶、移徙、商贾、营建",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"天心",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.star.pillar-star",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "天柱·奇门遁甲",
+"title_en": "Pillar Star, Qi Men Dun Jia",
+"text": "天柱·奇门遁甲｜适合守和练，话多容易惹事。原文：「柱星宜修筑营垒、训练士卒，不宜入官见贵、嫁娶移徙、商贾营建」",
+"text_en": "Pillar Star, Qi Men Dun Jia | Good for holding on and practicing, while too much talk causes trouble.",
+"quote": "柱星宜修筑营垒、训练士卒，不宜入官见贵、嫁娶移徙、商贾营建",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"天柱",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.star.bearing-star",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "天任·奇门遁甲",
+"title_en": "Bearing Star, Qi Men Dun Jia",
+"text": "天任·奇门遁甲｜踏实肯扛，慢慢来能成。原文：「任星宜立国邑、化人民、入官见贵、求请应与商贾、嫁娶」",
+"text_en": "Bearing Star, Qi Men Dun Jia | Solid and willing to carry the load, and it works out slowly.",
+"quote": "任星宜立国邑、化人民、入官见贵、求请应与商贾、嫁娶",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"天任",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.star.bright-star",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "天英·奇门遁甲",
+"title_en": "Bright Star, Qi Men Dun Jia",
+"text": "天英·奇门遁甲｜亮眼但是急躁，适合露脸、递材料，不适合求稳。原文：「天英宜上官见贵、应举报书，不宜嫁娶、移徙、商贾、营建、祭祀、远行」",
+"text_en": "Bright Star, Qi Men Dun Jia | Eye-catching but impatient: good for being seen and handing things in, not for steadiness.",
+"quote": "天英宜上官见贵、应举报书，不宜嫁娶、移徙、商贾、营建、祭祀、远行",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"天英",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.god.chief",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "值符·奇门遁甲",
+"title_en": "Chief, Qi Men Dun Jia",
+"text": "值符·奇门遁甲｜上头有人照应，名正言顺。原文：「值符：禀中央之土，为贵人之位」",
+"text_en": "Chief, Qi Men Dun Jia | Someone senior has your back, and it is all aboveboard.",
+"quote": "值符：禀中央之土，为贵人之位",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"值符",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.god.snake",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "螣蛇·奇门遁甲",
+"title_en": "Snake, Qi Men Dun Jia",
+"text": "螣蛇·奇门遁甲｜虚的多，绕来绕去，容易想太多。原文：「腾蛇：禀南方之火，为虚耗之神」",
+"text_en": "Snake, Qi Men Dun Jia | More smoke than fire, going round in circles, easy to overthink.",
+"quote": "腾蛇：禀南方之火，为虚耗之神",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"螣蛇",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.god.moon",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "太阴·奇门遁甲",
+"title_en": "Moon, Qi Men Dun Jia",
+"text": "太阴·奇门遁甲｜暗中有帮手，适合私下商量、慢慢筹划。原文：「太阴：禀西方之金，为阴佑之神」",
+"text_en": "Moon, Qi Men Dun Jia | Quiet help: good for private talks and careful planning.",
+"quote": "太阴：禀西方之金，为阴佑之神",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"太阴",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.god.harmony",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "六合·奇门遁甲",
+"title_en": "Harmony, Qi Men Dun Jia",
+"text": "六合·奇门遁甲｜人和，适合合作、撮合、谈条件。原文：「其于事也，旺相则为爵禄、荣庆、婚姻、和合」",
+"text_en": "Harmony, Qi Men Dun Jia | People get along: good for cooperation and making a deal.",
+"quote": "其于事也，旺相则为爵禄、荣庆、婚姻、和合",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"六合",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.god.tiger",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "白虎·奇门遁甲",
+"title_en": "Tiger, Qi Men Dun Jia",
+"text": "白虎·奇门遁甲｜硬碰硬，压力大，做事别太冲。原文：「勾陈（下有白虎）：禀西方之金，为刚勇之神」",
+"text_en": "Tiger, Qi Men Dun Jia | A head-on clash and a lot of pressure, so do not come in too hard.",
+"quote": "勾陈（下有白虎）：禀西方之金，为刚勇之神",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"白虎",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.god.tortoise",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "玄武·奇门遁甲",
+"title_en": "Tortoise, Qi Men Dun Jia",
+"text": "玄武·奇门遁甲｜有没说明白的地方，账目和说法都要核对。原文：「朱雀（下有玄武）：禀北方之水」",
+"text_en": "Tortoise, Qi Men Dun Jia | Something is not being said, so check the numbers and the story.",
+"quote": "朱雀（下有玄武）：禀北方之水",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"玄武",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.god.earth-below",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "九地·奇门遁甲",
+"title_en": "Earth Below, Qi Men Dun Jia",
+"text": "九地·奇门遁甲｜慢、稳、藏得住，适合守和攒。原文：「九地潜藏可立营」",
+"text_en": "Earth Below, Qi Men Dun Jia | Slow, steady and hidden: good for holding and saving up.",
+"quote": "九地潜藏可立营",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"九地",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.god.sky-above",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "九天·奇门遁甲",
+"title_en": "Sky Above, Qi Men Dun Jia",
+"text": "九天·奇门遁甲｜往高处、远处走，适合放手去做、公开宣布。原文：「九天之上好扬兵」",
+"text_en": "Sky Above, Qi Men Dun Jia | Up and out: good for going all in and announcing it.",
+"quote": "九天之上好扬兵",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"九天",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.dragon-looks-back",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "青龙返首·奇门遁甲",
+"title_en": "Dragon Looks Back, Qi Men Dun Jia",
+"text": "青龙返首·奇门遁甲｜少见的好格局，出力就有回应。原文：「只此二者是吉神，为事如意十八九」",
+"text_en": "Dragon Looks Back, Qi Men Dun Jia | A rare good pattern: effort gets an answer.",
+"quote": "只此二者是吉神，为事如意十八九",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"青龙返首",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.bird-finds-its-nest",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "飞鸟跌穴·奇门遁甲",
+"title_en": "Bird Finds Its Nest, Qi Men Dun Jia",
+"text": "飞鸟跌穴·奇门遁甲｜少见的好格局，不用使蛮劲就能落到实处。原文：「只此二者是吉神，为事如意十八九」",
+"text_en": "Bird Finds Its Nest, Qi Men Dun Jia | A rare good pattern: it lands without force.",
+"quote": "只此二者是吉神，为事如意十八九",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"飞鸟跌穴",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.dragon-runs-off",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "青龙逃走·奇门遁甲",
+"title_en": "Dragon Runs Off, Qi Men Dun Jia",
+"text": "青龙逃走·奇门遁甲｜容易走掉、散掉，自己这边先扛不住。原文：「六乙加辛龙逃走」",
+"text_en": "Dragon Runs Off, Qi Men Dun Jia | Things tend to slip away, and your side gives first.",
+"quote": "六乙加辛龙逃走",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"青龙逃走",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.tiger-on-the-loose",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "白虎猖狂·奇门遁甲",
+"title_en": "Tiger on the Loose, Qi Men Dun Jia",
+"text": "白虎猖狂·奇门遁甲｜来势凶，容易伤财伤和气。原文：「六辛加乙虎猖狂」",
+"text_en": "Tiger on the Loose, Qi Men Dun Jia | It comes on strong and can cost money and goodwill.",
+"quote": "六辛加乙虎猖狂",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"白虎猖狂",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.snake-coils-up",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "螣蛇夭矫·奇门遁甲",
+"title_en": "Snake Coils Up, Qi Men Dun Jia",
+"text": "螣蛇夭矫·奇门遁甲｜心里乱，文件和消息上容易出岔子。原文：「六癸加丁蛇夭矫」",
+"text_en": "Snake Coils Up, Qi Men Dun Jia | A troubled mind, with slips in paperwork or messages.",
+"quote": "六癸加丁蛇夭矫",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"螣蛇夭矫",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.sparrow-hits-the-river",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "朱雀投江·奇门遁甲",
+"title_en": "Sparrow Hits the River, Qi Men Dun Jia",
+"text": "朱雀投江·奇门遁甲｜话和文件容易石沉大海。原文：「六丁加癸雀投江」",
+"text_en": "Sparrow Hits the River, Qi Men Dun Jia | Words and documents tend to sink without a reply.",
+"quote": "六丁加癸雀投江",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"朱雀投江",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.fire-enters-metal",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "荧入太白·奇门遁甲",
+"title_en": "Fire Enters Metal, Qi Men Dun Jia",
+"text": "荧入太白·奇门遁甲｜对方那股劲在退，先别追。原文：「荧入白兮贼即去」",
+"text_en": "Fire Enters Metal, Qi Men Dun Jia | The opposing push is easing, so do not chase.",
+"quote": "荧入白兮贼即去",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"荧入太白",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.metal-enters-fire",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "太白入荧·奇门遁甲",
+"title_en": "Metal Enters Fire, Qi Men Dun Jia",
+"text": "太白入荧·奇门遁甲｜麻烦容易找上门，先防着。原文：「白入荧兮贼即来」",
+"text_en": "Metal Enters Fire, Qi Men Dun Jia | Trouble tends to come to you, so be ready.",
+"quote": "白入荧兮贼即来",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"太白入荧",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.great-block",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "大格·奇门遁甲",
+"title_en": "Great Block, Qi Men Dun Jia",
+"text": "大格·奇门遁甲｜路堵得严实，换条路比硬闯好。原文：「庚加癸兮为大格」",
+"text_en": "Great Block, Qi Men Dun Jia | The way is firmly blocked, and another road beats forcing it.",
+"quote": "庚加癸兮为大格",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"大格",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.upper-block",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "上格·奇门遁甲",
+"title_en": "Upper Block, Qi Men Dun Jia",
+"text": "上格·奇门遁甲｜前后都有阻，进退不太由自己。原文：「加壬之时为上格」",
+"text_en": "Upper Block, Qi Men Dun Jia | Held up front and back, with little room to move.",
+"quote": "加壬之时为上格",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"上格",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.punishing-block",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "刑格·奇门遁甲",
+"title_en": "Punishing Block, Qi Men Dun Jia",
+"text": "刑格·奇门遁甲｜容易两败俱伤，先别硬碰。原文：「加己为刑最不宜」",
+"text_en": "Punishing Block, Qi Men Dun Jia | Both sides tend to get hurt, so do not clash.",
+"quote": "加己为刑最不宜",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"刑格",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.everything-in-place",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "伏吟·奇门遁甲",
+"title_en": "Everything in Place, Qi Men Dun Jia",
+"text": "伏吟·奇门遁甲｜全盘都没动，事情停在原地，适合守和收拾，不适合推。原文：「就中伏吟最为凶」",
+"text_en": "Everything in Place, Qi Men Dun Jia | Nothing has moved: good for holding and tidying up, not for pushing.",
+"quote": "就中伏吟最为凶",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"伏吟",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.everything-reversed",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "反吟·奇门遁甲",
+"title_en": "Everything Reversed, Qi Men Dun Jia",
+"text": "反吟·奇门遁甲｜全盘对冲，来得快变得也快，容易反复。原文：「天蓬若到天英上，须知即是返吟宫」",
+"text_en": "Everything Reversed, Qi Men Dun Jia | Everything faces its opposite: fast, changeable and likely to go back and forth.",
+"quote": "天蓬若到天英上，须知即是返吟宫",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"反吟",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.mismatched-hour",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "五不遇时·奇门遁甲",
+"title_en": "Mismatched Hour, Qi Men Dun Jia",
+"text": "五不遇时·奇门遁甲｜时机有点拧，劲使不上，缓一缓再办。原文：「五不遇时龙不精，号为日月损光明」",
+"text_en": "Mismatched Hour, Qi Men Dun Jia | The timing is off and effort does not take, so give it a little while.",
+"quote": "五不遇时龙不精，号为日月损光明",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"五不遇时",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.sign.gate-under-strain",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "门迫·奇门遁甲",
+"title_en": "Gate Under Strain, Qi Men Dun Jia",
+"text": "门迫·奇门遁甲｜好处要打折，难处会加重。原文：「宫制其门不迫门，门制其宫是迫雄」",
+"text_en": "Gate Under Strain, Qi Men Dun Jia | Good points count for less and hard ones for more.",
+"quote": "宫制其门不迫门，门制其宫是迫雄",
+"refs": [
+"YB"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/煙波釣叟歌"
+],
+"aliases": [
+"门迫",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.use.life-gate.money",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "求财看生门·奇门遁甲",
+"title_en": "For money, Life Gate",
+"text": "求财看生门·奇门遁甲｜求财看生门。原文：「欲求财利往生方」",
+"text_en": "For money, Life Gate | For money, the old rule looks at the Life Gate.",
+"quote": "欲求财利往生方",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"求财看生门",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.use.open-gate.travel",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "出远门看开门·奇门遁甲",
+"title_en": "For travel, Open Gate",
+"text": "出远门看开门·奇门遁甲｜出远门看开门。原文：「征战远行开门吉」",
+"text_en": "For travel, Open Gate | For going far, the old rule looks at the Open Gate.",
+"quote": "征战远行开门吉",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"出远门看开门",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+},
+{
+"id": "cast.qimen.use.rest-gate.people",
+"domain": "cast",
+"category": "奇门遁甲",
+"school": "公版典籍 / Public-domain classic",
+"title": "见人求人看休门·奇门遁甲",
+"title_en": "For people, Rest Gate",
+"text": "见人求人看休门·奇门遁甲｜见人求人看休门。原文：「休门见贵最为良」",
+"text_en": "For people, Rest Gate | For meeting or asking people, the old rule looks at the Rest Gate.",
+"quote": "休门见贵最为良",
+"refs": [
+"TZ"
+],
+"sources": [
+"https://zh.wikisource.org/wiki/奇門遁甲統宗"
+],
+"aliases": [
+"见人求人看休门",
+"奇门"
+],
+"aliases_en": [],
+"collection": "cast"
+}
+]
+}

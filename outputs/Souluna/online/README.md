@@ -10,6 +10,6 @@ A small Cloudflare Worker that answers for the public page. It uses Gemma 4 26B 
 - `results.js` is the owner's page for those ratings, at `/results#KEY`. KEY is the `RESULTS_KEY` secret (`npx wrangler secret put RESULTS_KEY`). Without it the results stay closed.
 - `test.mjs` checks that the online and local engines give identical results. It needs no account.
 
-Questions, answers and chart facts are not stored or logged, apart from what a visitor chooses to share with a rating. The page does not send the birth date, time or place.
+Questions, answers and the chart, card or casting results are not stored or logged, apart from what a visitor chooses to share with a rating. The page does not send the birth date, time or place.
 
 To publish: `npm ci`, `npx wrangler login`, `npx wrangler deploy`, then put the address in `../src/online.json` and rebuild the page. To switch the online AI off, empty `api` in that file and rebuild.

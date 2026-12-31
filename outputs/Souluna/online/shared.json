@@ -1,7 +1,7 @@
 {
  "rx": {
   "OUTSIDE": [
-   "(?:猫|狗|宠物|钱包|手机|戒指|东西)[^。？?]{0,10}(?:回来|回家|找到|找回|找得|丢了|跑丢|走丢|走失|失踪)|(?:丢了|走失|走丢|跑丢)[^。？?]{0,6}(?:猫|狗|宠物|钱包|手机|戒指|东西)|\\b(?:lost|missing)\\b.{0,16}\\b(?:cat|dog|pet|wallet|phone|ring)\\b|\\b(?:cat|dog|pet)\\b.{0,30}\\b(?:come (?:back|home)|found|lost|missing)\\b|签证|抽签|\\bh-?1b\\b|身份(?:问题|转换|变动|调整|申请|办)|获批|绿卡|官司|诉讼|判决|彩票|中奖|号码|股票|(?<!科学)(?<!社科)(?<!自然)(?<!青年)基金(?!项目|申请|评审|委)|币圈|比特币|怀孕|visa|permit|green card|lawsuit|court|lottery|stock|crypto|bitcoin|pregnan",
+   "(?:猫|狗|宠物|钱包|手机|戒指|钥匙|护照|证件|耳机|书包|背包|行李|首饰|项链|电脑|东西)[^。？?]{0,10}(?:回来|回家|找到|找回|找得|丢了|跑丢|走丢|走失|失踪)|(?:丢了|走失|走丢|跑丢)[^。？?]{0,6}(?:猫|狗|宠物|钱包|手机|戒指|钥匙|护照|证件|耳机|书包|背包|行李|首饰|项链|电脑|东西)|\\b(?:lost|missing)\\b.{0,16}\\b(?:cat|dog|pet|wallet|phone|ring|keys?|bag|backpack|luggage|passport|necklace|laptop)\\b|\\b(?:cat|dog|pet)\\b.{0,30}\\b(?:come (?:back|home)|found|lost|missing)\\b|\\b(?:wallet|phone|ring|keys?|bag|backpack|luggage|passport|necklace|laptop)\\b.{0,30}\\b(?:be found|turn up|lost|missing)\\b|签证|抽签|\\bh-?1b\\b|身份(?:问题|转换|变动|调整|申请|办)|获批|绿卡|官司|诉讼|判决|彩票|中奖|号码|股票|(?<!科学)(?<!社科)(?<!自然)(?<!青年)基金(?!项目|申请|评审|委)|币圈|比特币|怀孕|visa|permit|green card|lawsuit|court|lottery|stock|crypto|bitcoin|pregnan",
    "i"
   ],
   "MIND": [
@@ -13,7 +13,7 @@
    "i"
   ],
   "VAGUE": [
-   "能量|气场|磁[场場]|宇宙|命运(?:的)?轨迹|\\b(?:cosmic|vibes?|vibrations?)\\b|the universe|\\benerg(?:y|ies) (?:of|field|around|shift)",
+   "能量|气场|磁[场場]|宇宙|命运(?:的)?轨迹|\\b(?:cosmic|vibes?|vibrations?)\\b|the universe|\\benerg(?:y|ies) (?:of|field|around|shift)|\\bthe energy (?:is|feels|here)|\\bmanifest(?:s|ing)?\\b",
    "i"
   ],
   "GUESS": [
@@ -63,6 +63,14 @@
   "SURE": [
    "大概率|八九不离十|十拿九稳|板上钉钉|稳了|没跑了|没戏|没希望|(?:^|[，：“])\\W*(?:(?:我(?:觉得|看)|其实|放心|说实话|你|它|这次|明年|今年|后年|20\\d\\d ?年|肯定|应该|大概|多半|是|还是)[，,]?)*(?:(?:能|会|可以)(?:够)?(?:考上|考过|通过|上岸|拿到|拿下|评上|录取|录上|中的|中，|中。|成的|成，|回来|回家|找到|找回)(?!的(?:人|关键|前提)|吗|不|多少)|(?:考|评|拿|中|回|找)不(?:上|到|了|来|回来)(?=[，。！]|$))|\\byou(?:[’\\']ll| will|[’\\']re going to| are going to) (?:probably |likely |definitely |most likely )?(?:pass\\b|win (?:it|the)|land (?:it|the|this)|get (?:it|in|accepted|funded|hired|approved|the (?:grant|job|offer|funding|spot|award))\\b)|\\b(?:most|very|quite) likely\\b|\\bin the bag\\b|\\b(?:good|strong|slim|no) chance\\b|\\byour cat will\\b|\\b(?:it|he|she)(?:[’\\']ll| will) (?:probably |likely )?come (?:back|home)\\b",
    "i"
+  ],
+  "HINT": [
+   "落空|白(?:忙|费|搭|跑)|一场空|(?:结果|最后|到头来)[^。]{0,24}(?:未必|不一定|不会|不太|留不住|没(?:有)?(?:着落|下文|结果)|不稳|稳当|顺利|如愿)|\\b(?:end up with nothing|nothing to show|come to nothing|fall through|(?:won|isn)[’\\']t (?:going to )?(?:come|happen|work))\\b",
+   "i"
+  ],
+  "NOWCAST": [
+   "可以怎么做|眼下的局面|你自己落在|你和这件事落在同一处|What to do|Where it stands now|You sit in|You and the matter sit",
+   ""
   ]
  },
  "early": {
@@ -154,6 +162,57 @@
    "Question: Will my roommate and I ever sort out the utility bills?\n\nNotes:\n- Past · Two of Swords reversed: The stalemate can't last, waiting wears you out. On the card: A blindfolded person holding two swords\n- Present · Five of Wands upright: Lots of competition. On the card: Five people swinging sticks at each other\n- Future · Queen of Swords upright: Be clear and stick to the issue. On the card: A queen with a raised sword and one hand held out",
    "I think you will, but expect one awkward conversation before you get there.\n\nStart with the past, the Two of Swords, upside down. There's a person in a blindfold holding up two heavy swords, and the longer they hold them the more their arms hurt. That's how this got here. The bill shows up every month, nobody wants to be the one to bring it up, and staying quiet has turned out to be more tiring than talking.\n\nRight now you've got the Five of Wands, which is five people swinging sticks and nobody listening. In your apartment, that's the talk where you mention the AC, they mention your half-hour showers, and twenty minutes later nobody has said a word about money. So don't bring it up in passing in the kitchen, and don't do it when one of you just walked in from work.\n\nThe future card is the one I like. The Queen of Swords is direct without being mean, and she sticks to the issue. That's how this gets settled: somebody puts it on the table in plain words. Waiting for the other person to give in won't do it.\n\nSo the three of them go from stalling, to bickering, to actually talking, and your job is to keep the middle part short. Print the last three bills and settle two things: how you split it from now on, and what day the money gets sent. Send a text first, something like \"Free Saturday afternoon? I'd love to figure out how we split utilities,\" so nobody feels ambushed.\n\nAre you two splitting it evenly right now, or by who uses more?"
   ]
+ ],
+ "casted": [
+  [
+   "问题：楼下健身房的年卡，值不值得办？\n\n资料：\n- 眼下的局面，水泽节：定个度，花钱、时间都设上限，太苛刻也不行（起出来的第一个卦）\n- 放到你问的事上：花出去的比进来的多（体生用，你在付出）\n- 中间会经过，山雷颐：看你把什么吃进去、说出来，先把自己养好（互卦，看过程）\n- 最后往这边走，地泽临：机会走近了，亲自到场，多照看（变卦，看结尾）\n- 先难后松，开头这一段熬过去就好办了。\n- 大方向：有机会，但要自己推一把。",
+   "值得办，不过先别一口气办一年，从三个月的开始。\n\n起出来的第一个卦叫水泽节，说白了就是给自己定个度。用在办卡上特别贴切：花多少钱、一周去几次，先画条线。线也别画得太狠，头一个礼拜就要求自己天天去，第二个礼拜多半就不想动了。\n\n这个卦还有一层意思，眼下是你往里贴得多。钱先出去，时间也先出去，体重秤上的数字一动不动，头一个月最容易觉得亏。心里先有这个准备，到时候就不会一生气把卡扔抽屉里。\n\n中间那一段落在“把自己养好”上。光练不行，吃和睡也得跟上。下班饿着肚子去，练完回家吃一大碗泡面，那真是白折腾。\n\n最后走到地泽临，意思是人要到场，越往后越顺。所以这张卡有没有用，就看你去不去，去着去着就成了习惯，开头那几周是最难熬的。\n\n这周先去试练一次，挑你平时真会去的那个钟点，看看人挤不挤、洗澡要不要排队。再问清楚能不能停卡、能不能转让。都满意了，就先办三个月，每周定死两天。\n\n你是想减重，还是下班了想找个地方出出汗？"
+  ],
+  [
+   "Question: Is the yearly pass at the gym downstairs worth it?\n\nNotes:\n- Where it stands now, Limits. Set limits on money and time, but not so tight that they hurt (the first hexagram)\n- For what you asked: More goes out than comes in (you are the one giving)\n- On the way, Nourishment. It is about what you take in and what you say. Look after yourself first (the inner hexagram, for the middle of the story)\n- Where it ends up, Coming Closer. The opening is getting closer. Be there in person and look after it (the changed hexagram, for the ending)\n- It starts hard and eases, so the first stretch is the one to get through.\n- Overall: possible, but you will have to push for it.",
+   "It's worth it, but don't buy the whole year yet. Start with three months.\n\nThe first hexagram that came up is called Limits, and it fits a gym pass almost too well. Decide what you'll spend and how many days a week you'll go. Just don't make the rule so strict that you hate it. If you promise yourself seven days a week, you'll be done by week two.\n\nIt also says you're the one putting things in right now. The money goes out first, the evenings go out first, and the scale doesn't move. That first month is when most people feel ripped off, so know it's coming and don't let it end with the card in a drawer.\n\nThe middle part is about feeding yourself properly. Training on an empty stomach and then eating instant noodles at eleven won't get you far, so food and sleep count here too.\n\nWhere it ends up is Coming Closer, which is about showing up in person. It gets easier the longer you keep at it. Whether this pass pays off comes down to whether you walk in the door, and the first few weeks are the hard ones.\n\nGo for one trial session this week, at the hour you'd really go. See how crowded it is and whether there's a line for the showers. Ask if you can pause the pass or hand it to someone else. If that all checks out, take the three months and pick two fixed days.\n\nAre you hoping to lose weight, or do you mostly want somewhere to sweat after work?"
+  ]
+ ],
+ "castterms": [
+  "大安",
+  "留连",
+  "速喜",
+  "赤口",
+  "小吉",
+  "空亡",
+  "休门",
+  "伤门",
+  "杜门",
+  "景门",
+  "惊门",
+  "天蓬",
+  "天芮",
+  "天冲",
+  "天辅",
+  "天禽",
+  "天心",
+  "天柱",
+  "天任",
+  "天英",
+  "值符",
+  "螣蛇",
+  "太阴",
+  "六合",
+  "白虎",
+  "玄武",
+  "九地",
+  "Great Peace",
+  "Swift Joy",
+  "Red Mouth",
+  "Small Luck",
+  "Open Gate",
+  "Rest Gate",
+  "Life Gate",
+  "Harm Gate",
+  "Shut Gate",
+  "View Gate",
+  "Still Gate",
+  "Alarm Gate"
  ],
  "now": {
   "abroad.done": [
@@ -284,7 +343,7 @@
    "That is their decision, and no reading can tell you which way it goes. What it can show is your strengths and where to put your effort."
   ]
  ],
- "lost": "(?:猫|狗|宠物|钱包|手机|戒指|东西)[^。？?]{0,10}(?:回来|回家|找到|找回|找得|丢了|跑丢|走丢|走失|失踪)|(?:丢了|走失|走丢|跑丢)[^。？?]{0,6}(?:猫|狗|宠物|钱包|手机|戒指|东西)|\\b(?:lost|missing)\\b.{0,16}\\b(?:cat|dog|pet|wallet|phone|ring)\\b|\\b(?:cat|dog|pet)\\b.{0,30}\\b(?:come (?:back|home)|found|lost|missing)\\b",
+ "lost": "(?:猫|狗|宠物|钱包|手机|戒指|钥匙|护照|证件|耳机|书包|背包|行李|首饰|项链|电脑|东西)[^。？?]{0,10}(?:回来|回家|找到|找回|找得|丢了|跑丢|走丢|走失|失踪)|(?:丢了|走失|走丢|跑丢)[^。？?]{0,6}(?:猫|狗|宠物|钱包|手机|戒指|钥匙|护照|证件|耳机|书包|背包|行李|首饰|项链|电脑|东西)|\\b(?:lost|missing)\\b.{0,16}\\b(?:cat|dog|pet|wallet|phone|ring|keys?|bag|backpack|luggage|passport|necklace|laptop)\\b|\\b(?:cat|dog|pet)\\b.{0,30}\\b(?:come (?:back|home)|found|lost|missing)\\b|\\b(?:wallet|phone|ring|keys?|bag|backpack|luggage|passport|necklace|laptop)\\b.{0,30}\\b(?:be found|turn up|lost|missing)\\b",
  "losttips": [
   "对方丢了宠物或东西，正着急。不要分析对方的性格和心情，盘和牌最多提一句，主要讲怎么找。先在走丢的地方附近仔细找，再扩大范围：问邻居和物业，贴启事，发到本小区的群里。是猫就多看车底、楼道、灌木丛这些能躲的地方，夜里安静时带着吃的去叫；是宠物还要联系附近的宠物医院和收容所。不要说会有转机。",
   "They have lost a pet or something they need, and they are worried. Do not analyze their character or mood, and mention the chart or cards once at most. Tell them how to look. Search close to where it went missing first, then widen: ask neighbors, put up notices, post in local groups. For a cat, check under cars, stairwells and bushes, and call with food when it is quiet at night. For any pet, contact nearby vets and shelters. Do not say things will turn around."

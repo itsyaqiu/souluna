@@ -1,20 +1,23 @@
-# Souluna · 灵犀
+# Souluna
 
-Souluna is a bilingual web app for exploring BaZi (Four Pillars), Western astrology and Tarot. Ask a question in Chinese or English and it answers in plain, conversational language, with references.
+Souluna is a bilingual web app for exploring BaZi (Four Pillars), Western astrology, Tarot and three traditional Chinese casting methods. Ask a question in Chinese or English and it answers in plain, conversational language, with references.
 
 **Try it:** https://itsyaqiu.github.io/souluna/ (free, with AI-written answers up to a daily limit)
 
 **Status:** in development. The public page uses Gemma 4 26B on Cloudflare Workers AI, within its free daily allowance. The version on the original Mac uses a smaller Gemma 4 model on the same machine and no outside AI service.
 
-**Start here** · [App folder](outputs/Souluna/) · [中文说明](outputs/Souluna/README.md) · [Sources](outputs/Souluna/sources.md) · [Evaluation reports](reports/index.html) · [File inventory](FILES.tsv)
+**Start here** · [App folder](outputs/Souluna/) · [Guide in Chinese](outputs/Souluna/README.md) · [Sources](outputs/Souluna/sources.md) · [Evaluation reports](reports/index.html) · [File inventory](FILES.tsv)
 
 ## What it does
 
-- **Charts by default.** Questions are read from the BaZi and birth charts. Cards are drawn only when you press Draw or ask for them, for example “draw three cards” or 抽牌.
-- **Calculated facts, written by AI.** The page works out the charts, cards and years. The model only puts them into words, and code checks card names, houses and years before an answer is shown.
+- **Charts by default.** Questions are read from the BaZi and birth charts. Cards are drawn only when you press Draw or ask for them, for example “draw three cards”.
+- **Three casting methods.** Xiao Liu Ren, Plum Blossom (Mei Hua Yi Shu) and Qi Men Dun Jia run only when you press Cast or name one in your question. They use the time you ask, or numbers you give for the first two, and need no birth details. The meanings come from [public-domain books](outputs/Souluna/knowledge/divination/), and the overall lean is scored with rules written for this project.
+- **Calculated facts, written by AI.** The page works out the charts, cards, casts and years. The model only puts them into words, and code checks names, houses and years before an answer is shown.
+- **Clear about its limits.** Visas, court cases, lotteries, markets, pregnancy, lost pets and belongings, and results decided by examiners, reviewers or employers cannot be read from a chart, a card or a cast. The answer says so first, then covers strengths and what to do.
 - **References.** Small numbers in an answer open a list of what each paragraph draws on, with links. Most chart lines link to their own sources.
 - **Past, present and future.** Up to ten past years, this year and the next five, based on year pillars and Jupiter and Saturn transits, using rules written for this project. Past years are the same rules run backwards, so readers can compare them with what happened.
 - **No assumptions about you.** A chart cannot show whether you already live abroad, have immigrated or are married. For those questions the app asks before it answers and remembers your choice for that chat.
+- **City lists.** Birth cities come from lists covering China, the US and 240 other countries and regions, about 39,000 places. Choosing one fills in its coordinates and time zone.
 - **Folded sections.** BaZi, birth chart and the outlook stay closed until clicked.
 - **Two languages.** The language button also translates the questions and answers already on the page.
 
@@ -22,10 +25,10 @@ Souluna is a bilingual web app for exploring BaZi (Four Pillars), Western astrol
 
 | Answer | Written by |
 |---|---|
-| Full reading (细批) on the public page | **Gemma 4 26B** on Cloudflare, with the same prompts and checks |
-| Full reading (细批) on the Mac | The original **Gemma 4 E4B** with the adapter switched off |
+| Full reading on the public page | **Gemma 4 26B** on Cloudflare, with the same prompts and checks |
+| Full reading on the Mac | The original **Gemma 4 E4B** with the adapter switched off |
 | Short cited answer, used on the Mac when a full reading fails its checks | Gemma 4 E4B with the **v4 LoRA adapter** |
-| General guidance (本地参考) | Offline rules, no model |
+| General guidance, shown when no AI answer is available | Offline rules, no model |
 
 Later training rounds did not replace v4. Round 7 was a tie on using all sources (6 of 8 questions each). [Round 8](outputs/Souluna/model/synthesis/README8.md) passed 46 of 54 held-out questions against 50 for v4. [Round 9](outputs/Souluna/model/synthesis/report9.md) passed 86 of 94 against 91, and a blind review was tied at 38 wins each.
 
@@ -33,11 +36,13 @@ Later training rounds did not replace v4. Round 7 was a tie on using all sources
 
 [online](outputs/Souluna/online/) holds the small service behind the public page. Each visitor gets about 20 answers a day, and all visitors share Cloudflare's free allowance. When either runs out, the page says so and shows what the charts contain.
 
-The page sends the question, earlier messages in the chat and the chart facts used. It does not send the birth date, time or place from the form. Souluna does not store or log any of it. To count use, the service keeps a scrambled form of the visitor's address for about a day.
+The page sends the question, earlier messages in the chat and the chart, card or casting results used. It does not send the birth date, time or place from the form. Souluna does not store or log any of this unless a visitor chooses to share it with a rating. To count use, the service keeps a scrambled form of the visitor's address for about a day.
+
+The 👍 and 👎 buttons under each AI answer save the rating, reasons, topics, language and day. The question, answer and any suggestion are saved only when the visitor ticks the box to share them. Only the owner can read or delete these ratings.
 
 ## Run the current version on the original Mac
 
-1. Open [the application folder](outputs/Souluna/) in Finder and double-click `打开灵犀.command`. Alternatively, run the following from the folder containing this README.
+1. Open [the application folder](outputs/Souluna/) in Finder and double-click `start-local.command`. Alternatively, run the following from the folder containing this README.
 2. Keep the terminal window open and visit [Souluna](http://127.0.0.1:4187/).
 3. Look for **Local AI · Gemma 4** in the footer. The [status endpoint](http://127.0.0.1:4187/status) should show `local: true`, `reading: true` and `stale: false`. If `stale` is true, the code has changed since the server started, so launch it again.
 
@@ -50,7 +55,7 @@ Opening [index.html](outputs/Souluna/index.html) directly gives access to the bu
 
 Guest access is available. Local account records stay in the current browser. Reloading ends the session and clears chats. Birth details stay in the browser only if you tick the box to remember them, and the birth form can delete them. Save any answers you want to keep before refreshing. The app does not automatically train on conversations.
 
-The 👍 and 👎 buttons under each AI answer save a rating to `work/ratings/ratings.jsonl` on the same computer. Each entry holds the question, the answer, related earlier messages, the chart facts used and any reason you add. The birth date, time and place from the form are not included. The file stays out of Git, and **My ratings** at the bottom of the page can delete one entry or all of them.
+On the Mac, the 👍 and 👎 buttons save a rating to `work/ratings/ratings.jsonl` on the same computer. Each entry holds the question, the answer, related earlier messages, the chart facts used and any reason you add. The birth date, time and place from the form are not included. The file stays out of Git, and **My ratings** at the bottom of the page can delete one entry or all of them.
 
 ## Checks
 
@@ -86,6 +91,8 @@ All paths are relative to this workspace. The [inventory](FILES.tsv) lists every
 | [reading.py](outputs/Souluna/model/synthesis/reading.py) · [translate.py](outputs/Souluna/model/synthesis/translate.py) | Full readings with their checks, and translation when the language is switched. |
 | [flights.json](outputs/Souluna/src/flights.json) · [planets.json](outputs/Souluna/src/planets.json) · [cites.js](outputs/Souluna/src/cites.js) | 144 house-ruler readings, 120 planet-in-house readings, and the links to their sources. |
 | [findings.js](outputs/Souluna/src/findings.js) · [forecast.js](outputs/Souluna/src/forecast.js) · [plain.json](outputs/Souluna/src/plain.json) | What the charts show, the five-year outlook, and plain-language card meanings. |
+| [cast.js](outputs/Souluna/src/cast.js) · [castread.js](outputs/Souluna/src/castread.js) · [divination.json](outputs/Souluna/src/divination.json) | The three casting methods: arithmetic, plain-language results, and 134 library entries built from [quoted sources](outputs/Souluna/knowledge/divination/). |
+| [places.js](outputs/Souluna/src/places.js) · [city data](outputs/Souluna/knowledge/places/) | The birth city lists and how they were made. |
 | [db.json](outputs/Souluna/src/db.json) · [topics.json](outputs/Souluna/src/topics.json) · [Sources](outputs/Souluna/sources.md) | Knowledge and topic files used by the web application. |
 | [classics.json](outputs/Souluna/src/classics.json) · [builder and source texts](outputs/Souluna/knowledge/) | 250 entries from public-domain books, explained in plain Chinese with the original quote after it. The builder checks each quotation against the stored source text. Shown as sources under answers and not sent to the model. |
 | [outputs/rag-v3](outputs/rag-v3/) · [Sources](outputs/rag-v3/sources.md) | Standalone bilingual library with 1,412 core entries and 4,123 optional combinations. Import coverage differs from the web app. |
