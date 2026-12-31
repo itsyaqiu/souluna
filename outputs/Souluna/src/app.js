@@ -6,6 +6,7 @@ let creative=false,outdated=false,canRate=false
 import {combine,plan,topicsFor,requested,wantsDraw,bareDraw,wantsChart,drawCount} from './mix.js'
 import {isReply,shownQ} from './context.js'
 import {rate,ratingList} from './feedback.js'
+import {local,site,api,hasAI} from './service.js'
 import {situationOf,said as saidSo,choices} from './situation.js'
 import baseDB from './db.json'
 import classics from './classics.json'
@@ -59,7 +60,7 @@ function art(i,id=i){
 function head(){
  document.title=en?'Souluna · 灵犀':'灵犀 · Souluna';document.body.className=en?'en':'';document.documentElement.lang=en?'en':'zh'
  $('header').innerHTML=`<div class="brand">${logo}<b>灵犀</b><small>Souluna</small></div><div class="right"><button id="hist">${icon('clock')}${t('历史记录','History')}</button><i></i><button id="lang">${icon('globe')}${t('EN','中文')}</button><button id="account">${label(t)}</button></div>`
- $('footer').innerHTML=`<button id="library">${t('✧ 知识库','✧ Library')}</button>${canRate?'<button id="ratings">'+t('我的评价','My ratings')+'</button>':''}<span>${t('仅供娱乐与自我探索','For reflection and entertainment')}</span><span>●　${creative?t('本机 AI · Gemma 4','Local AI · Gemma 4'):localModel?t('本机 AI','Local AI'):model?'AI + RAG':t('本地解读','Local reading')}</span>`
+ $('footer').innerHTML=`<button id="library">${t('✧ 知识库','✧ Library')}</button>${canRate?'<button id="ratings">'+t('我的评价','My ratings')+'</button>':''}<span>${t('仅供娱乐与自我探索','For reflection and entertainment')}</span><span>●　${creative&&site?t('线上 AI · Gemma 4','Online AI · Gemma 4'):creative?t('本机 AI · Gemma 4','Local AI · Gemma 4'):localModel?t('本机 AI','Local AI'):model?'AI + RAG':t('本地解读','Local reading')}</span>`
  $('#account').onclick=()=>account(t,logo,()=>{saveForm();render()})
  $('#lang').onclick=()=>{saveForm();en=!en;for(const m of mix?.chat||[]){m.want=en;m.stuck=false;if(m.said?.[+en]?.done){m.en=en;m.turning=false;m.generated=m.said[+en].generated}}render()};$('#hist').onclick=hist;$('#library').onclick=library;if(canRate)$('#ratings').onclick=()=>ratingList(pop,{t,esc})
 }
@@ -143,7 +144,7 @@ function birth(host='#birthHost'){
 // The question needs a chart: ask for birth details first, then answer. Closing the box answers without a chart.
 function askBirth(msg){
  const state=mix
- pop(t('先填一下出生资料','First, your birth details'),'<p>'+t('要看「'+esc(msg.q)+'」，需要用你的出生信息排星盘和八字。填好后会自动开始解读。','To answer “'+esc(msg.q)+'”, I need your birth details to draw up your chart. Your reading starts as soon as you submit them.')+'</p><div id="birthAsk"></div><button type="button" id="skipBirth" class="pill">'+t('先不填，直接回答','Skip and answer without my chart')+'</button><p class="hint">'+t('不知道出生时间也可以先跳过。资料只留在这个浏览器里，不会上传。','Don’t know your birth time? You can skip this. Your details stay in this browser and are never uploaded.')+'</p>')
+ pop(t('先填一下出生资料','First, your birth details'),'<p>'+t('要看「'+esc(msg.q)+'」，需要用你的出生信息排星盘和八字。填好后会自动开始解读。','To answer “'+esc(msg.q)+'”, I need your birth details to draw up your chart. Your reading starts as soon as you submit them.')+'</p><div id="birthAsk"></div><button type="button" id="skipBirth" class="pill">'+t('先不填，直接回答','Skip and answer without my chart')+'</button><p class="hint">'+t('不知道出生时间也可以先跳过。'+(site&&hasAI?'出生日期、时间和地点只留在这个浏览器里，发给线上 AI 的是问题和排出来的盘。':'资料只留在这个浏览器里，不会上传。'),'Don’t know your birth time? You can skip this. '+(site&&hasAI?'Your birth date, time and place stay in this browser. The online AI gets your question and the chart results.':'Your details stay in this browser and are never uploaded.'))+'</p>')
  birth('#birthAsk')
  $('#skipBirth').onclick=()=>modal.close()
  modal.addEventListener('close',()=>{
@@ -316,8 +317,10 @@ function mixPage(){
  const labels=names()
  const currentKey=()=>state.chat.slice().reverse().find(x=>x.keys.length)?.keys||state.previous||detect(d?.q||'')
  
+ // Why there is no AI answer on the public site, in words a visitor can use.
+ const noAI=m=>!site||!m.why?'':{visitor:t('你今天的免费 AI 次数用完了，明天可以再来。先看看命盘里算出来的内容。','You have used today’s free AI answers. Come back tomorrow. Here is what your chart shows meanwhile.'),daily:t('今天全站的免费 AI 次数用完了，明天会恢复。先看看命盘里算出来的内容。','Today’s free AI answers for the whole site are used up and return tomorrow. Here is what your chart shows meanwhile.'),busy:t('问得有点快，等一分钟再试。','That was a little fast. Try again in a minute.')}[m.why]||t('AI 这次没能写出合格的回答，可以换个说法再问一次。','The AI could not write a sound answer this time. Try asking it another way.')
  const envNow=()=>({t,en,by,esc,proof,names:names(),labels:topicLabels(),keys:topicList})
- const rated=m=>canRate&&m.generated&&!m.waiting&&!m.loading&&!m.turning
+ const written=m=>m.generated&&!m.waiting&&!m.loading&&!m.turning
  function transcript(){
   const shown=[]
   $('#chat').innerHTML=state.chat.map(m=>inLang(m.en,()=>{
@@ -332,16 +335,16 @@ function mixPage(){
    const ahead=!m.waiting&&!m.wellness&&!m.factOnly&&selected.some((c,i)=>i&&c)&&(facts||timing(m.q))?showForecast(forecast(m,selected,env),m,env):''
    const dealt=selected[0]&&!m.waiting&&!m.wellness&&(m.drawn||!shown.includes(m.deck))?spreadHTML(selected[0],shown.length+'-'+state.chat.indexOf(m)):''
    if(selected[0])shown.push(m.deck)
-   const text=m.factOnly&&facts?proof({facts:[],refs:m.factRefs}):m.waiting?'<p role="status">'+t('等你填好出生资料，就开始解读…','Waiting for your birth details…')+'</p>':generated(m,env)||(m.wellness?localReflection(m,env):'<small>'+t('本地参考 · 未使用自由生成','General guidance · Not written by AI')+'</small>'+combine(m,selected,env))
-   return '<div class="bubble usr">'+esc(shownQ(m))+'</div>'+(m.asking?'<p class="hint turning" role="status">'+(m.want?'Translating into English…':'正在翻译成中文…')+'</p>':'')+'<div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+(m.about&&rated(m)?'<div class="standing"><span>'+t('你现在的情况：','Where you are now:')+'</span>'+choices(m.about,t).map(([k,v])=>'<button type="button" data-now="'+k+'" aria-pressed="'+(m.now===k)+'">'+v+'</button>').join('')+(m.now==='ask'?'<small>'+t('盘里看不出来。选一下，会按你的情况重讲。','The chart cannot show this. Pick one for a reading that fits.')+'</small>':'')+'</div>':'')+dealt+(m.factOnly?facts+text:((facts||dealt||ahead)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+(rated(m)?'<div class="rate"></div>':'')+'</div>'
+   const text=m.holding?'<div class="standing first"><p>'+(m.about==='marriage'?t('先问一句：你现在结婚了吗？盘里看不出来，说清楚了才能讲到点子上。','One quick question first: are you married? The chart cannot show it, and the reading depends on it.'):t('先问一句：你现在人在哪？盘里看不出来，说清楚了才能讲到点子上。','One quick question first: where are you now? The chart cannot show it, and the reading depends on it.'))+'</p>'+choices(m.about,t).map(([k,v])=>'<button type="button" data-now="'+k+'">'+v+'</button>').join('')+'<button type="button" class="skip" data-now="ask">'+t('先不说，都讲讲','Skip, cover both')+'</button></div>':m.factOnly&&facts?proof({facts:[],refs:m.factRefs}):m.waiting?'<p role="status">'+t('等你填好出生资料，就开始解读…','Waiting for your birth details…')+'</p>':generated(m,env)||(noAI(m)?'<p class="hint">'+noAI(m)+'</p>':'')+(m.wellness?localReflection(m,env):'<small>'+t('本地参考 · 未使用自由生成','General guidance · Not written by AI')+'</small>'+combine(m,selected,env))
+   return '<div class="bubble usr">'+esc(shownQ(m))+'</div>'+(m.asking?'<p class="hint turning" role="status">'+(m.want?'Translating into English…':'正在翻译成中文…')+'</p>':'')+'<div class="mixed-answer"><div class="signature">'+logo+'<b>'+t('灵犀','Souluna')+'</b></div>'+(m.about&&written(m)?'<div class="standing"><span>'+t('你现在的情况：','Where you are now:')+'</span>'+choices(m.about,t).map(([k,v])=>'<button type="button" data-now="'+k+'" aria-pressed="'+(m.now===k)+'">'+v+'</button>').join('')+(m.now==='ask'?'<small>'+t('选一下，会按你的情况重讲。','Pick one for a reading that fits.')+'</small>':'')+'</div>':'')+dealt+(m.factOnly?facts+text:((facts||dealt||ahead)?'<h3 class="together">'+t('结合你的问题看','Your reading')+'</h3>':'')+text+facts+ahead)+(canRate&&written(m)?'<div class="rate"></div>':'')+'</div>'
   })).join('')
   // Remember what the reader opened, because the chat is drawn again after every message.
   const groups=[...document.querySelectorAll('#chat .mixed-answer')]
   groups.forEach((g,i)=>{
    const m=state.chat[i];if(!m)return
    g.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{
-    if(state.busy||state.turning||m.now===b.dataset.now)return
-    m.now=(state.now??={})[m.about]=b.dataset.now
+    if(state.busy||state.turning||!m.holding&&m.now===b.dataset.now)return
+    m.now=(state.now??={})[m.about]=b.dataset.now;m.asked=true;m.holding=false
     // The old answer goes, the question keeps both languages.
     if(m.said)for(const k of Object.keys(m.said))m.said[k]={q:m.said[k].q}
     m.generated=null;run(m)
@@ -368,6 +371,7 @@ function mixPage(){
  <div class="attachments"><button id="editMix" type="button" class="pill" aria-expanded="${editing}"><span aria-hidden="true">${editing?'−':'＋'}</span>${editing?t('收起资料','Close form'):b?t('修改出生资料','Edit birth details'):t('添加出生资料','Add birth details')}</button>
  <div class="draw-tool"><select id="spread" aria-label="${t('牌阵','Spread')}">${SPREADS.map(([k,,z,e])=>'<option value="'+k+'" '+(spread===k?'selected':'')+'>'+t(z,e)+'</option>').join('')}</select><button id="mixDraw" class="pill">${icon('cards')}${d?t('重新抽牌','Redraw'):t('抽牌','Draw')}</button></div></div>
  </div>
+ ${site?'<p class="hint notice">'+(creative?t('回答由线上 AI 书写。你的问题、上文和用到的命盘线索会发给 Cloudflare 的 AI，不含出生日期、时间和地点，灵犀不保存。请不要写姓名、证件号等隐私。','Answers are written by an online AI. Your question, earlier messages and the chart facts used are sent to Cloudflare’s AI, without your birth date, time or place. Souluna does not store them. Please leave out names, ID numbers and other private details.'):t('线上版暂时没有 AI，回答是预先写好的文字。命盘、往回看和往后五年都是按你的资料算的。','The online version has no AI for now, so answers use prewritten text. Charts, past years and the next five years are calculated from your details.'))+'</p>':''}
  <div class="topics shortcuts">${topicOrder.map(i=>'<button data-mix-topic="'+i+'">'+topicLabels()[i]+'</button>').join('')}</div>
  </div><div class="more"><div id="birthHost"></div>
  ${b||d?`<details class="sessionData"><summary><b>${t('命盘与牌面','Charts and cards')}</b><span>${esc([b&&b.day+' · '+b.time+' · '+cities[b.city][+en],d&&d.pick.length+t(' 张牌',' cards')].filter(Boolean).join('　'))}</span></summary>
@@ -406,12 +410,14 @@ function mixPage(){
  })
  async function run(msg){
   if(!creative)return
+  // Ask before answering. An answer that guesses wrong here is no use to anyone.
+  if(msg.now==='ask'&&!msg.asked&&state.now?.[msg.about]!=='ask'){msg.holding=true;transcript();toLatest();return}
   msg.loading=true;state.busy=true
   form.querySelector('button').disabled=true
   $('#editMix').disabled=$('#mixDraw').disabled=true
   transcript()
   try{await inLang(msg.en,()=>compose(state,msg,charts(msg.birth,msg.deck).map((v,i)=>msg.ids.includes(i)?v:null),envNow()))}
-  catch{msg.generated=null}
+  catch(e){msg.generated=null;msg.why=e?.message}
   finally{
    msg.loading=false;state.busy=false
    if(mix===state){
@@ -434,7 +440,7 @@ function mixPage(){
   state.turning=true
   const redraw=()=>{if(mix===state)state.redraw()}
   try{
-   for(let m;m=state.chat.slice().reverse().find(m=>m.want!=null&&m.want!==m.en&&!m.stuck&&!m.loading&&!m.redo);){
+   for(let m;m=state.chat.slice().reverse().find(m=>m.want!=null&&m.want!==m.en&&!m.stuck&&!m.loading&&!m.redo&&!m.holding);){
     const from=m.en,to=m.want,said=m.said??={},v=m.generated
     said[+from]={q:said[+from]?.q||m.q,generated:v,done:true}
     if(said[+to]?.done){m.en=to;m.generated=said[+to].generated;redraw();continue}
@@ -516,4 +522,4 @@ function mixPage(){
 
 function render(){head();mixPage()}
 openMix()
-if(location.protocol==='http:'&&location.hostname==='127.0.0.1')fetch('/status').then(r=>r.json()).then(r=>{model=r.model===true;localModel=r.local===true;creative=localModel&&r.synthesis===true;canRate=r.ratings===true;outdated=creative&&(r.reading!==true||r.stale===true);if(model){saveForm();render()}}).catch(()=>{})
+if(hasAI)fetch(api+'/status').then(r=>r.json()).then(r=>{model=r.model===true;localModel=r.local===true;creative=(localModel||site&&r.online===true)&&r.synthesis===true;canRate=local&&r.ratings===true;outdated=local&&creative&&(r.reading!==true||r.stale===true);if(model){saveForm();render()}}).catch(()=>{})

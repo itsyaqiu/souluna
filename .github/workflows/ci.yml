@@ -25,7 +25,7 @@ jobs:
       - run: npm ci
         working-directory: outputs/Souluna/src
       - run: ./ci.sh
-  # Publishes the page without the AI. Only a version that passed the checks goes online.
+  # Publishes the page. The AI service is published separately, see outputs/Souluna/online. Only a version that passed the checks goes online.
   site:
     needs: test
     if: github.event_name == 'push'

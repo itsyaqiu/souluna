@@ -130,6 +130,8 @@ Are you two splitting it evenly right now, or by who uses more?'''))
 # Whether someone is already abroad or married is not in the chart. The page sends what they said, or 'ask'.
 NOW={('abroad','done'):('对方已经在国外生活了，这是对方自己说的，不是盘里看出来的。不要讲什么时候才能出去，也不要劝先准备好再出去。讲盘里哪几点和“已经走出去了”对得上，对不上的就直说看不出来，不要硬圆。往后几年讲在外面的日子：安顿、工作、搬家换城市、留下还是回来。',
   'They already live abroad. They told you so, the chart did not show it. Do not talk about when they will get to go or tell them to prepare before leaving. Say which points in the chart fit having moved, and say plainly when one does not. The coming years are about life there: settling in, work, moving cities, staying or going back.'),
+ ('abroad','settled'):('对方已经移民定居了，这是对方自己说的，不是盘里看出来的。问适不适合移民，就讲已经定居在外面这件事适不适合这个人，不要讲该不该移民、什么时候移民、怎么准备移民。往回看时，讲以前哪几年像是搬动或定下来的年份，请对方核对，不要断定是哪一年走的。往后几年讲定居以后的日子：住处、工作、家人、要不要换城市。',
+  'They have already immigrated and settled. They told you so, the chart did not show it. If they ask whether immigrating suits them, talk about how settled life abroad suits them, never whether, when or how to immigrate. Looking back, say which past years look like years of moving or settling and invite them to check, without claiming which year they moved. The coming years are about settled life: home, work, family, changing cities.'),
  ('abroad','not'):('对方还没出国。','They have not moved abroad yet.'),
  ('abroad','ask'):('不知道对方是不是已经在国外，盘里也看不出来，所以不要当成还没出去。前两段里就分开讲：“如果你已经在国外了”，往后几年是安顿、换城市、留下还是回来；“如果你还没出去”，哪几年比较顺。',
   'You do not know whether they already live abroad, and the chart cannot show it, so do not assume they have not left. Within the first two paragraphs cover both: "If you\'re already abroad", the coming years are about settling in, changing cities, staying or going back; "If you haven\'t left yet", which years look easier.'),
@@ -137,10 +139,11 @@ NOW={('abroad','done'):('对方已经在国外生活了，这是对方自己说�
  ('marriage','not'):('对方还没结婚。','They are not married yet.'),
  ('marriage','ask'):('不知道对方是不是已经结婚，盘里也看不出来，所以不要当成还没结。前两段里就分开讲：“如果你已经结婚了”，讲两个人的日子；“如果你还没结”，哪几年比较合适。',
   'You do not know whether they are already married, and the chart cannot show it, so do not assume either. Within the first two paragraphs cover both: "If you\'re already married", life together; "If you\'re not married yet", which years suit it.')}
-TOLD={('abroad','done'):('（我已经在国外生活了。）',' (I already live abroad.)'),('marriage','done'):('（我已经结婚了。）',' (I am already married.)')}
+TOLD={('abroad','settled'):('（我已经移民定居了。）',' (I have already immigrated and settled.)'),('abroad','done'):('（我已经在国外生活了。）',' (I already live abroad.)'),('marriage','done'):('（我已经结婚了。）',' (I am already married.)')}
 # Sentences that only make sense for someone who has not left or married yet.
 EARLY={'abroad':re.compile(r'(?:等到|得等|要等).{0,24}(?:出国|出去|远行|走出去)|(?:如果|要是|一旦)你?(?:真的|真|确实)?(?:想|要|打算|决定)(?:要|去)?(?:出国|出去|走出去|远行)|(?:想|准备|打算)(?:好)?(?:出国|走出去)|(?:真正)?迈出(?:那|这)一步|还没(?:有)?(?:出国|出去|走出去)|出国的?(?:机会|时机)|\b(?:before|when|once|if) you (?:do |finally |actually |decide to )?(?:go|leave|move) (?:abroad|overseas)|chance to (?:go|move) (?:abroad|overseas)|haven[’\']t left',re.I),
  'marriage':re.compile(r'(?:什么时候|等到|得等|要等).{0,24}结婚|还没(?:有)?结婚|遇到.{0,12}(?:的人|对象|正缘)|\b(?:when|before|once) you (?:get married|marry)|meet someone|not married yet',re.I)}
+SETTLED=re.compile(r'(?:如果|要是|假如|既然)[^。，]{0,8}(?:想|要|打算|决定|考虑)[^。，]{0,4}(?:移民|定居)|(?:想|准备|打算|考虑)(?:要|去|好)?移民|移民这件事[^。]{0,20}(?:机会|时机|等)|(?:等到|得等|要等)[^。]{0,24}(?:移民|定居)|\b(?:if|when|before|once) you (?:want to |decide to |do |are ready to )?(?:immigrate|emigrate)|(?:chance|time|ready) to (?:immigrate|emigrate)',re.I)
 # What they told us must not come back as something the chart revealed.
 CREDIT=re.compile(r'(?:已经|早就)[^。]{0,20}(?:盘|八字)[^。]{0,8}(?:看到|看得|看出|显示)|(?:盘|八字)[^。]{0,8}(?:看到|看得|看出|显示)[^。]{0,12}(?:已经|早就)|\bchart (?:shows?|says?|tells? me|is showing)\b[^.]{0,30}\balready\b',re.I)
 BOTH={'abroad':re.compile(r'(?:已经|早就)(?:人)?(?:在|出|到|走|搬|住)|already (?:abroad|overseas|living|there|moved|left|gone)',re.I),'marriage':re.compile(r'(?:已经|早就)(?:结|成家|是夫妻)|already married',re.I)}
@@ -188,6 +191,15 @@ def tidy(out):
  out=re.sub(r'今年(?:（\d{4} ?年?）)?(?:底)?到明年','明年',out)
  out=re.sub(r'\*+(?=\S)|(?<=\S)\*+','',out).replace('#','');out=re.sub(r'(?m)^\s*(?:[-•*]|\d+[.、])\s+','',out)
  return re.sub(r'\n\s*\n+','\n\n',re.sub(r'\[\d+\]','',out)).strip()
+# “去年 2023 年” in 2026: the notes belong to the year itself, so the wrong word goes and the year stays.
+RELATIVE={'前年':-2,'去年':-1,'今年':0,'明年':1,'后年':2,'last':-1,'this':0,'next':1}
+WHEN=re.compile(r'(前年|去年|今年|明年|后年)(?: ?(20\d\d)( ?年)?(?!\d)|[（(](20\d\d)( ?年)?[）)])|\b(last|this|next) year(?:, (20\d\d)(?=,)| \((20\d\d)\))',re.I)
+def dated(out,today):
+ if not today:return out
+ def fix(m):
+  y=m[2] or m[4] or m[7] or m[8]
+  return m[0] if int(y)-int(today[:4])==RELATIVE[(m[1] or m[6]).lower()] else y+(m[3] or m[5] or '')
+ return WHEN.sub(fix,out)
 def split(out):
  """Sentences with their closing quotes, brackets and paragraph breaks kept."""
  return [x for x in re.findall(r'.+?(?:[。！？]+[”’」）)]*|[.!?]+[”’"\')]*(?=\s|$)|$)\s*',out,re.S) if x.strip()]
@@ -239,7 +251,7 @@ def check(out,facts,known,q,en,follow=False,last=False,now=None):
  kept='';first=('','');lost=0
  for s in split(out):
   bad=wrong(s,text,known,q,en)
-  if not bad[0] and now and now[1]=='done' and (EARLY[now[0]].search(s) or CREDIT.search(s)):bad=('now',NOW[now][en])
+  if not bad[0] and now and now[1] in ('done','settled') and (EARLY[now[0]].search(s) or CREDIT.search(s) or now[1]=='settled' and SETTLED.search(s)):bad=('now',NOW[now][en])
   if bad[0]:
    first=first if first[0] else bad;lost+=len(s)
    # Keep the paragraph break that followed the removed sentence.
@@ -270,7 +282,7 @@ def read(model,t,data,en,prior=''):
  now=standing(data);retry='';why='';today=data.get('today') if re.fullmatch(r'20\d\d-\d\d-\d\d',str(data.get('today'))) else ''
  known=q+' '+prior+(' %d %s'%(int(today[:4])+1,today) if today else '')+(' 今年快过完了' if today and int(today[5:7])>10 and not any(NOWYEAR.match(f['text']) for f in facts) else '')
  for turn in range(2):
-  with engine.adapter(model,0):raw=tidy(engine.infer(model,t,prompt(q,facts,en,prior,retry,today,now),1500,.4))
+  with engine.adapter(model,0):raw=dated(tidy(engine.infer(model,t,prompt(q,facts,en,prior,retry,today,now),1500,.4)),today)
   out,why,retry=check(raw,facts,known,q,en,bool(prior),turn>0,now)
   if not why:
    first=limit(q,en) if not prior else ''

@@ -15,6 +15,7 @@ echo '== RAG library'
 echo '== answer engine'
 (cd $A/model/synthesis && $PY test_bind.py && $PY test_engine.py)
 $PY $A/model/test_ratings.py
+PYTHON=$PY node $A/online/test.mjs
 echo '== app logic'
 cd $A/src
 node test-new-topics.cjs

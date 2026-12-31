@@ -1,0 +1,33 @@
+"""Prints what the local engine says for many inputs. test.mjs compares the online version with it."""
+import itertools,json,sys
+from pathlib import Path
+P=Path(__file__).resolve().parent
+sys.path.insert(0,str(P.parent/'model/synthesis'))
+import reading,translate,engine
+from history import turns,script
+T='2026-12-30'
+zh=[dict(source='bazi',text='说话太尖时容易得罪人（日主是辛金）'),dict(source='astro',text='没有驿马。远行那一块偏静（9宫的宫主星木星落在1宫）'),dict(source='time',text='以前，2020 年（阻力较多）：竞争和花销容易变多'),dict(source='time',text='眼下，2026 年（略有助力）：正式的职位比较容易谈成'),dict(source='time',text='大方向：近两年有机会，但要靠自己推。'),dict(source='time',text='2028 年（机会较多）：贵人帮忙'),dict(source='time',text='2030 年（阻力较多）：竞争变多')]
+en=[dict(source='bazi',text='Blunt words can cost you friends (Your Day Master is Xin Metal)'),dict(source='astro',text='You have the Traveling Horse: change comes easily (The ruler of house 9 is Jupiter, in house 1)'),dict(source='time',text='Past: 2020 (Uphill): more competition'),dict(source='time',text='Overall: openings in the next two years'),dict(source='time',text='2028 (Strong): mentors help'),dict(source='time',text='2030 (Uphill): more spending')]
+cards=[[dict(source='tarot',text='过去 · 权杖八 正位：进展很快',card='权杖八'),dict(source='tarot',text='现在 · 星币八 逆位：练手',card='星币八'),dict(source='tarot',text='将来 · 圣杯二 正位：两边对等',card='圣杯二')],[dict(source='tarot',text='Future · Eight of Wands upright: fast',card='Eight of Wands')]]
+both=[dict(source='astro',text='好的一面：顺。另一面：分开。')],[dict(source='astro',text='The good side: luck. The other side: distance.')]
+asks=[['我的事业怎么样？','我以前事业如何？','我的签证能下来吗？','买什么号码能中彩票？','他心里还有我吗？','我适合移民定居吗'],['How is my career?','How was my career so far?','Will my visa be approved?','Should I buy bitcoin?','Does he still love me?','Should I move abroad?']]
+S=[['2028 年可以放手去冲。','2030 年适合放手去冲。','2028 年最好放慢，别急。','2027 年会很顺。','2020 年那会儿多半比较累。','今年事情慢慢收尾。','他现在心里很犹豫。','这是宇宙给你的能量。','你也说过，你不服输。','你一定会成功。','你盘里有驿马，适合走动。','你盘里没有驿马。','9宫和1宫说的是远行。','你的10宫很强。','土星在压着你。','机会很大。','权杖八说的是进展很快。','星币八在讲练手。','圣杯二是两边对等。','宝剑三出来了。','签证应该能下来。','可以买几注号码。','你已经在外面站稳了。','如果你已经结婚了，就好好过日子。','等到大后年再出国。','如果你想移民，就选安静的地方。','你已经走出来了，盘里能看到。','先把手上的三件事写下来，周末挑一件做完。','能下来，而且结果不错。','he said hello.','没写完的句子'],
+ ['2028 is the year to push.','2030 is your big year, so go for it.','Take 2028 slow and be careful.','2027 looks fine.','2020 was probably tiring.','This year is wrapping up.','He probably feels confused.','The universe has good vibes for you.','You have clearly been struggling.','You will definitely make it.','You have the Traveling Horse in your chart.','There is no Traveling Horse here.','House 9 and house 1 are about travel.','Your 10th house is strong.','Saturn is slowing you down.','You have a great chance.','The Eight of Wands is about speed.','The Two of Cups shows up.','Your visa will be approved.','Buy a few tickets.',"If you're already abroad, settle in.","If you're already married, talk more.",'When you move abroad, pack light.','If you want to immigrate, pick a quiet place.','The chart shows you already left.','Write down three tasks and finish one this weekend.','加油','Unfinished sentence']]
+rows=[]
+for e in (0,1):
+ F=[zh,en][e];sets=[F,F[:2],cards[e],cards[e]+F,both[e],[f for f in F if not f['text'].startswith(('以前','眼下','Past'))]]
+ for q,f,now,prior in itertools.product(asks[e],sets,[None,*reading.NOW],['','X']):
+  h=[dict(q='旧的问题' if not e else 'Old one',a='旧的回答。' if not e else 'Old answer.')] if prior else [];pr=script(turns(dict(history=h),engine.clean),bool(e))
+  rows.append(['prompt',[q,f,bool(e),pr,'retry' if prior else '',T if len(f)!=2 else '2026-05-01',now and '.'.join(now)],reading.prompt(q,f,bool(e),pr,'retry' if prior else '',T if len(f)!=2 else '2026-05-01',now),h])
+ pad=S[e][27 if not e else 25]
+ for q,f,now in itertools.product(asks[e],sets[:4],[None,*reading.NOW]):
+  for i,s in enumerate(S[e]):
+   for text,last,follow in ((s,True,True),(' '.join([S[e][(i*7+j*5)%len(S[e])] for j in range(9)])+'\n\n'+s,i%2==0,i%3==0)):
+    known=q+' 2027 '+T+(' 今年快过完了' if i%2 else '')
+    rows.append(['check',[text,f,known,q,bool(e),follow,last,now and '.'.join(now)],list(reading.check(text,f,known,q,bool(e),follow,last,now))])
+for x in ('**今年底到明年**\n\n\n- 第一条[1]\n2. 第二条 #','* one\n\n\n\n**two** [3]'):rows.append(['tidy',[x],reading.tidy(x)])
+for x in ('去年 2023 年还行，去年 2025 年也行','明年（2028 年）和明年（2027 年）','今年2026年，去年2024','Last year, 2023, was slow. Last year, 2025, was not.','Next year (2029) or next year (2027)','last year, 2027 looks fine'):
+ for t in (T,''):rows.append(['dated',[x,t],reading.dated(x,t)])
+src='有机会，但要自己推。\n\n2028 年机会多，权杖八说的是进展快，这件事要慢慢来，不要着急，先把手上的做完。';ok='There is a chance, but push for it.\n\n2028 opens doors, and the Eight of Wands is about things moving fast, so finish what is on your desk first and take your time.'
+for o in (ok,ok.replace('2028','2029'),ok.replace('Eight of Wands','card'),ok+' 加油','short','',ok*9):rows.append(['bad',[src,o,True,[['权杖八','Eight of Wands']]],translate.bad(src,o,True,[('权杖八','Eight of Wands')])])
+json.dump(rows,sys.stdout,ensure_ascii=False)

@@ -97,12 +97,14 @@ assert reading.check(stay+early,F,'','x',False,now=('abroad','done'))[0]==stay,'
 assert early in reading.check(stay+early,F,'','x',False)[0]
 assert reading.check(stay+'你已经走出来了，这一点盘里是能看到的。',F,'','x',False,now=('abroad','done'))[0]==stay
 assert reading.check(early*30,F,'','x',False,now=('abroad','ask'))[1]=='now' and reading.standing(dict(now=dict(about='x',is_='y'))) is None and reading.standing(dict(now=[1])) is None
+assert reading.check(stay+'如果你想移民，最好选安静的地方。移民这件事得等时机。',F,'','x',False,now=('abroad','settled'))[0]==stay,'someone who has immigrated must not be told to wait for it'
 # The past is told first and as a guess, this year may be mentioned once it has a fact, and an answer that skips the past is redone.
 H=[dict(source='time',text='以前，2020 年（阻力较多）：竞争和花销容易变多'),dict(source='time',text='眼下，2026 年（略有助力）：正式的职位比较容易谈成'),dict(source='time',text='2028 年（略有助力）：贵人帮忙')]
 u=reading.prompt('我以前事业如何',H,False,today='2026-12-30');assert '对方问的是以前' in u[-1]['content'] and '不要再说今年' not in u[-1]['content'] and '往回看' in u[0]['content']
 assert '往回看，资料里' not in reading.prompt('x',H[2:],False,today='2026-12-30')[0]['content']
 only='2028 年有人愿意帮你，手上的活可以往前赶一赶。'*20;assert reading.check(only,H,'','x',False)[1]=='past' and reading.check(only+'往回看，2020 年多半比较累。',H,'','x',False)[1]!='past'
 assert reading.check(stay+'不过，你也说过，你不服输。',F,'','x',False)[0]==stay,'words must not be put in their mouth'
+for a,b in (('去年 2023 年，你遇到过','2023 年，你遇到过'),('去年 2025 年，你遇到过',)*2,('明年（2028 年）会忙','2028 年会忙'),('Last year, 2023, was slow','2023, was slow'),('next year (2027) opens',)*2):assert reading.dated(a,'2026-12-30')==b,a
 # Switching language keeps the reading: same years, same cards, same paragraphs, nothing left in the old language.
 import translate as tr
 zh='有机会，但要自己推。\n\n2028 年机会多，权杖八说的是进展快。';ok='There is a chance, but you have to push for it yourself.\n\n2028 opens more doors, and the Eight of Wands is about things moving fast.'

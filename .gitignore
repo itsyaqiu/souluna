@@ -1,6 +1,7 @@
 .DS_Store
 __pycache__/
 node_modules
+.wrangler/
 # Model weights, Python environment and scratch files stay on this Mac
 /work/
 *.safetensors

@@ -1,5 +1,6 @@
 import {readTopic} from './reading.js'
 import {historyFor,shownQ} from './context.js'
+import {api,site} from './service.js'
 import {findings} from './findings.js'
 import {forecast,serious,levels,looksBack} from './forecast.js'
 import {cap} from './names.js'
@@ -123,7 +124,7 @@ export function generated(m,{esc,t,proof,by,en}){
  const paragraphs=answer.split(/\n+/),marks=v.facts?v.marks||marksOf(v,en):[],order=[...new Set(marks.flat())]
  const listed=order.length?'<details class="refs" data-fold="refs"'+(m.open?.refs?' open':'')+'><summary><b>'+t('参考来源','References')+'</b><span>'+t(order.length+' 条',String(order.length))+'</span></summary><ol>'+order.map(i=>'<li><b>'+esc(v.facts[i].label)+'</b>'+(v.facts[i].note?'<span>'+esc(v.facts[i].note)+'</span>':'')+(sourceLine(v.facts[i].src,{t,en})||(v.facts[i].note?'':'<span>'+t('由本项目按常见传统说法撰写。','Written for this app from common tradition.')+'</span>'))+'</li>').join('')+'</ol><small>'+t('编号由程序对照得出，说明这段话用到了哪条资料。有来源不代表说得准。','The app matches these numbers to show what each paragraph draws on. A source does not make a reading accurate.')+'</small></details>':''
  const stuck=m.stuck?'<p class="hint">'+t('这条没能翻译，先显示原文。点两下语言按钮可以重试。','This answer could not be translated, so the original is shown. Press the language button twice to retry.')+'</p>':''
- return stuck+'<article class="free"><small>'+esc(v.engine)+t(' · 本机生成',' · On device')+'</small>'+paragraphs.map((s,i)=>'<p class="answer">'+s+(marks[i]||[]).slice().sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(x=>'<button type="button" class="cite" data-cite="'+order.indexOf(x)+'" aria-label="'+t('参考来源 ','Reference ')+(order.indexOf(x)+1)+'">'+(order.indexOf(x)+1)+'</button>').join('')+'</p>').join('')+notes+listed+
+ return stuck+'<article class="free"><small>'+esc(v.engine)+(site?t(' · 线上生成',' · Online'):t(' · 本机生成',' · On device'))+'</small>'+paragraphs.map((s,i)=>'<p class="answer">'+s+(marks[i]||[]).slice().sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(x=>'<button type="button" class="cite" data-cite="'+order.indexOf(x)+'" aria-label="'+t('参考来源 ','Reference ')+(order.indexOf(x)+1)+'">'+(order.indexOf(x)+1)+'</button>').join('')+'</p>').join('')+notes+listed+
  (m.pending?'<p class="hint">'+t('尚未使用出生资料，补充后会重新解读。','No birth chart was used. Add your birth details for a fuller reading.')+'</p>':'')+
  (m.birth&&v.near?'<p class="hint">'+t('出生接近交节，未使用八字。','You were born close to a solar-term change, so BaZi was left out.')+'</p>':'')+
  proof({facts,refs,caution,why})+'</article>'
@@ -169,7 +170,7 @@ const marksOf=(v,en)=>mark(v.answer.replace(/\s*\[\d+\]/g,'').split(/\n+/),v.fac
 // Put a finished answer into the language of `env`. Chart facts are worked out again, only the prose is translated.
 export async function convert(msg,charts,env){
  const ask=async job=>{
-  const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({translate:job,language:env.en?'English':'中文'}),signal:AbortSignal.timeout(70000)})
+  const r=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({translate:job,today:new Date().toLocaleDateString('en-CA'),language:env.en?'English':'中文'}),signal:AbortSignal.timeout(70000)})
   const answer=r.ok&&(await r.json()).answer
   if(!answer)throw Error('translation')
   return answer
@@ -193,10 +194,10 @@ export async function compose(state,msg,charts,env){
   return topic.missing[+env.en]+' '+topic.limit[+env.en]
  })
  const asked=shownQ(msg),question=angles.length?asked+'\n'+env.t('参考角度（非个人事实）：','Reflection prompts (not personal facts): ')+angles.join(' '):asked
- const response=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+ const response=await fetch(api+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
   question,asked,...(msg.about?{now:{about:msg.about,is:msg.now}}:{}),facts:facts.map(({source,text,card})=>({source,text,...(card?{card}:{})})),today:new Date().toLocaleDateString('en-CA'),history,language:env.en?'English':'中文',clues:clues.map(({text,source})=>({text,source}))
  }),signal:AbortSignal.timeout(70000)})
- if(!response.ok)throw Error('unavailable')
+ if(!response.ok)throw Error((await response.json().catch(()=>({}))).reason||'unavailable')
  const result=await response.json()
  if(!result.answer||(!result.reading&&clues.length&&!result.citations?.length))throw Error('validation')
  msg.generated={...result,clues,facts:result.reading?facts:null,near:!!charts[1]?.near}

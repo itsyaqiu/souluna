@@ -2,9 +2,9 @@
 
 Souluna is a bilingual web app for exploring BaZi (Four Pillars), Western astrology and Tarot. Ask a question in Chinese or English and it answers in plain, conversational language, with references.
 
-**Try it:** https://itsyaqiu.github.io/souluna/ (charts, cards, the five-year outlook and the library, without AI-written answers)
+**Try it:** https://itsyaqiu.github.io/souluna/ (free, with AI-written answers up to a daily limit)
 
-**Status:** in development. AI-written answers currently work only on one Mac, with the language model on the same machine and no outside AI service. Adding them to the online version is planned.
+**Status:** in development. The public page uses Gemma 4 26B on Cloudflare Workers AI, within its free daily allowance. The version on the original Mac uses a smaller Gemma 4 model on the same machine and no outside AI service.
 
 **Start here** · [App folder](outputs/Souluna/) · [中文说明](outputs/Souluna/README.md) · [Sources](outputs/Souluna/sources.md) · [Evaluation reports](reports/index.html) · [File inventory](FILES.tsv)
 
@@ -14,7 +14,7 @@ Souluna is a bilingual web app for exploring BaZi (Four Pillars), Western astrol
 - **Calculated facts, written by AI.** The page works out the charts, cards and years. The model only puts them into words, and code checks card names, houses and years before an answer is shown.
 - **References.** Small numbers in an answer open a list of what each paragraph draws on, with links. Most chart lines link to their own sources.
 - **Past, present and future.** Up to ten past years, this year and the next five, based on year pillars and Jupiter and Saturn transits, using rules written for this project. Past years are the same rules run backwards, so readers can compare them with what happened.
-- **No assumptions about you.** A chart cannot show whether you already live abroad or are married. The app offers a choice above the answer and remembers it for that chat.
+- **No assumptions about you.** A chart cannot show whether you already live abroad, have immigrated or are married. For those questions the app asks before it answers and remembers your choice for that chat.
 - **Folded sections.** BaZi, birth chart and the outlook stay closed until clicked.
 - **Two languages.** The language button also translates the questions and answers already on the page.
 
@@ -22,11 +22,18 @@ Souluna is a bilingual web app for exploring BaZi (Four Pillars), Western astrol
 
 | Answer | Written by |
 |---|---|
-| Full reading (细批) | The original **Gemma 4 E4B** with the adapter switched off |
-| Short cited answer, used when a full reading fails its checks | Gemma 4 E4B with the **v4 LoRA adapter** |
+| Full reading (细批) on the public page | **Gemma 4 26B** on Cloudflare, with the same prompts and checks |
+| Full reading (细批) on the Mac | The original **Gemma 4 E4B** with the adapter switched off |
+| Short cited answer, used on the Mac when a full reading fails its checks | Gemma 4 E4B with the **v4 LoRA adapter** |
 | General guidance (本地参考) | Offline rules, no model |
 
 Later training rounds did not replace v4. Round 7 was a tie on using all sources (6 of 8 questions each). [Round 8](outputs/Souluna/model/synthesis/README8.md) passed 46 of 54 held-out questions against 50 for v4. [Round 9](outputs/Souluna/model/synthesis/report9.md) passed 86 of 94 against 91, and a blind review was tied at 38 wins each.
+
+## The online AI
+
+[online](outputs/Souluna/online/) holds the small service behind the public page. Each visitor gets about 20 answers a day, and all visitors share Cloudflare's free allowance. When either runs out, the page says so and shows what the charts contain.
+
+The page sends the question, earlier messages in the chat and the chart facts used. It does not send the birth date, time or place from the form. Souluna does not store or log any of it. To count use, the service keeps a scrambled form of the visitor's address for about a day.
 
 ## Run the current version on the original Mac
 
@@ -47,7 +54,7 @@ The 👍 and 👎 buttons under each AI answer save a rating to `work/ratings/ra
 
 ## Checks
 
-`./ci.sh` runs every check that needs no model weights: source quotations, the RAG library, the answer engine, app logic, the page build and an offline browser test. [GitHub Actions](.github/workflows/ci.yml) runs the same script on pull requests and on pushes to `main`.
+`./ci.sh` runs every check that needs no model weights: source quotations, the RAG library, the answer engine, the online service, app logic, the page build and an offline browser test. [GitHub Actions](.github/workflows/ci.yml) runs the same script on pull requests and on pushes to `main`.
 
 Answer quality needs the local model. From this folder, run `work/ml/bin/python outputs/Souluna/model/synthesis/dialogue_bench.py new out.jsonl` for ten follow-up conversations and read the answers. The automatic flags are only a first filter.
 
@@ -83,6 +90,7 @@ All paths are relative to this workspace. The [inventory](FILES.tsv) lists every
 | [classics.json](outputs/Souluna/src/classics.json) · [builder and source texts](outputs/Souluna/knowledge/) | 250 entries from public-domain books, explained in plain Chinese with the original quote after it. The builder checks each quotation against the stored source text. Shown as sources under answers and not sent to the model. |
 | [outputs/rag-v3](outputs/rag-v3/) · [Sources](outputs/rag-v3/sources.md) | Standalone bilingual library with 1,412 core entries and 4,123 optional combinations. Import coverage differs from the web app. |
 | [outputs/Souluna/training](outputs/Souluna/training/) | Earlier datasets, routing examples, validation splits and metrics. |
+| [outputs/Souluna/online](outputs/Souluna/online/) | The online AI service, its limits, and the test that keeps it identical to the local engine. |
 | [outputs/Souluna/model/serve.py](outputs/Souluna/model/serve.py) | Local MLX server and deployed adapter selection. |
 | [outputs/Souluna/model/synthesis](outputs/Souluna/model/synthesis/) | Gemma training scripts, LoRA adapters, evaluation inputs, generated text and HTML reports. |
 | [fourth](outputs/Souluna/model/synthesis/fourth/) · [fifth](outputs/Souluna/model/synthesis/fifth/) · [sixth](outputs/Souluna/model/synthesis/sixth/) · [seventh](outputs/Souluna/model/synthesis/seventh/) | Adapter configuration. The weights are local only. The training branches are v4 → v5 → v6 and v4 → v7. |
@@ -93,7 +101,7 @@ All paths are relative to this workspace. The [inventory](FILES.tsv) lists every
 
 ## Packages and reproducibility
 
-A fresh clone opens the page but cannot write AI answers until the Gemma base, a compatible MLX environment and the v4 adapter weights are in place. Back up the adapter weights yourself, because Git ignores `.safetensors` files. To move the app to another Mac, keep the directory structure and recreate a compatible MLX environment. The Gemma base is `mlx-community/gemma-4-E4B-it-4bit` at revision `475b9088d29754a3379866cf5aeb6b41acd313c2`. The existing front-end dependency directory links to `work/site/node_modules`. On a fresh copy install dependencies from the lockfile in `outputs/Souluna/src` before rebuilding with `node build.cjs`.
+A fresh clone opens the page but cannot write AI answers locally until the Gemma base, a compatible MLX environment and the v4 adapter weights are in place. Back up the adapter weights yourself, because Git ignores `.safetensors` files. To move the app to another Mac, keep the directory structure and recreate a compatible MLX environment. The Gemma base is `mlx-community/gemma-4-E4B-it-4bit` at revision `475b9088d29754a3379866cf5aeb6b41acd313c2`. The existing front-end dependency directory links to `work/site/node_modules`. On a fresh copy install dependencies from the lockfile in `outputs/Souluna/src` before rebuilding with `node build.cjs`.
 
 To regenerate the original Round 7 comparison from saved results, run this in a **copy of the workspace**. The script overwrites `report7.html`. It does not retrain the model.
 
